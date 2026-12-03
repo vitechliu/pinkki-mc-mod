@@ -11,7 +11,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayerFactory;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fml.ModList;
@@ -25,7 +30,7 @@ public final class AccessoryProbe {
     private void started(ServerStartedEvent event) {
         try {
             var level = event.getServer().overworld();
-            var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "AccessoryProbe"));
+            var player = player(level);
             for (String id : new String[]{"guaba_hood", "pink_blessing"}) {
                 var recipe = level.getRecipeManager().byKey(new ResourceLocation("pinkkicore", id)).orElseThrow();
                 check(recipe.getResultItem(level.registryAccess()).getCount() == 1, "recipe count");
@@ -41,8 +46,16 @@ public final class AccessoryProbe {
                 grid.setItem(4,new ItemStack(ingot));
                 check(!((net.minecraft.world.item.crafting.CraftingRecipe)recipe).matches(grid,level), "extra ingredient accepted");
             }
-            if (ModList.get().isLoaded("curios")) CuriosChecks.run(player);
+            check(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get()).getMaxStackSize() == 1, "ring stack size");
+            if (ModList.get().isLoaded("curios")) {
+                CuriosChecks.run(player);
+                FiveCursesChecks.run(level);
+            }
             else {
+                MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(player));
+                check(!player.getInventory().contains(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get())), "ring given without Curios");
+                check(!player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
+                    .getBoolean("pinkkicore:five_curses_ring_granted"), "grant consumed without Curios");
                 check(new ItemStack(ModItems.GUABA_HOOD.get()).getMaxStackSize()==1,"hood size");
                 check(player.addEffect(new MobEffectInstance(GuabaPotions.GUABA.get(),200)),"no-Curios potion behavior");
                 System.out.println("ACCESSORY optional Curios absent + recipes + items PASS");
@@ -50,6 +63,15 @@ public final class AccessoryProbe {
             System.out.println("ACCESSORY_PROBE PASS");
         } catch (Throwable error) { error.printStackTrace(); System.out.println("ACCESSORY_PROBE FAIL " + error); }
     }
+    static ServerPlayer player(ServerLevel level) {
+        UUID id = UUID.randomUUID();
+        var player = new ServerPlayer(level.getServer(), level, new GameProfile(id, "Ring" + id.toString().substring(0, 8)));
+        var connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        new ServerGamePacketListenerImpl(level.getServer(), connection, player);
+        return player;
+    }
+
     // Nested class is never loaded on the absent-Curios path.
     static final class CuriosChecks {
         static void tick(Player player) { MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingTickEvent(player)); }

@@ -38,6 +38,7 @@ public final class CuriosIntegration {
                 return modifiers;
             }
         });
+        FiveCursesRing.register();
         registerPinkki(ModItems.FAVORITE_PERSON.get());
         CuriosApi.registerCurio(ModItems.NIUMO_HELMET.get(), new ICurioItem() {
             @Override public boolean canEquip(SlotContext context, ItemStack stack) {

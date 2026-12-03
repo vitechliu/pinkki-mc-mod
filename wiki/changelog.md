@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-03 · 伍咒之戒
+
+- 1.20.1 新增[伍咒之戒](./items.md#ring-of-five-curses)。安装 Curios 后会自动戴入粉饰槽。
+
 ## 2026-12-03 · 粉饰槽扩容
 
 - 1.20.1 安装 Curios 后，开局自带的[粉饰槽](./galgame.md#favorite-person)从 2 格增加到 4 格。

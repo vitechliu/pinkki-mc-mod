@@ -36,6 +36,7 @@ export default defineConfig({
         { text: '瓜巴剑', link: '/items#guaba-sword' },
         { text: '瓜巴弓', link: '/items#guaba-bow' },
         { text: '饰品', link: '/items#guaba-hood' },
+        { text: '伍咒之戒', link: '/items#ring-of-five-curses' },
         { text: '粉饰', link: '/galgame#favorite-person' },
         { text: '牛魔饰品', link: '/niumo#niumo-helmet' }
       ] },

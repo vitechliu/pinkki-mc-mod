@@ -187,6 +187,8 @@
   "item.pinkkicore.zhang_fav": "张哥之爱",
   "effect.pinkkicore.galgame": "旮旯",
   "curios.identifier.pinkki": "粉饰",
+  "item.pinkkicore.ring_of_five_curses": "伍咒之戒",
+  "tooltip.pinkkicore.ring_of_five_curses": "需要经过神秘的仪式才能销毁。",
   "tooltip.pinkkicore.favorite_person": "佩戴于粉饰槽时，张小弟与张哥不会攻击你。",
   "tooltip.pinkkicore.galgame_heart": "佩戴于粉饰槽时，旮旯效果提高一级。",
   "message.pinkkicore.sword_in_stone.space": "这里没有足够的召唤空间。",

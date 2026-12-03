@@ -11,6 +11,12 @@
 获取方式：[西瓜片与泥巴合成](./recipes.md#guaba)。
 
 <!-- guide-version: 1.20.1 -->
+## 伍咒之戒 {#ring-of-five-curses}
+
+![伍咒之戒](/images/ring_of_five_curses.png)
+
+安装 Curios 后，首次进入世界时，伍咒之戒会自动戴在粉饰槽中。已有角色也会补戴一次。戴上后无法手动取下，死亡后仍会保留。需要经过神秘的仪式才能销毁。
+
 ## 瓜巴床 {#guaba-bed}
 
 ![瓜巴床](/images/guaba_bed.png)

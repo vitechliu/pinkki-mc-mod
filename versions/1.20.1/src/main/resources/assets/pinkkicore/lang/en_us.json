@@ -187,6 +187,8 @@
   "item.pinkkicore.zhang_fav": "Zhang's Fav",
   "effect.pinkkicore.galgame": "Galgame",
   "curios.identifier.pinkki": "Pink Accessory",
+  "item.pinkkicore.ring_of_five_curses": "Ring of Five Curses",
+  "tooltip.pinkkicore.ring_of_five_curses": "A mysterious ritual is required to destroy it.",
   "tooltip.pinkkicore.favorite_person": "In a Pink Accessory slot, Little Zhang and Big Zhang will leave you alone.",
   "tooltip.pinkkicore.galgame_heart": "In a Pink Accessory slot, your Galgame effect is one level stronger.",
   "message.pinkkicore.sword_in_stone.space": "There is not enough room to summon Zhang.",

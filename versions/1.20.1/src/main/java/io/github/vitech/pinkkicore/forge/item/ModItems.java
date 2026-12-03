@@ -57,6 +57,8 @@ public final class ModItems {
     public static final RegistryObject<Item> NIUMO_HELMET = ITEMS.register("niumo_helmet", () -> new AccessoryItem("niumo_helmet"));
     public static final RegistryObject<Item> NIUMO_WHISKERS = ITEMS.register("niumo_whiskers", () -> new AccessoryItem("niumo_whiskers"));
     public static final RegistryObject<Item> GALGAME_SOUL = ITEMS.register("galgame_soul", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RING_OF_FIVE_CURSES = ITEMS.register("ring_of_five_curses",
+        () -> new AccessoryItem("ring_of_five_curses"));
     public static final RegistryObject<Item> FAVORITE_PERSON = ITEMS.register("favorite_person",
         () -> new AccessoryItem("favorite_person"));
     public static final RegistryObject<Item> GALGAME_HEART = ITEMS.register("galgame_heart",
@@ -111,6 +113,7 @@ public final class ModItems {
             event.accept(GUABA_NETHER_DREAM);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);
             event.accept(NIUMO_HELMET);
             event.accept(NIUMO_WHISKERS);

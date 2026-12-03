@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pinkkicore:item/ring_of_five_curses"
+  }
+}

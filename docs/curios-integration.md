@@ -44,7 +44,7 @@
 | 定义资源 | `data/pinkkicore/curios/slots/pinkki.json` |
 | 玩家槽位分配资源 | `data/pinkkicore/curios/entities/player.json` |
 | 可佩戴物品清单 | `data/curios/tags/items/pinkki.json` |
-| 发行饰品 | 最爱之人、旮旯之心、牛魔头盔 |
+| 发行饰品 | 最爱之人、旮旯之心、牛魔头盔、伍咒之戒 |
 | 默认数量与叠加 | 4 格，`SET`。仅有效装备槽提供效果，同款重复装备按一件计算 |
 
 普通戒指、项链、手套等仍优先使用公共预设，不把本 Mod 的全部饰品都归入 `pinkki`。确有独立装备位置需求的物品才归入粉饰。
