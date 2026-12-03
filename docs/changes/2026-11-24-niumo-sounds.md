@@ -30,6 +30,11 @@
 - 同一 JAR 的牛魔与饼蛙无头探针通过，两个隔离服务端正常停服。记录为 `.local/guaba-compat-tests/1795515621065078000/matrix-results.json` 和 `.local/bingwa-tests/1795515622083072000/result.json`。
 - 重新安装 clean、compat 并独立核对两份安装 JAR 的 SHA256。部署回执 `.local/hmcl/deployments/20261124-182110-930810/receipt.json`。两个实例及现有测试世界已热同步，逐份核对覆盖包中的音效列表和六条 OGG，回执 `.local/hmcl/hot-sync/20261124-182118-126159/receipt.json`。
 
+## 补充第七条音效
+
+- `niumo_007.wav` 完整转为 1.60 秒单声道 Ogg Vorbis，与既有六条一起参与等权抽选。核对 WAV 原稿哈希、OGG 帧数与采样率，以及两份覆盖包里的新音效和列表。资源热同步回执为 `.local/hmcl/hot-sync/20261124-183657-749919/receipt.json`。
+- 进入测试实例后可按 F3+T 重载资源，再通过牛魔台加工或掷出喷溅型牛魔药水试听。
+
 | 目标 | 状态 | 说明 |
 | --- | --- | --- |
 | 1.21.1 NeoForge | 待适配/验证 | 音效注册、投掷入口及资源 |

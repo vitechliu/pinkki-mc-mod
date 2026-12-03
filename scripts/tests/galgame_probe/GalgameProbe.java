@@ -289,15 +289,15 @@ public final class GalgameProbe {
             var player = player(level);
             var curios = CuriosApi.getCuriosInventory(player).resolve().orElseThrow();
             var pinkki = curios.getStacksHandler("pinkki").orElseThrow();
-            require(pinkki.getSlots() == 2, "pinkki slot count");
+            require(pinkki.getSlots() == 4, "pinkki slot count");
             var slots = pinkki.getStacks();
             var heart = new ItemStack(ModItems.GALGAME_HEART.get());
             var favorite = new ItemStack(ModItems.FAVORITE_PERSON.get());
-            require(slots.isItemValid(0, heart) && slots.isItemValid(1, favorite), "pinkki item validation");
+            require(slots.isItemValid(2, heart) && slots.isItemValid(3, favorite), "pinkki item validation");
             var effect = GuabaPotions.GALGAME.get();
             player.addEffect(new MobEffectInstance(effect, 200));
-            slots.setStackInSlot(0, heart);
-            slots.setStackInSlot(1, favorite);
+            slots.setStackInSlot(2, heart);
+            slots.setStackInSlot(3, favorite);
             tick(player);
             require(player.getEffect(effect).getAmplifier() == 1 && player.getEffect(effect).getDuration() == 200,
                 "heart did not increase active level without losing time");
@@ -309,11 +309,11 @@ public final class GalgameProbe {
             GalgameBlocks.GALGAME_ARCADE.get().use(GalgameBlocks.GALGAME_ARCADE.get().defaultBlockState(),
                 level, CENTER, player, InteractionHand.MAIN_HAND, hit(CENTER));
             require(player.getEffect(effect).getAmplifier() == 2 && player.getEffect(effect).getDuration() == 12000, "heart arcade III");
-            slots.setStackInSlot(1, heart.copy());
+            slots.setStackInSlot(3, heart.copy());
             tick(player);
             require(player.getEffect(effect).getAmplifier() == 2, "duplicate heart added more than one level");
-            slots.setStackInSlot(0, ItemStack.EMPTY);
-            slots.setStackInSlot(1, ItemStack.EMPTY);
+            slots.setStackInSlot(2, ItemStack.EMPTY);
+            slots.setStackInSlot(3, ItemStack.EMPTY);
             tick(player);
             require(player.getEffect(effect).getAmplifier() == 1 && player.getEffect(effect).getDuration() == 12000, "heart unequip");
             require(zhang.canAttack(player), "Favorite Person protection remained after unequip");
@@ -333,7 +333,7 @@ public final class GalgameProbe {
             }
             require(loaded.getEffect(effect) != null && loaded.getEffect(effect).getAmplifier() == 1,
                 "hidden Galgame effect lost its heart level");
-            System.out.println("GALGAME_PROBE Curios dual slot, immunity, dynamic level, duplicate and save/load");
+            System.out.println("GALGAME_PROBE Curios four slots, immunity, dynamic level, duplicate and save/load");
         }
     }
 

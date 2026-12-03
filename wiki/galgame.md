@@ -57,7 +57,7 @@ const items = Object.fromEntries([
 
 <CraftingRecipe :recipe="person" :items="items" />
 
-装备在粉饰槽后，张小弟与张哥不会攻击你，即使你先攻击。佩戴需要 Curios。
+安装 Curios 后，你开局就有 4 个粉饰槽。把最爱之人戴在任意一格，张小弟与张哥就不会攻击你，即使你先攻击。
 
 ## 旮旯之魂 {#galgame-soul}
 
