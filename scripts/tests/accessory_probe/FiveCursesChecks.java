@@ -55,7 +55,10 @@ final class FiveCursesChecks {
         chat(respawned, "我说" + RITUAL);
         level.getServer().getCommands().performPrefixedCommand(respawned.createCommandSourceStack().withPermission(4), "say " + RITUAL);
         check(isRing(slots(respawned), 0), "command or partial match removed ring");
+        check(!AdvancementChecks.done(respawned, "special/ring_destroyed"), "ritual awarded before destruction");
         chat(respawned, RITUAL);
+        check(AdvancementChecks.done(respawned, "special/ring_destroyed")
+            && !AdvancementChecks.done(other, "special/ring_destroyed"), "ritual award not isolated");
         check(slots(respawned).getStackInSlot(0).isEmpty() && isRing(slots(other), 0), "chat did not isolate sender");
 
         var afterDeath = respawn(respawned);

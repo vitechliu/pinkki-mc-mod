@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/guaba",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.pink_ingot.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.pink_ingot.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:pink_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

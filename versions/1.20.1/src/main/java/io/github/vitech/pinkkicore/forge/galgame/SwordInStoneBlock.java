@@ -1,11 +1,13 @@
 package io.github.vitech.pinkkicore.forge.galgame;
 
+import io.github.vitech.pinkkicore.forge.advancement.PinkkiTriggers;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.entity.ZhangEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -109,8 +111,9 @@ public final class SwordInStoneBlock extends HorizontalDirectionalBlock {
             return InteractionResult.CONSUME;
         }
         zhang.setPersistenceRequired();
-        if (server.addFreshEntity(zhang) && server.getBlockState(pos).is(this)) {
-            server.destroyBlock(pos, false, player);
+        if (server.addFreshEntity(zhang)) {
+            if (zhang.isBig() && player instanceof ServerPlayer user) PinkkiTriggers.SUMMONED_BIG_ZHANG.trigger(user);
+            if (server.getBlockState(pos).is(this)) server.destroyBlock(pos, false, player);
         }
         return InteractionResult.CONSUME;
     }

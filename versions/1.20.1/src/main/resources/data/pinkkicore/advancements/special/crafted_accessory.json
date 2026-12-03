@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:pink_blessing"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.crafted_accessory.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.crafted_accessory.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:crafted_accessory"
+    }
+  }
+}

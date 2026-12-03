@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/thunder_guaba",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guaba_nether_dream"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.guaba_nether_dream.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.guaba_nether_dream.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:guaba_nether_dream"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

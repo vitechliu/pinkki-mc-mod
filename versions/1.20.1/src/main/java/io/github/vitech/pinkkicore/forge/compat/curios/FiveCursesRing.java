@@ -1,5 +1,6 @@
 package io.github.vitech.pinkkicore.forge.compat.curios;
 
+import io.github.vitech.pinkkicore.forge.advancement.PinkkiTriggers;
 import io.github.vitech.pinkkicore.forge.galgame.GalgameAccessories;
 import io.github.vitech.pinkkicore.forge.item.ModItems;
 import net.minecraft.nbt.CompoundTag;
@@ -126,6 +127,7 @@ final class FiveCursesRing implements ICurioItem {
                     if (index >= 0) {
                         slots.setStackInSlot(index, ItemStack.EMPTY);
                         markGranted(player);
+                        PinkkiTriggers.RING_DESTROYED.trigger(player);
                     }
                 });
         });

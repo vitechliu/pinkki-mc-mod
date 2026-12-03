@@ -1,10 +1,12 @@
 package io.github.vitech.pinkkicore.forge.item;
 
+import io.github.vitech.pinkkicore.forge.advancement.PinkkiTriggers;
 import io.github.vitech.pinkkicore.forge.entity.GuabaDragonVariant;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -42,6 +44,7 @@ public final class GuabaDragonEggItem extends Item {
         }
         dragon.initializePet(owner, variant);
         if (!server.addFreshEntity(dragon)) return InteractionResult.FAIL;
+        if (owner instanceof ServerPlayer player) PinkkiTriggers.HATCHED_DRAGON.trigger(player);
         if (!owner.getAbilities().instabuild) context.getItemInHand().shrink(1);
         return InteractionResult.CONSUME;
     }

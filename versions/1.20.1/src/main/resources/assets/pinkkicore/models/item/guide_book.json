@@ -2,5 +2,19 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "pinkkicore:item/guide_book"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "pinkkicore:item/advancement/bingwa"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "pinkkicore:item/advancement/hatched_dragon"
+    }
+  ]
 }

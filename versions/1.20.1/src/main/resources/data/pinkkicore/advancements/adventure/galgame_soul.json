@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/sword_in_stone",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:galgame_soul"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.galgame_soul.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.galgame_soul.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:galgame_soul"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/thunder_guaba",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:sword_in_stone"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.sword_in_stone.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.sword_in_stone.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:sword_in_stone"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

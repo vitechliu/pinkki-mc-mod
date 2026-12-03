@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:galgame_arcade"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.played_arcade.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.played_arcade.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:played_arcade"
+    }
+  }
+}

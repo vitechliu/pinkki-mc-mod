@@ -1,0 +1,25 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guide_book",
+      "nbt": "{CustomModelData:1}"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.bingwa.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.bingwa.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "pinkkicore:bingwa"
+        }
+      }
+    }
+  }
+}

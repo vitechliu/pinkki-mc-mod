@@ -1,0 +1,20 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:ring_of_five_curses"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.ring_destroyed.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.ring_destroyed.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:ring_destroyed"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/galgame_soul",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:demon_soul"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.demon_soul.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.demon_soul.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:demon_soul"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

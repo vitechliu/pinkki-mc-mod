@@ -1,0 +1,20 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guide_book",
+      "nbt": "{CustomModelData:2}"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.hatched_dragon.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.hatched_dragon.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:hatched_dragon"
+    }
+  }
+}

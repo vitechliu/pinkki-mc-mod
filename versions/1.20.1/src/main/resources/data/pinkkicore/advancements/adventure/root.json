@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guide_book"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.root.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.root.description"
+    },
+    "background": "minecraft:textures/block/pink_terracotta.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

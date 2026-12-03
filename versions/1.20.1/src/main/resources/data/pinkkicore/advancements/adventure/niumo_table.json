@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/guaba_cloud_dream",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:pinkki_nm"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.niumo_table.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.niumo_table.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:niumo_table"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

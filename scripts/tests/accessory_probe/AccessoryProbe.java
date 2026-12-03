@@ -46,6 +46,7 @@ public final class AccessoryProbe {
                 grid.setItem(4,new ItemStack(ingot));
                 check(!((net.minecraft.world.item.crafting.CraftingRecipe)recipe).matches(grid,level), "extra ingredient accepted");
             }
+            AdvancementChecks.run(level);
             check(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get()).getMaxStackSize() == 1, "ring stack size");
             if (ModList.get().isLoaded("curios")) {
                 CuriosChecks.run(player);

@@ -1,8 +1,10 @@
 package io.github.vitech.pinkkicore.forge.galgame;
 
+import io.github.vitech.pinkkicore.forge.advancement.PinkkiTriggers;
 import io.github.vitech.pinkkicore.core.ModInfo;
 import io.github.vitech.pinkkicore.forge.effect.GuabaPotions;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
@@ -40,13 +42,13 @@ public final class GalgameEffect extends MobEffect {
         syncHeart(player);
         var current = player.getEffect(GuabaPotions.GALGAME.get());
         int base = baseAmplifier(player, current);
-        if (base <= 1) {
-            grant(player, ARCADE_TIME, base < 0 ? 0 : 1);
+        if (base <= 1 && grant(player, ARCADE_TIME, base < 0 ? 0 : 1) && player instanceof ServerPlayer serverPlayer) {
+            PinkkiTriggers.PLAYED_ARCADE.trigger(serverPlayer);
         }
     }
 
-    static void grant(LivingEntity entity, int duration, int amplifier) {
-        entity.addEffect(new MobEffectInstance(GuabaPotions.GALGAME.get(), duration, amplifier));
+    static boolean grant(LivingEntity entity, int duration, int amplifier) {
+        return entity.addEffect(new MobEffectInstance(GuabaPotions.GALGAME.get(), duration, amplifier));
     }
 
     private static int baseAmplifier(Player player, MobEffectInstance instance) {

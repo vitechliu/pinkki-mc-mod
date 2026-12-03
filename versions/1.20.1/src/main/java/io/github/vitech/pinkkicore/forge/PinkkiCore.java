@@ -1,5 +1,6 @@
 package io.github.vitech.pinkkicore.forge;
 
+import io.github.vitech.pinkkicore.forge.advancement.PinkkiTriggers;
 import com.mojang.logging.LogUtils;
 import io.github.vitech.pinkkicore.core.ModInfo;
 import io.github.vitech.pinkkicore.forge.galgame.GalgameBlocks;
@@ -40,6 +41,7 @@ public final class PinkkiCore {
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(PinkkiTriggers::register);
         event.enqueueWork(GuabaPotions::registerBrewing);
         event.enqueueWork(io.github.vitech.pinkkicore.forge.item.ChargedCreeperEggItem::registerDispenser);
         if (ModList.get().isLoaded("curios")) {

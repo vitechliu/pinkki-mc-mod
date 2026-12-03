@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:zhang_fav"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.summoned_big_zhang.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.summoned_big_zhang.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:summoned_big_zhang"
+    }
+  }
+}
