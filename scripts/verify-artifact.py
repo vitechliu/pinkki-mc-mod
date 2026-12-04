@@ -154,6 +154,13 @@ def main():
             for recipe_id in ('splash_potion', 'niumo', 'raw_beef', 'steak', 'enchanted_apple', 'demon_soul'):
                 path = f'data/pinkkicore/recipes/niumo_table/{recipe_id}.json'
                 assert archive.read(path) == (resources / path).read_bytes()
+            for path in (
+                'assets/pinkkicore/models/item/niumato.json',
+                'data/pinkkicore/recipes/niumato.json',
+                'data/pinkkicore/damage_type/niumato_slash.json',
+            ):
+                assert archive.read(path) == (resources / path).read_bytes()
+            assert archive.read('assets/pinkkicore/textures/item/niumato.png') == (ROOT / 'wiki/public/images/niumato.png').read_bytes()
             sound_manifest = 'assets/pinkkicore/sounds.json'
             assert archive.read(sound_manifest) == (resources / sound_manifest).read_bytes()
             sound_names = json.loads(archive.read(sound_manifest))['niumo_random']['sounds']

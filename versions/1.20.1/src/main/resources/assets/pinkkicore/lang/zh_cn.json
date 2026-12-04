@@ -268,5 +268,10 @@
   "advancements.pinkkicore.summoned_big_zhang.title": "你张哥还是你张哥",
   "advancements.pinkkicore.summoned_big_zhang.description": "用石中剑召唤出张哥。",
   "advancements.pinkkicore.hatched_dragon.title": "我也要瓜巴龙!",
-  "advancements.pinkkicore.hatched_dragon.description": "用瓜巴龙蛋召唤自己的宠物瓜巴龙。"
+  "advancements.pinkkicore.hatched_dragon.description": "用瓜巴龙蛋召唤自己的宠物瓜巴龙。",
+  "item.pinkkicore.niumato": "牛魔刀",
+  "tooltip.pinkkicore.niumato": "按住右键 5 秒，发动射程 8 格的牛魔斩",
+  "tooltip.pinkkicore.niumato.flavor": "“把牛魔刀给我!”",
+  "death.attack.pinkkicore.niumato_slash": "%1$s 被 %2$s 的牛魔斩击倒",
+  "death.attack.pinkkicore.niumato_slash.item": "%1$s 被 %2$s 用 %3$s 发动的牛魔斩击倒"
 }

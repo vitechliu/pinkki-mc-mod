@@ -75,6 +75,7 @@ public final class GalgameProbe {
                 }
             }
             NiumoChecks.run(level);
+            NiumatoChecks.run(level);
             recipes(level);
             summon(level);
             combat(level);
@@ -113,7 +114,7 @@ public final class GalgameProbe {
             ModItems.GALGAME_SOUL.get(), Items.HEART_OF_THE_SEA, Items.DIAMOND, null, Items.PINK_WOOL, null);
     }
 
-    private static void recipe(ServerLevel level, Item item, String id, Item... ingredients) {
+    static void recipe(ServerLevel level, Item item, String id, Item... ingredients) {
         var recipe = (CraftingRecipe) level.getRecipeManager().byKey(new ResourceLocation("pinkkicore", id)).orElseThrow();
         var grid = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
             @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }

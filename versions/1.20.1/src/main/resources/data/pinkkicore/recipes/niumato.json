@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  N",
+    " I ",
+    "P  "
+  ],
+  "key": {
+    "N": {
+      "item": "pinkkicore:pinkki_nm"
+    },
+    "I": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "P": {
+      "item": "pinkkicore:pink_ingot"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:niumato"
+  }
+}

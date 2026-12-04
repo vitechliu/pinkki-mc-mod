@@ -178,6 +178,7 @@ def player_chapters(pages):
     chapter('weapons', '基础武器')
     add('guaba-sword', '瓜巴剑', part('items', 'guaba-sword'), recipe('guaba-sword'))
     add('guaba-bow', '瓜巴弓', part('items', 'guaba-bow'), recipe('guaba-bow'))
+    add('niumato', '牛魔刀', part('niumo', 'niumato'))
     add('accessories', '饰品')
     add('guaba-hood', '瓜巴头套', part('items', 'guaba-hood'), recipe('guaba-hood'), toc=False)
     add('pink-blessing', '粉红之祝', part('items', 'pink-blessing'), recipe('pink-blessing'), toc=False)

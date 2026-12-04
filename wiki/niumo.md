@@ -1,4 +1,5 @@
 <script setup>
+import blade from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumato.json'
 import table from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumo_table.json'
 import helmet from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumo_helmet.json'
 import whiskers from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumo_whiskers.json'
@@ -10,12 +11,12 @@ import apple from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes
 import soul from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumo_table/demon_soul.json'
 
 const vanilla = {
-  enchanting_table: '附魔台', iron_helmet: '铁头盔', string: '线',
+  netherite_ingot: '下界合金锭', enchanting_table: '附魔台', iron_helmet: '铁头盔', string: '线',
   potion_water: '水瓶', splash_potion_niumo: '喷溅型牛魔药水',
   beef: '生牛肉', cooked_beef: '牛排', golden_apple: '金苹果', enchanted_golden_apple: '附魔金苹果'
 }
 const mod = {
-  guaba: '瓜巴', pinkki_nm: '牛魔', niumo_table: '牛魔台', galgame_soul: '旮旯之魂',
+  niumato: '牛魔刀', pink_ingot: '粉红锭', guaba: '瓜巴', pinkki_nm: '牛魔', niumo_table: '牛魔台', galgame_soul: '旮旯之魂',
   demon_soul: '魔人之魂', niumo_helmet: '牛魔头盔', niumo_whiskers: '牛魔绸鬓'
 }
 const items = {
@@ -63,6 +64,16 @@ const items = {
 <GuabaCharging :recipe="soul" :items="items" />
 
 生肉和熟肉可用鸡肉、兔肉、羊肉、猪肉、牛肉，以及整合包中加入相应标签的肉类。
+
+## 牛魔刀 {#niumato}
+
+<CraftingRecipe :recipe="blade" :items="items" />
+
+牛魔刀耐久为 1000，普通攻击伤害为 16 点，是下界合金剑的两倍。
+
+瞄准目标并按住右键 5 秒，发动射程 8 格的牛魔斩。斩击命中视线上的第一个生物，造成其最大生命值 50% 的伤害，并施加[牛魔效果](#niumo)。斩击可被方块和盾牌挡住，无视护甲、保护附魔和抗性提升。
+
+实际扣除的生命值和伤害吸收合计为耐久消耗，向上取整。提前松开、挥空或被盾牌完全挡住时，斩击不消耗耐久。
 
 ## 牛魔头盔 {#niumo-helmet}
 

@@ -22,6 +22,7 @@ public final class ModItems {
     public static final RegistryObject<Item> CHARGED_CREEPER_EGG = ITEMS.register("charged_creeper_spawn_egg", ChargedCreeperEggItem::new);
     public static final RegistryObject<Item> GUIDE_BOOK = ITEMS.register("guide_book", io.github.vitech.pinkkicore.forge.guide.GuideItem::new);
     public static final RegistryObject<Item> GUABA_BOW = ITEMS.register("guaba_bow", GuabaBowItem::new);
+    public static final RegistryObject<Item> NIUMATO = ITEMS.register("niumato", NiumatoItem::new);
     public static final RegistryObject<Item> GUABA_SWORD = ITEMS.register("guaba_sword", GuabaSwordItem::new);
     public static final RegistryObject<Item> GUABA = ITEMS.register("guaba", GuabaItem::new);
     public static final RegistryObject<Item> THUNDER_GUABA = ITEMS.register("thunder_guaba",
@@ -115,6 +116,7 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);
+            event.accept(NIUMATO);
             event.accept(NIUMO_HELMET);
             event.accept(NIUMO_WHISKERS);
             event.accept(GALGAME_HEART);

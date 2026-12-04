@@ -268,5 +268,10 @@
   "advancements.pinkkicore.summoned_big_zhang.title": "Big Zhang Himself",
   "advancements.pinkkicore.summoned_big_zhang.description": "Summon Big Zhang from the Sword in the Stone.",
   "advancements.pinkkicore.hatched_dragon.title": "I Want a Guaba Dragon Too!",
-  "advancements.pinkkicore.hatched_dragon.description": "Summon your own pet Guaba Dragon from an egg."
+  "advancements.pinkkicore.hatched_dragon.description": "Summon your own pet Guaba Dragon from an egg.",
+  "item.pinkkicore.niumato": "Niumato",
+  "tooltip.pinkkicore.niumato": "Hold use for 5 seconds to slash up to 8 blocks away",
+  "tooltip.pinkkicore.niumato.flavor": "“Give me the Niumato!”",
+  "death.attack.pinkkicore.niumato_slash": "%1$s was struck down by %2$s’s Niumato Slash",
+  "death.attack.pinkkicore.niumato_slash.item": "%1$s was struck down by %2$s using %3$s"
 }

@@ -5,6 +5,7 @@ import io.github.vitech.pinkkicore.forge.compat.curios.CuriosIntegration;
 import io.github.vitech.pinkkicore.forge.dream.DreamEquipment;
 import io.github.vitech.pinkkicore.forge.entity.BingwaEntity;
 import io.github.vitech.pinkkicore.forge.entity.NiumoMob;
+import io.github.vitech.pinkkicore.forge.item.NiumatoItem;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -74,7 +75,8 @@ public final class NiumoCombat {
         boolean melee = attacker != null && direct == attacker &&
             (event.getSource().is(DamageTypes.PLAYER_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK)
                 || event.getSource().is(DamageTypes.MOB_ATTACK_NO_AGGRO));
-        if (attacker == victim || (!melee && projectile == null)) return;
+        boolean slash = event.getSource().is(NiumatoItem.SLASH);
+        if (attacker == victim || (!melee && !slash && projectile == null)) return;
 
         boolean offensive;
         if (projectile != null) {
@@ -83,8 +85,8 @@ public final class NiumoCombat {
             UUID marked = data.hasUUID(SHOT) ? data.getUUID(SHOT) : null;
             offensive = marked != null && (attacker == null || marked.equals(attacker.getUUID()));
         } else {
-            offensive = attacker instanceof BingwaEntity || attacker instanceof NiumoMob
-                || wearsWhiskers(attacker) || DreamEquipment.qualifiesAsDemonWeapon(attacker.getMainHandItem());
+            offensive = !slash && (attacker instanceof BingwaEntity || attacker instanceof NiumoMob
+                || wearsWhiskers(attacker) || DreamEquipment.qualifiesAsDemonWeapon(attacker.getMainHandItem()));
         }
         if (offensive && victim.getHealth() > event.getAmount()) NiumoEffect.apply(victim);
         if (attacker != null && DreamEquipment.wearsDemonArmor(victim)) NiumoEffect.apply(attacker);
