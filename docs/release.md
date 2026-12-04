@@ -13,9 +13,10 @@
 
 对应 1.20.1 Forge / JDK 17、1.21.1 NeoForge / JDK 21、1.19.1 Forge / JDK 17。手动发布不是自动移植：次要目标必须在标签对应源码上通过适配检查点，且所有选定构建成功，才上传附件。
 
-项目 skill 为 [package-minecraft-release](../.agents/skills/package-minecraft-release/SKILL.md)。例如：
+主动调用项目 skill 时，默认把所选目标的 JAR 和 SHA256 发布到 GitHub Release。未指定目标时使用 1.20.1。只需要 Actions 构建产物时，请在调用中写明「仅打包」或「暂不发布」。[项目发布 skill](../.agents/skills/package-minecraft-release/SKILL.md)
 
 ```text
+使用 $package-minecraft-release，打包 1.20.1 并上传 GitHub。
 使用 $package-minecraft-release，只打三个版本的包，不发布 Release。
 使用 $package-minecraft-release，将已验证的指定版本发布到 GitHub Release，包含三个 Minecraft 版本。
 ```

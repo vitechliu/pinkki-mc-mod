@@ -4,7 +4,7 @@
 
 ## 当前索引
 
-首批于 2026-10-23 下载并检查；Curios API 于 2026-10-28 补充；神秘遗物于 2026-11-27 补充。以下均为独立 Git 浅克隆（`--depth 1 --single-branch`），包含所选提交的完整工作树，未下载完整历史或其他分支。仓库根目录保留上游许可证。
+首批于 2026-10-23 下载并检查；Curios API 于 2026-10-28 补充；神秘遗物于 2026-11-27 补充；幸运方块于 2026-12-04 补充。以下均为独立 Git 浅克隆（`--depth 1 --single-branch`），包含所选提交的完整工作树，未下载完整历史或其他分支。保留上游许可证或版权声明原文。
 
 | Mod | 本地子目录 | 上游仓库 | 分支 | 下载时提交 |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@
 | JER（Just Enough Resources） | `JustEnoughResources/` | [way2muchnoise/JustEnoughResources](https://github.com/way2muchnoise/JustEnoughResources) | `1.20.1` | [62cbeaf4375e](https://github.com/way2muchnoise/JustEnoughResources/commit/62cbeaf4375e11701e2533f9f4fffc4040570351) |
 | Curios API（饰品栏） | `Curios/` | [TheIllusiveC4/Curios](https://github.com/TheIllusiveC4/Curios) | `1.20.x` | [a91da6ba2396](https://github.com/TheIllusiveC4/Curios/commit/a91da6ba2396f6ed9042c8a47a471ca5efc97da8) |
 | 神秘遗物（Enigmatic Legacy） | `Enigmatic-Legacy/` | [Aizistral-Studios/Enigmatic-Legacy](https://github.com/Aizistral-Studios/Enigmatic-Legacy) | `1.20.X` | [a0294f119a0a](https://github.com/Aizistral-Studios/Enigmatic-Legacy/commit/a0294f119a0a84a4627b008bc90fe31808dbf596) |
+| 幸运方块（Lucky Block） | `LuckyBlock/` | [alexsocha/luckyblock](https://github.com/alexsocha/luckyblock) | `forge-1.20.1` | [c975ac2b0f00](https://github.com/alexsocha/luckyblock/commit/c975ac2b0f00b19a4d84fce58c846409cf96c998) |
 
 以上分支的构建配置均已核对为 1.20.1。铁魔法使用 `1.20.1-legacy`，其配置版本为 `1.20.1-3.4.0.11`；另一个 `1.20.1-dragon` 分支配置版本为 `1.20.1-3.1.7.1`。应用能源 2 选用 Forge 分支。这里的源码快照不代表对应发行包已经构建或运行验证。
 
@@ -39,11 +40,13 @@ Curios API 对应饰品栏扩展，当前参考版本为 `5.14.1+1.20.1`（Forge
 
 神秘遗物采用官方 `1.20.X` 分支，构建配置为 Minecraft `1.20.1` / Forge，Mod 版本 `2.30.1`。主源码位于 `Enigmatic-Legacy/src/main/java/com/aizistral/enigmaticlegacy/`，可参考饰品及 Curios 接入实现；授权文件为上游自定义的 `Enigmatic Legacy License, II Edition`（`LICENSE.md`），复用代码与资源前需单独核对。
 
+幸运方块采用原作者 Alex Socha（PlayerInDistress）的 `alexsocha/luckyblock` 仓库，选取 `forge-1.20.1` 分支。`project.yaml` 的 Forge 项目配置为 Minecraft `1.20.1`、Mod `13.0`；同一快照还包含其他平台目录，不代表那些平台也使用 1.20.1。随机结果核心位于 `LuckyBlock/common/src/commonMain/kotlin/drop/DropEvaluator.kt`，共享 JVM 适配在 `common/src/jvmMain/`，Forge 适配在 `forge/src/main/`。该快照根目录没有独立 LICENSE 文件，版权声明位于 `README.md`，为 All Rights Reserved；源码公开不代表可直接复制代码或资源到 PinkkiCore。
+
 从 PinkkiCore 根目录搜索；由于 `.local/` 被忽略，`rg` 需要显式加 `--no-ignore`：
 
 ```bash
 # 跨仓库搜索 Java 实现
-rg --no-ignore -n -g '*.java' 'class .*Screen|MenuType|Capability' .local/mod-sources
+rg --no-ignore -n -g '*.java' -g '*.kt' 'class .*Screen|MenuType|Capability' .local/mod-sources
 
 # 查找模型、语言、配方等资源
 rg --files --no-ignore .local/mod-sources/TinkersConstruct/src/main/resources

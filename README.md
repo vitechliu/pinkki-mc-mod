@@ -159,7 +159,7 @@ python3 scripts/smoke-server.py 1.20.1
 ## 参考资料
 
 - [Curios 饰品槽位接入约定](docs/curios-integration.md)：官方预设槽位与专属“粉饰（pinkki）”设计。
-- [Mod 源码参考库](docs/reference-mods.md)：十四个 Mod 的 1.20.1 本地源码、分支及检索方法。
+- [Mod 源码参考库](docs/reference-mods.md)：十五个 Mod 的 1.20.1 本地源码、分支及检索方法。
 
 - [Forge 1.20.1 开发入门](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/)
 - [Forge 1.19.1 官方下载](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.19.1.html)
