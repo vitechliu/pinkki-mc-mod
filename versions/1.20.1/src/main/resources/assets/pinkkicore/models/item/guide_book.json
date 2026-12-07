@@ -15,6 +15,12 @@
         "custom_model_data": 2
       },
       "model": "pinkkicore:item/advancement/hatched_dragon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "pinkkicore:item/advancement/jiaochou_cat"
     }
   ]
 }

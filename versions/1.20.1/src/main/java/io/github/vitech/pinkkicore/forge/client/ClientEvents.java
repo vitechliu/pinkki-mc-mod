@@ -29,6 +29,7 @@ public final class ClientEvents {
     }
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GUABA_YINGRONG.get(), GuabaYingrongRenderer::new);
+        event.registerEntityRenderer(ModEntities.JIAOCHOU_CAT.get(), JiaochouCatRenderer::new);
         event.registerEntityRenderer(ModEntities.PINKKI.get(), PinkkiRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLMAN.get(), ctx -> new NiumoMobRenderer(ctx, "bullman"));
         event.registerEntityRenderer(ModEntities.LAO_CAI.get(), ctx -> new NiumoMobRenderer(ctx, "lao_cai"));

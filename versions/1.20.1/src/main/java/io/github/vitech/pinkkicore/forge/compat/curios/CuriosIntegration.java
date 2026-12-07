@@ -50,6 +50,20 @@ public final class CuriosIntegration {
                 return "necklace".equals(context.identifier());
             }
         });
+        CuriosApi.registerCurio(ModItems.CAT_LOVER.get(), new ICurioItem() {
+            @Override public boolean canEquip(SlotContext context, ItemStack stack) {
+                return GalgameAccessories.SLOT.equals(context.identifier())
+                    && !wearingPinkki(context.entity(), ModItems.CAT_LOVER.get());
+            }
+            @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext context, UUID uuid, ItemStack stack) {
+                Multimap<Attribute, AttributeModifier> modifiers = HashMultimap.create();
+                if (GalgameAccessories.SLOT.equals(context.identifier())) {
+                    modifiers.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(uuid, "Cat lover speed", 0.10,
+                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+                }
+                return modifiers;
+            }
+        });
         registerPinkki(ModItems.GALGAME_HEART.get());
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CuriosIntegration::onApplicable);
         MinecraftForge.EVENT_BUS.addListener(CuriosIntegration::onCurioChange);

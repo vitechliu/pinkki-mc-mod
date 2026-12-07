@@ -30,6 +30,10 @@ public final class AccessoryProbe {
     private void started(ServerStartedEvent event) {
         try {
             var level = event.getServer().overworld();
+            if ("restore".equals(System.getProperty("pinkki.catProbe"))) {
+                CatPursuitChecks.verifyRestart(level);
+                return;
+            }
             var player = player(level);
             for (String id : new String[]{"guaba_hood", "pink_blessing"}) {
                 var recipe = level.getRecipeManager().byKey(new ResourceLocation("pinkkicore", id)).orElseThrow();
@@ -47,9 +51,11 @@ public final class AccessoryProbe {
                 check(!((net.minecraft.world.item.crafting.CraftingRecipe)recipe).matches(grid,level), "extra ingredient accepted");
             }
             AdvancementChecks.run(level);
+            CatPursuitChecks.run(level);
             check(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get()).getMaxStackSize() == 1, "ring stack size");
             if (ModList.get().isLoaded("curios")) {
                 CuriosChecks.run(player);
+                CatPursuitChecks.withCurios(level);
                 FiveCursesChecks.run(level);
             }
             else {
@@ -61,11 +67,14 @@ public final class AccessoryProbe {
                 check(player.addEffect(new MobEffectInstance(GuabaPotions.GUABA.get(),200)),"no-Curios potion behavior");
                 System.out.println("ACCESSORY optional Curios absent + recipes + items PASS");
             }
+            if ("prepare".equals(System.getProperty("pinkki.catProbe"))) CatPursuitChecks.prepareRestart(level);
             System.out.println("ACCESSORY_PROBE PASS");
         } catch (Throwable error) { error.printStackTrace(); System.out.println("ACCESSORY_PROBE FAIL " + error); }
     }
     static ServerPlayer player(ServerLevel level) {
-        UUID id = UUID.randomUUID();
+        return player(level, UUID.randomUUID());
+    }
+    static ServerPlayer player(ServerLevel level, UUID id) {
         var player = new ServerPlayer(level.getServer(), level, new GameProfile(id, "Ring" + id.toString().substring(0, 8)));
         var connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);

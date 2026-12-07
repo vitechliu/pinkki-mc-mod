@@ -1,4 +1,11 @@
 {
+  "entity.pinkkicore.jiaochou_cat": "浇愁猫",
+  "message.pinkkicore.jiaochou_cat.death": "浇愁猫：苦也！",
+  "item.pinkkicore.sorrow_tear": "愁神之泪",
+  "item.pinkkicore.cat_lover": "爱猫之人",
+  "tooltip.pinkkicore.cat_lover": "粉饰：移速 +10%，佩戴时不会引来新的浇愁猫。",
+  "advancements.pinkkicore.jiaochou_cat.title": "和你们虐猫区拼了！",
+  "advancements.pinkkicore.jiaochou_cat.description": "引来一只浇愁猫。",
   "item.pinkkicore.guaba": "瓜巴",
   "tooltip.pinkkicore.guaba": "一切瓜巴的起源",
   "material.pinkkicore.guaba": "瓜巴",

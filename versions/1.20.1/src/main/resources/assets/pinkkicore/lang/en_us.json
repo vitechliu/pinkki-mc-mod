@@ -1,4 +1,11 @@
 {
+  "entity.pinkkicore.jiaochou_cat": "Jiaochou Cat",
+  "message.pinkkicore.jiaochou_cat.death": "浇愁猫：苦也！",
+  "item.pinkkicore.sorrow_tear": "Tear of Sorrow",
+  "item.pinkkicore.cat_lover": "Cat Lover",
+  "tooltip.pinkkicore.cat_lover": "Pinkki slot: +10% movement speed. Prevents new Jiaochou Cats from spawning on you.",
+  "advancements.pinkkicore.jiaochou_cat.title": "No More Cat Cruelty!",
+  "advancements.pinkkicore.jiaochou_cat.description": "Draw the ire of a Jiaochou Cat.",
   "item.pinkkicore.guaba": "Guaba",
   "tooltip.pinkkicore.guaba": "The origin of all Guaba",
   "material.pinkkicore.guaba": "Guaba",

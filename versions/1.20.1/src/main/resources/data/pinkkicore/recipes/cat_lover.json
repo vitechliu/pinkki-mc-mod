@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "GTG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "pinkkicore:guaba"
+    },
+    "T": {
+      "item": "pinkkicore:sorrow_tear"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:cat_lover"
+  }
+}

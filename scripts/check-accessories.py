@@ -19,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--geckolib', type=Path, required=True)
     parser.add_argument('--extra-mod', type=Path, action='append', default=[], help='Optional local mod JAR for isolated coexistence checks')
+    parser.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
     args = parser.parse_args()
     library_root = ROOT / '.local/package-test/1.20.1'
     eula = library_root / 'eula.txt'
@@ -42,9 +43,17 @@ def main():
         'server-ip=127.0.0.1\nserver-port=25587\nlevel-name=accessory-test-world\n'
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'
         'difficulty=hard\nenable-rcon=false\nenable-query=false\nonline-mode=false\n')
+    boot(run, artifact, gecko, args.extra_mod, 'prepare' if args.check_restart else 'single')
+    if args.check_restart:
+        boot(run, artifact, gecko, args.extra_mod, 'restore')
+
+
+def boot(run, artifact, gecko, extra_mods, phase):
+    log_path = run / ('restart-console.log' if phase == 'restore' else 'console.log')
     java = ROOT / '.local/jdk-17/Contents/Home/bin/java'
     forge_args = run / 'libraries/net/minecraftforge/forge/1.20.1-47.4.28/unix_args.txt'
     process = subprocess.Popen([str(java), '-Xms256M', '-Xmx1536M', '-Djava.awt.headless=true',
+        '-Dpinkki.catProbe=' + phase,
         '@' + str(forge_args), '--nogui'], cwd=run, stdin=subprocess.PIPE,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
     lines = queue.Queue()
@@ -56,7 +65,7 @@ def main():
     ready = passed = stopped = sent = errors = False
     deadline = time.monotonic() + 240
     try:
-        with (run / 'console.log').open('w') as log:
+        with log_path.open('w') as log:
             while time.monotonic() < deadline:
                 try:
                     line = lines.get(timeout=1)
@@ -77,12 +86,12 @@ def main():
                     process.stdin.flush()
                     sent = True
             else:
-                raise TimeoutError(f'测试超时，日志：{run / "console.log"}')
+                raise TimeoutError(f'测试超时，日志：{log_path}')
         code = process.wait(timeout=30)
         result = dict(passed=code == 0 and ready and passed and stopped and not errors,
             exit_code=code, ready=ready, probe_pass=passed, stopped=stopped, errors=errors,
-            geckolib=gecko.name, extra_mods=[path.name for path in args.extra_mod], artifact_sha256=hashlib.sha256((mods / artifact.name).read_bytes()).hexdigest())
-        (run / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+            geckolib=gecko.name, extra_mods=[path.name for path in extra_mods], artifact_sha256=hashlib.sha256((run / "mods" / artifact.name).read_bytes()).hexdigest())
+        (run / ('restart-result.json' if phase == 'restore' else 'result.json')).write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps(result), run.relative_to(ROOT))
         if not result['passed']:
             raise SystemExit(1)

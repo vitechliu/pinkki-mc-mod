@@ -38,6 +38,7 @@ export default defineConfig({
         { text: '牛魔刀', link: '/niumo#niumato' },
         { text: '饰品', link: '/items#guaba-hood' },
         { text: '伍咒之戒', link: '/items#ring-of-five-curses' },
+        { text: '爱猫之人', link: '/jiaochou-cat#cat-lover' },
         { text: '粉饰', link: '/galgame#favorite-person' },
         { text: '牛魔饰品', link: '/niumo#niumo-helmet' }
       ] },
@@ -51,6 +52,7 @@ export default defineConfig({
         { text: '瓜巴龙与变种', link: '/bosses#guaba-dragon' },
         { text: '粉红妹', link: '/bosses#pinkki' },
         { text: '瓜巴影融', link: '/bosses#guaba-yingrong' },
+        { text: '浇愁猫', link: '/bosses#jiaochou-cat' },
         { text: '饼蛙', link: '/bosses#bingwa' },
         { text: '闪电苦力怕', link: '/items#charged-creeper-spawn-egg' },
         { text: '阵营与野外掉落', link: '/bosses#factions' },

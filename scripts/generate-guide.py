@@ -15,7 +15,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -26,7 +26,7 @@ ITEM_IMAGES.update({
 def read_pages(root, minecraft_version, primary):
     root = root.resolve()
     pages = {}
-    for page in (*LEGACY_PAGES, 'guide', 'galgame', 'niumo') if primary else LEGACY_PAGES:
+    for page in (*LEGACY_PAGES, 'guide', 'galgame', 'niumo', 'jiaochou-cat') if primary else LEGACY_PAGES:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
                         lambda match: match[2] if minecraft_version == match[1] else '', source, flags=re.S)
@@ -161,6 +161,7 @@ def player_chapters(pages):
     add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))
     add('galgame-soul', '旮旯之魂', part('galgame', 'galgame-soul'))
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))
+    add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
     add('demon-soul', '魔人之魂', part('niumo', 'demon-soul'))
 
     chapter('work-blocks', '工作方块')
@@ -189,6 +190,8 @@ def player_chapters(pages):
     add('niumo-helmet', '牛魔头盔', part('niumo', 'niumo-helmet'))
     add('niumo-whiskers', '牛魔绸鬓', part('niumo', 'niumo-whiskers'))
 
+    add('cat-lover', '爱猫之人', part('jiaochou-cat', 'cat-lover'))
+
     chapter('guaba-potions', '药水效果')
     add('guaba', '瓜巴药水', part('guaba-potions', children=False), part('guaba-potions', '酿造', heading=True),
         part('guaba-potions', '喷溅与滞留', heading=True))
@@ -208,6 +211,7 @@ def player_chapters(pages):
         add(anchor, title, part('bosses', anchor), part('items', anchor + '-spawn-egg'))
     add('charged-creeper-spawn-egg', '闪电苦力怕', part('items', 'charged-creeper-spawn-egg'))
     add('factions', '阵营与特殊敌对', part('bosses', 'factions'), part('bosses', '头顶名称', heading=True))
+    add('jiaochou-cat', '浇愁猫', part('bosses', 'jiaochou-cat'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))
 
     for entry in entries:
