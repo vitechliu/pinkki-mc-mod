@@ -41,21 +41,21 @@ import netherDragonEggGuaba from '../versions/1.20.1/src/main/resources/data/pin
 
 const items = {
   'minecraft:egg': { name: '鸡蛋', image: '/images/minecraft/egg.png' },
-  'pinkkicore:guaba_dragon_egg': { name: '瓜巴龙蛋', image: '/images/guaba_dragon_egg.png', link: '/items#guaba-dragon-eggs' },
-  'pinkkicore:pink_guaba_dragon_egg': { name: '粉红瓜巴龙蛋', image: '/images/pink_guaba_dragon_egg.png', link: '/items#guaba-dragon-eggs' },
-  'pinkkicore:thunder_guaba_dragon_egg': { name: '雷霆瓜巴龙蛋', image: '/images/thunder_guaba_dragon_egg.png', link: '/items#guaba-dragon-eggs' },
-  'pinkkicore:cloud_guaba_dragon_egg': { name: '云梦瓜巴龙蛋', image: '/images/cloud_guaba_dragon_egg.png', link: '/items#guaba-dragon-eggs' },
-  'pinkkicore:nether_guaba_dragon_egg': { name: '冥梦瓜巴龙蛋', image: '/images/nether_guaba_dragon_egg.png', link: '/items#guaba-dragon-eggs' },
+  'pinkkicore:guaba_dragon_egg': { name: '瓜巴龙蛋', image: '/images/guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
+  'pinkkicore:pink_guaba_dragon_egg': { name: '粉红瓜巴龙蛋', image: '/images/pink_guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
+  'pinkkicore:thunder_guaba_dragon_egg': { name: '雷霆瓜巴龙蛋', image: '/images/thunder_guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
+  'pinkkicore:cloud_guaba_dragon_egg': { name: '云梦瓜巴龙蛋', image: '/images/cloud_guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
+  'pinkkicore:nether_guaba_dragon_egg': { name: '冥梦瓜巴龙蛋', image: '/images/nether_guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
   '#minecraft:beds': { name: '任意颜色的床', image: '/images/minecraft/white_bed.png' },
-  'pinkkicore:guaba_bed': { name: '瓜巴床', image: '/images/guaba_bed.png', link: '/items#guaba-bed' },
+  'pinkkicore:guaba_bed': { name: '瓜巴床', image: '/images/guaba_bed.png', link: '/tools#guaba-bed' },
   'pinkkicore:cloud_dream': { name: '云梦', image: '/images/cloud_dream.png', link: '/items#cloud-dream' },
   'pinkkicore:guaba_cloud_dream': { name: '瓜巴云梦', image: '/images/guaba_cloud_dream.png', link: '/items#cloud-dream' },
   'pinkkicore:nether_dream': { name: '冥梦', image: '/images/nether_dream.png', link: '/items#nether-dream' },
   'pinkkicore:guaba_nether_dream': { name: '瓜巴冥梦', image: '/images/guaba_nether_dream.png', link: '/items#nether-dream' },
   'minecraft:crafting_table': { name: '工作台', image: '/images/minecraft/crafting_table.svg' },
   'pinkkicore:guaba_workbench': { name: '瓜巴工作台', image: '/images/guaba_workbench.svg', link: '/guaba-workbench' },
-  'pinkkicore:guaba_hood': { name: '瓜巴头套', image: '/images/guaba_hood.png', link: '/items#guaba-hood' },
-  'pinkkicore:pink_blessing': { name: '粉红之祝', image: '/images/pink_blessing.png', link: '/items#pink-blessing' },
+  'pinkkicore:guaba_hood': { name: '瓜巴头套', image: '/images/guaba_hood.png', link: '/equipment#guaba-hood' },
+  'pinkkicore:pink_blessing': { name: '粉红之祝', image: '/images/pink_blessing.png', link: '/equipment#pink-blessing' },
   'pinkkicore:pink_ore': { name: '粉红矿石', image: '/images/pink_ore.png' },
   'pinkkicore:deepslate_pink_ore': { name: '深层粉红矿石', image: '/images/deepslate_pink_ore.png' },
   'pinkkicore:raw_pink': { name: '粗粉红锭', image: '/images/raw_pink.png' },
@@ -75,9 +75,9 @@ const items = {
   'pinkkicore:thunder_guaba': { name: '雷霆瓜巴', image: '/images/thunder_guaba.png' },
   'pinkkicore:guaba_charging_station': { name: '瓜巴充电桩', image: '/images/guaba_charging_station.png' },
   'minecraft:bow': { name: '弓', image: '/images/minecraft/bow.png' },
-  'pinkkicore:guaba_bow': { name: '瓜巴弓', image: '/images/guaba_bow.png', link: '/items#guaba-bow' },
+  'pinkkicore:guaba_bow': { name: '瓜巴弓', image: '/images/guaba_bow.png', link: '/equipment#guaba-bow' },
   'minecraft:diamond_sword': { name: '钻石剑', image: '/images/minecraft/diamond_sword.png' },
-  'pinkkicore:guaba_sword': { name: '瓜巴剑', image: '/images/guaba_sword.png', link: '/items#guaba-sword' },
+  'pinkkicore:guaba_sword': { name: '瓜巴剑', image: '/images/guaba_sword.png', link: '/equipment#guaba-sword' },
   'minecraft:book': { name: '书', image: '/images/minecraft/book.png' },
   'pinkkicore:guide_book': { name: '瓜巴手册', image: '/images/guide_book.png', link: '/handbook' },
   'minecraft:melon_slice': { name: '西瓜片', image: '/images/minecraft/melon_slice.png' },
@@ -123,13 +123,13 @@ const items = {
 
 <GuabaConversion :recipe="swordConversion" :items="items" />
 
-保留输入钻石剑的附魔、名称和已消耗耐久。查看[瓜巴剑](./items.md#guaba-sword)。
+保留输入钻石剑的附魔、名称和已消耗耐久。查看[瓜巴剑](./equipment.md#guaba-sword)。
 
 ## 瓜巴弓 {#guaba-bow}
 
 <GuabaConversion :recipe="bowConversion" :items="items" />
 
-保留输入弓的附魔、名称和已消耗耐久。查看[瓜巴弓](./items.md#guaba-bow)。
+保留输入弓的附魔、名称和已消耗耐久。查看[瓜巴弓](./equipment.md#guaba-bow)。
 
 ## 瓜巴充电桩 {#guaba-charging-station}
 
@@ -141,7 +141,7 @@ const items = {
 
 <GuabaCharging :recipe="chargeCreeper" :items="items" />
 
-查看[充电桩操作与自动化](./items.md#guaba-charging-station)。
+查看[充电桩操作与自动化](./work-blocks.md#guaba-charging-station)。
 
 <!-- guide-mod: irons_spellbooks -->
 ## 铁魔法充能联动 {#irons-charging}
@@ -200,7 +200,7 @@ const items = {
 
 <GuabaConversion :recipe="bedConversion" :items="items" />
 
-图中以白床为例，原版所有颜色的床都可用。查看[瓜巴床的用法](./items.md#guaba-bed)。
+图中以白床为例，原版所有颜色的床都可用。查看[瓜巴床的用法](./tools.md#guaba-bed)。
 
 ## 瓜巴云梦 {#guaba-cloud-dream}
 

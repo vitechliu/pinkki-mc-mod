@@ -1,0 +1,89 @@
+# 道具
+
+<!-- wiki-only -->
+制作专用道具时，还会用到[张哥之爱](./galgame.md#zhang-fav)、[牛魔](./niumo.md#pinkki-nm)和[愁神之泪](./jiaochou-cat.md#sorrow-tear)。
+<!-- /wiki-only -->
+
+## 粉红矿 {#pink-ore}
+
+![粉红锭](/images/pink_ingot.png)
+
+粉红锭用于制作[瓜巴头套](./equipment.md#guaba-hood)、[粉红之祝](./equipment.md#pink-blessing)等装备。
+
+<!-- guide-summary: 主世界深处的粉红矿可用铁镐开采，矿石或掉落的粗粉红锭可熔炼成粉红锭，粉红粒和储存块可与锭或粗锭互相拆合。 -->
+
+### 矿石与获取 {#pink-ore-mining}
+
+![粉红矿石](/images/pink_ore.png)
+
+![深层粉红矿石](/images/deepslate_pink_ore.png)
+
+粉红矿石与深层粉红矿石生成于主世界地下，高度分布、矿脉大小与避开空气的规则沿用原版钻石矿，生成频率约高 25%，越靠近世界底部越常见。已有世界需要探索尚未生成的区块。
+
+使用铁镐或更好的镐挖掘，通常掉落 1 个粗粉红锭，时运可增加数量；精准采集获得矿石本身。
+
+### 粗粉红锭与粉红锭 {#pink-ingot}
+
+![粗粉红锭](/images/raw_pink.png)
+
+粗粉红锭或两种粉红矿石均可用[熔炉或高炉](./recipes.md#pink-smelting)炼成粉红锭，每份原料产出 1 锭。
+
+### 粉红粒与储存块 {#pink-storage}
+
+![粉红粒](/images/pink_nugget.png)
+
+![粉红块](/images/pink_block.png)
+
+![粗粉红块](/images/raw_pink_block.png)
+
+9 个粉红粒可合成 1 个粉红锭；9 个粉红锭可合成 1 个粉红块；9 个粗粉红锭可合成 1 个粗粉红块。均可反向拆分，见[压缩与拆分](./recipes.md#pink-storage)。以上物品与方块物品每组最多 64 个。
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴床 {#guaba-bed}
+
+![瓜巴床](/images/guaba_bed.png)
+
+用任意颜色的床和瓜巴[合成或加工](./recipes.md#guaba-bed)。瓜巴床在下界和末地使用时不会爆炸，入睡时会设置当地的重生点。约 3 秒后自然醒来，世界时间照常流逝。在下界完成短睡还会获得[冥梦](./items.md#nether-dream)。
+<!-- /guide-version -->
+
+## 瓜巴手册 {#guide-book}
+
+使用书和瓜巴[无序合成](./recipes.md#guide-book)，右键打开。可离线查阅道具、生物、工作台与配方，使用方法见[瓜巴手册](./handbook.md)。
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴龙蛋 {#guaba-dragon-eggs}
+
+![瓜巴龙蛋](/images/guaba_dragon_egg.png)
+![粉红瓜巴龙蛋](/images/pink_guaba_dragon_egg.png)
+![雷霆瓜巴龙蛋](/images/thunder_guaba_dragon_egg.png)
+![云梦瓜巴龙蛋](/images/cloud_guaba_dragon_egg.png)
+![冥梦瓜巴龙蛋](/images/nether_guaba_dragon_egg.png)
+
+手持龙蛋右键地面，召唤对应的[宠物瓜巴龙](./bosses.md#pet-guaba-dragons)。需要留出足够的放置空间。
+
+击杀[朱罗纪瓜巴龙](./bosses.md#guaba-dragon)可获得 1–2 枚普通龙蛋，也可用瓜巴与鸡蛋制作。普通龙蛋可进一步[合成或加工为四种龙蛋](./recipes.md#guaba-dragon-eggs)。云梦和冥梦配方各需八份同一种材料。
+<!-- /guide-version -->
+
+## 闪电苦力怕刷怪蛋 {#charged-creeper-spawn-egg}
+
+![闪电苦力怕刷怪蛋](/images/charged_creeper_spawn_egg.png)
+
+由[瓜巴充电桩](./recipes.md#guaba-charging)加工苦力怕刷怪蛋获得。对方块使用或由发射器发射，生成带电的苦力怕；不改变原版苦力怕刷怪蛋。对着刷怪笼使用时生成苦力怕，不修改刷怪笼。
+
+## 朱罗纪瓜巴龙刷怪蛋 {#guaba-dragon-spawn-egg}
+
+适用：Minecraft 1.20.1 Forge。注册 ID：`pinkkicore:guaba_dragon_spawn_egg`。使用后生成[朱罗纪瓜巴龙](./bosses.md#guaba-dragon)，位于创造模式的刷怪蛋分类。
+
+## 粉红妹刷怪蛋 {#pinkki-spawn-egg}
+
+注册 ID：`pinkkicore:pinkki_spawn_egg`。使用后生成[粉红妹](./bosses.md#pinkki)，位于创造模式的刷怪蛋分类。
+
+## 瓜巴影融刷怪蛋 {#guaba-yingrong-spawn-egg}
+
+注册 ID：`pinkkicore:guaba_yingrong_spawn_egg`。使用后生成[瓜巴影融](./bosses.md#guaba-yingrong)，位于创造模式的刷怪蛋分类。
+
+## 饼蛙刷怪蛋 {#bingwa-spawn-egg}
+
+注册 ID：`pinkkicore:bingwa_spawn_egg`。
+
+功能：对方块使用，召唤一只[饼蛙](./bosses.md#bingwa)。

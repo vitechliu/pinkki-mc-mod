@@ -22,7 +22,7 @@
 
 距离约 3–6 格时，它会停下蓄力，随后向前喷出持续约 **3 秒**的火焰。喷火最远约 **6 格**，每秒造成 2 点火焰伤害；喷射方向在开始时锁定，可以向侧面躲避。实心方块可挡住火焰，火焰不会点燃地形；一次动作结束后约有 8 秒喷火冷却。它自身免疫火焰和熔岩。
 
-可使用[朱罗纪瓜巴龙刷怪蛋](./items.md#guaba-dragon-spawn-egg)，或输入：
+可使用[朱罗纪瓜巴龙刷怪蛋](./tools.md#guaba-dragon-spawn-egg)，或输入：
 
 ```mcfunction
 /summon pinkkicore:guaba_dragon ~ ~ ~
@@ -31,11 +31,11 @@
 出生后会显示“朱罗纪瓜巴龙”，可用命名牌改名。
 
 <!-- guide-version: 1.20.1 -->
-击杀后会掉落 1–2 枚[瓜巴龙蛋](./items.md#guaba-dragon-eggs)。
+击杀后会掉落 1–2 枚[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)。
 
 ## 宠物瓜巴龙 {#pet-guaba-dragons}
 
-手持[瓜巴龙蛋](./items.md#guaba-dragon-eggs)右键地面召唤。瓜巴龙会跟随你，你攻击生物或被生物攻击时，它会协助战斗。它能咬击，也能在近距离停下蓄力喷吐。侧移可以躲开喷吐，墙壁也能挡住。喷吐只伤害瞄准的生物，你的宠物和队友都不会被它的攻击伤到。
+手持[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)右键地面召唤。瓜巴龙会跟随你，你攻击生物或被生物攻击时，它会协助战斗。它能咬击，也能在近距离停下蓄力喷吐。侧移可以躲开喷吐，墙壁也能挡住。喷吐只伤害瞄准的生物，你的宠物和队友都不会被它的攻击伤到。
 
 | 变体 | 能力 |
 | --- | --- |
@@ -50,7 +50,7 @@
 
 粉红妹是中立的人形 NPC，平时四处游荡、看向附近玩家，受到攻击后会近战反击。生命值为 20（10 颗心）。
 
-可使用[粉红妹刷怪蛋](./items.md#pinkki-spawn-egg)，或输入：
+可使用[粉红妹刷怪蛋](./tools.md#pinkki-spawn-egg)，或输入：
 
 ```mcfunction
 /summon pinkkicore:pinkki ~ ~ ~
@@ -64,7 +64,7 @@
 
 瓜巴影融是中立的人形 NPC，生命值为 20（10 颗心）。平时四处游荡、观察附近玩家，受击后会近战反击。
 
-使用[瓜巴影融刷怪蛋](./items.md#guaba-yingrong-spawn-egg)，或输入：
+使用[瓜巴影融刷怪蛋](./tools.md#guaba-yingrong-spawn-egg)，或输入：
 
 ```mcfunction
 /summon pinkkicore:guaba_yingrong ~ ~ ~
@@ -91,7 +91,7 @@
 | 生命值 | 20（10 颗心） |
 | 基础攻击伤害 | 3（1.5 颗心） |
 | 活动方式 | 陆地行走、跳跃，水中游泳，可在水下呼吸。 |
-| 出现方式 | 使用[饼蛙刷怪蛋](./items.md#bingwa-spawn-egg)或召唤指令，也会在主世界野外低概率出现。 |
+| 出现方式 | 使用[饼蛙刷怪蛋](./tools.md#bingwa-spawn-egg)或召唤指令，也会在主世界野外低概率出现。 |
 
 召唤指令：
 

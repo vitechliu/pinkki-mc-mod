@@ -12,9 +12,12 @@ hero:
       text: 查看项目
       link: https://github.com/vitechliu/pinkki-mc-mod
 features:
-  - title: 材料
-    details: 查阅瓜巴、雷霆瓜巴、粉红矿和梦系材料的获取与用途。
-    link: /items#guaba
+  - title: 基础材料
+    details: 查阅可制作装备部件的瓜巴、梦系材料、旮旯之魂与魔人之魂。
+    link: /items
+  - title: 道具
+    details: 查找粉红矿、专用合成原料、瓜巴床和龙蛋。
+    link: /tools
   - title: 工作方块
     details: 用瓜巴工作台和瓜巴充电桩加工材料。
     link: /guaba-workbench

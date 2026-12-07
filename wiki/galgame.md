@@ -61,6 +61,8 @@ const items = Object.fromEntries([
 
 ## 旮旯之魂 {#galgame-soul}
 
+![旮旯之魂](/images/galgame_soul.png)
+
 <CraftingRecipe :recipe="soul" :items="items" />
 
 三级装备材料，采掘等级为下界合金。

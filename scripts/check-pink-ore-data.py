@@ -83,8 +83,8 @@ def verify(archive, vanilla=None, *, detailed_guide=False):
     if detailed_guide:
         assert pink_recipes <= guide_ids, 'Missing offline Pink Ore recipe diagrams'
     else:
-        materials = next(entry for entry in guide['entries'] if entry['id'] == 'materials')
-        assert any(block.get('anchor') == 'pink-ore' for block in materials['blocks']), 'Missing Pink Ore material entry'
+        tools = next(entry for entry in guide['entries'] if entry['id'] == 'tools')
+        assert any(block.get('anchor') == 'pink-ore' for block in tools['blocks']), 'Missing Pink Ore item entry'
         assert pink_recipes.isdisjoint(guide_ids), 'Pink Ore derivative diagrams belong on the Wiki'
 
 

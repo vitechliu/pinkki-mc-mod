@@ -7,6 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_PAGES = ('handbook', 'items', 'guaba-workbench', 'guaba-potions', 'recipes', 'compatibility', 'bosses')
+ITEM_DETAIL_PAGES = ('tools', 'equipment', 'work-blocks')
 ITEM_IMAGES = {'/images/guaba_charging_station.png': 'pinkkicore:guaba_charging_station', '/images/charged_creeper_spawn_egg.png': 'pinkkicore:charged_creeper_spawn_egg', '/images/thunder_guaba.png': 'pinkkicore:thunder_guaba', '/images/guaba_bow.png': 'pinkkicore:guaba_bow', '/images/guaba_sword.png': 'pinkkicore:guaba_sword', '/images/guaba.png': 'pinkkicore:guaba',
                '/images/guaba_workbench.svg': 'pinkkicore:guaba_workbench'}
 ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
@@ -15,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -26,7 +27,10 @@ ITEM_IMAGES.update({
 def read_pages(root, minecraft_version, primary):
     root = root.resolve()
     pages = {}
-    for page in (*LEGACY_PAGES, 'guide', 'galgame', 'niumo', 'jiaochou-cat') if primary else LEGACY_PAGES:
+    sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
+    if primary:
+        sources += ('guide', 'galgame', 'niumo', 'jiaochou-cat')
+    for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
                         lambda match: match[2] if minecraft_version == match[1] else '', source, flags=re.S)
@@ -96,6 +100,17 @@ def read_pages(root, minecraft_version, primary):
         if required_mods:
             raise ValueError(f'{page}: unclosed guide-mod')
         pages[page] = dict(id=page, title=title, blocks=blocks)
+    if not primary:
+        # Older readers keep the original seven entries and resolve item links inside one chapter.
+        items = pages['items']
+        items['title'] = '道具与方块'
+        for detail in ITEM_DETAIL_PAGES:
+            items['blocks'].extend(pages.pop(detail)['blocks'])
+        for entry in pages.values():
+            for block in entry['blocks']:
+                if 'text' in block:
+                    for detail in ITEM_DETAIL_PAGES:
+                        block['text'] = block['text'].replace(f'./{detail}.md#', './items.md#')
     return pages
 
 
@@ -150,41 +165,50 @@ def player_chapters(pages):
     add('guide-book', '瓜巴手册', part('guide', 'guide-book'))
     add('reading', '阅读', part('handbook', 'reading'), part('handbook', '内容'))
 
-    chapter('materials', '材料')
+    chapter('materials', '基础材料')
+    add('', '', part('items', children=False))
     add('guaba', '瓜巴', part('items', 'guaba'), recipe('guaba'), part('compatibility', 'guaba'))
     add('thunder-guaba', '雷霆瓜巴', part('items', 'thunder-guaba'), part('compatibility', 'thunder-guaba'))
-    add('pink-ore', '粉红矿', part('items', 'pink-ore', children=False))
     add('cloud-dream', '云梦与瓜巴云梦', part('items', 'cloud-dream'), recipe('guaba-cloud-dream'))
     add('nether-dream', '冥梦与瓜巴冥梦', part('items', 'nether-dream'), recipe('guaba-nether-dream'))
     add('dream-materials', '梦系材料联动', part('compatibility', 'dream-materials'), required_mods=equipment_mods)
-    add('guaba-bed', '瓜巴床', part('items', 'guaba-bed'), recipe('guaba-bed'))
-    add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))
     add('galgame-soul', '旮旯之魂', part('galgame', 'galgame-soul'))
+    add('demon-soul', '魔人之魂', part('niumo', 'demon-soul'))
+
+    chapter('tools', '道具')
+    add('pink-ore', '粉红矿', part('tools', 'pink-ore', children=False))
+    add('guaba-bed', '瓜巴床', part('tools', 'guaba-bed'), recipe('guaba-bed'))
+    add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))
     add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
-    add('demon-soul', '魔人之魂', part('niumo', 'demon-soul'))
+
+    add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
+    for anchor, title in (('charged-creeper-spawn-egg', '闪电苦力怕刷怪蛋'), ('guaba-dragon-spawn-egg', '朱罗纪瓜巴龙刷怪蛋'),
+                          ('pinkki-spawn-egg', '粉红妹刷怪蛋'), ('guaba-yingrong-spawn-egg', '瓜巴影融刷怪蛋'),
+                          ('bingwa-spawn-egg', '饼蛙刷怪蛋')):
+        add(anchor, title, part('tools', anchor))
 
     chapter('work-blocks', '工作方块')
     add('guaba-workbench', '瓜巴工作台', part('guaba-workbench', children=False),
         recipe('guaba-workbench'), recipe('guaba-conversion'), part('guaba-workbench', '游戏内配方预览', heading=True),
         part('guaba-workbench', '获取与放置', heading=True), part('guaba-workbench', '红石控制', heading=True),
         part('guaba-workbench', '六面输入输出', heading=True))
-    add('guaba-charging-station', '瓜巴充电桩', part('items', 'guaba-charging-station'),
+    add('guaba-charging-station', '瓜巴充电桩', part('work-blocks', 'guaba-charging-station'),
         recipe('guaba-charging-station'), recipe('guaba-charging'))
     add('sword-in-stone', '石中剑', part('galgame', 'sword-in-stone'))
     add('galgame-arcade', '旮旯游戏机', part('galgame', 'galgame-arcade'))
     add('niumo-table', '牛魔台', part('niumo', 'niumo-table'))
     add('irons-charging', '铁魔法充能', part('recipes', 'irons-charging'), toc=False, required_mods=('irons_spellbooks',))
 
-    chapter('weapons', '基础武器')
-    add('guaba-sword', '瓜巴剑', part('items', 'guaba-sword'), recipe('guaba-sword'))
-    add('guaba-bow', '瓜巴弓', part('items', 'guaba-bow'), recipe('guaba-bow'))
+    chapter('weapons', '武器与饰品')
+    add('guaba-sword', '瓜巴剑', part('equipment', 'guaba-sword'), recipe('guaba-sword'))
+    add('guaba-bow', '瓜巴弓', part('equipment', 'guaba-bow'), recipe('guaba-bow'))
     add('niumato', '牛魔刀', part('niumo', 'niumato'))
     add('accessories', '饰品')
-    add('guaba-hood', '瓜巴头套', part('items', 'guaba-hood'), recipe('guaba-hood'), toc=False)
-    add('pink-blessing', '粉红之祝', part('items', 'pink-blessing'), recipe('pink-blessing'), toc=False)
+    add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'), toc=False)
+    add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'), toc=False)
 
-    add('ring-of-five-curses', '伍咒之戒', part('items', 'ring-of-five-curses'))
+    add('ring-of-five-curses', '伍咒之戒', part('equipment', 'ring-of-five-curses'))
     add('favorite-person', '最爱之人', part('galgame', 'favorite-person'))
     add('galgame-heart', '旮旯之心', part('galgame', 'galgame-heart'))
     add('niumo-helmet', '牛魔头盔', part('niumo', 'niumo-helmet'))
@@ -205,11 +229,9 @@ def player_chapters(pages):
     add('bullman', '牛人', part('niumo', 'bullman'))
     add('lao-cai', '又菜又爱玩', part('niumo', 'lao-cai'))
     add('guaba-dragon', '朱罗纪瓜巴龙', part('bosses', 'guaba-dragon'),
-        part('items', 'guaba-dragon-spawn-egg'), part('bosses', 'pet-guaba-dragons', heading=True),
-        part('items', 'guaba-dragon-eggs', heading=True), part('recipes', 'guaba-dragon-eggs'), toc='瓜巴龙与变种')
+        part('bosses', 'pet-guaba-dragons', heading=True), toc='瓜巴龙与变种')
     for anchor, title in (('pinkki', '粉红妹'), ('guaba-yingrong', '瓜巴影融'), ('bingwa', '饼蛙')):
-        add(anchor, title, part('bosses', anchor), part('items', anchor + '-spawn-egg'))
-    add('charged-creeper-spawn-egg', '闪电苦力怕', part('items', 'charged-creeper-spawn-egg'))
+        add(anchor, title, part('bosses', anchor))
     add('factions', '阵营与特殊敌对', part('bosses', 'factions'), part('bosses', '头顶名称', heading=True))
     add('jiaochou-cat', '浇愁猫', part('bosses', 'jiaochou-cat'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))

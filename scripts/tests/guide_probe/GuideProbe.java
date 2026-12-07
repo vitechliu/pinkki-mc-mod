@@ -47,7 +47,7 @@ public final class GuideProbe {
             try (var reader = new InputStreamReader(GuideBook.class.getResourceAsStream("/assets/pinkkicore/guide/zh_cn.json"), StandardCharsets.UTF_8)) {
                 var book = GuideBook.read(reader);
                 check(book.entries().stream().map(GuideBook.Entry::title).toList().equals(java.util.List.of(
-                        "序章", "材料", "工作方块", "基础武器", "药水效果", "生物")), "Wiki chapter order");
+                        "序章", "基础材料", "道具", "工作方块", "武器与饰品", "药水效果", "生物")), "Wiki chapter order");
                 check(book.entries().stream().anyMatch(e -> e.matches("六面") && e.id().equals("work-blocks")), "Chinese body search");
                 check(book.entries().stream().anyMatch(e -> e.matches("瓜巴手册") && e.id().equals("handbook")), "Chinese title search");
                 check(book.entries().stream().anyMatch(e -> e.matches("瓜巴充电桩") && e.id().equals("work-blocks")), "subsection title search");

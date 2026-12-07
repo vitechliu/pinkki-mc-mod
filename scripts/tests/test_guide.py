@@ -15,7 +15,7 @@ class GuideContentTest(unittest.TestCase):
     def test_current_player_pages_compile_with_native_recipe_blocks(self):
         book = guide.compile_book()
         entries = {entry['id']: entry for entry in book['entries']}
-        self.assertEqual([entry['title'] for entry in entries.values()], ['序章', '材料', '工作方块', '基础武器', '药水效果', '生物'])
+        self.assertEqual([entry['title'] for entry in entries.values()], ['序章', '基础材料', '道具', '工作方块', '武器与饰品', '药水效果', '生物'])
         self.assertIn('pinkkicore:guide_book', recipe_ids(entries['handbook']))
         self.assertIn('pinkkicore:guaba_conversion/dirt_to_mud', recipe_ids(entries['work-blocks']))
         work_blocks = entries['work-blocks']['blocks']
@@ -33,6 +33,15 @@ class GuideContentTest(unittest.TestCase):
         for block_type in ('brewing', 'potion_stats'):
             self.assertEqual({b['id'] for b in entries['guaba-potions']['blocks'] if b['type'] == block_type}, {'guaba', 'thunder_guaba'})
         self.assertIn('雷击强度和间隔不随等级变化', str(entries['guaba-potions']))
+
+    def test_basic_material_chapter_matches_all_three_equipment_hosts(self):
+        data = ROOT / 'versions/1.20.1/src/main/resources/data'
+        materials = next(entry for entry in guide.compile_book()['entries'] if entry['id'] == 'materials')
+        icons = {b['id'].removeprefix('pinkkicore:') for b in materials['blocks'] if b['type'] == 'item'}
+        for pattern in ('pinkkicore/silentgear_materials/*.json',
+                        'pinkkicore/tinkering/materials/definition/*.json', 'tetra/materials/*/pinkkicore_*.json'):
+            with self.subTest(pattern=pattern):
+                self.assertEqual(icons, {p.stem.removeprefix('pinkkicore_') for p in data.glob(pattern)})
 
     def test_versions_and_pink_derivative_recipes_stay_on_wiki(self):
         book = guide.compile_book()

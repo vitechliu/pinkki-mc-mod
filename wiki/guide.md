@@ -35,9 +35,10 @@ PinkkiCore 当前项目版本为 **0.1.0**。按你的 Minecraft 和加载器版
 
 ## 阅读目录
 
-- [材料](./items.md#guaba)
+- [基础材料](./items.md)
+- [道具](./tools.md)
 - [工作方块](./guaba-workbench.md)
-- [基础武器](./items.md#guaba-sword)
+- [武器与饰品](./equipment.md)
 - [药水效果](./guaba-potions.md)
 - [生物](./bosses.md#guaba-dragon)
 
