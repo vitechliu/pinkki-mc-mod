@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinkkiCore · 结构预览</title>
+<link rel="stylesheet" href="/style.css">
+<header><span class="mark" aria-hidden="true">P</span><strong>PinkkiCore</strong><span class="divider">/</span><span>结构预览</span><span class="version">Java 1.20.1</span></header>
+<main>
+  <section class="workspace">
+    <div class="heading"><div><p id="group">原版示例</p><h1 id="name">平原村庄小屋</h1></div><button id="reset">重置视角</button></div>
+    <div class="stage"><canvas aria-label="结构三维视图，通过拖动旋转、滚轮缩放"></canvas><div id="status" role="status">正在读取结构…</div>
+      <div class="zooms"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">+</button></div>
+    </div>
+    <div class="layer"><label for="layer">剖面高度</label><input id="layer" type="range" min="0" max="0" value="0" disabled><output id="height">—</output></div>
+    <small>拖动旋转 · 滚轮缩放 · Shift 拖动或右键拖动平移</small>
+  </section>
+  <aside>
+    <section><h2>结构库</h2><div class="actions"><button class="primary" id="open">打开 .nbt 文件</button><button id="refresh">刷新目录</button></div>
+      <input type="file" accept=".nbt" hidden id="file"><label class="field" for="library">已发现的结构</label><select id="library"><option value="demo">原版示例 · 平原村庄小屋</option></select>
+      <p class="note" id="libraryStatus">也可把结构文件拖入页面。</p></section>
+    <section><h2>结构信息</h2><dl><dt>尺寸 X × Y × Z</dt><dd id="size">—</dd><dt>非空气方块数</dt><dd id="blocks">—</dd><dt>数据版本</dt><dd id="version">—</dd><dt>保存的实体</dt><dd id="entities">—</dd></dl><p class="note" id="limits"></p></section>
+    <section><h2>容器与战利品</h2><ul id="containers"><li>等待结构数据</li></ul></section>
+  </aside>
+</main>
+<script type="module" src="/app.js"></script>
+</html>

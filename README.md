@@ -156,6 +156,10 @@ python3 scripts/smoke-server.py 1.20.1
 
 详见 [GitHub 发布说明](docs/release.md)、[代码结构与版本策略](docs/architecture.md) 和 [本次验证记录](docs/verification.md)。
 
+## 结构制作
+
+从原版存档手动选区、配置战利品箱并接入 Forge 1.20.1，见[结构制作指南](docs/structure-authoring.md)。[本地 3D 预览工具](tools/structure-preview/README.md)可直接打开结构方块导出的 NBT。
+
 ## 参考资料
 
 - [Curios 饰品槽位接入约定](docs/curios-integration.md)：官方预设槽位与专属“粉饰（pinkki）”设计。
