@@ -1,4 +1,11 @@
 {
+  "entity.pinkkicore.silence_mo_gan": "默感",
+  "item.pinkkicore.silence_core": "沉默之核",
+  "item.pinkkicore.silent_blade": "无声之刃",
+  "item.pinkkicore.silence_guaba_dragon_egg": "默感瓜巴龙蛋",
+  "entity.pinkkicore.pet_silence_guaba_dragon": "默感瓜巴龙",
+  "advancements.pinkkicore.entered_silence.title": "是你，默感？！",
+  "advancements.pinkkicore.entered_silence.description": "首次踏入沉默领域。",
   "entity.pinkkicore.jiaochou_cat": "浇愁猫",
   "message.pinkkicore.jiaochou_cat.death": "浇愁猫：苦也！",
   "item.pinkkicore.sorrow_tear": "愁神之泪",

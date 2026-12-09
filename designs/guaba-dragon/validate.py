@@ -104,7 +104,7 @@ assert png.startswith(b'\x89PNG\r\n\x1a\n')
 assert struct.unpack('>II', png[16:24]) == (512, 512)
 assert base64.b64decode(bb['textures'][0]['source'].split(',', 1)[1]) == png
 assert review['texture'] == bb['textures'][0]['source']
-assert len(review['variants']) == len(bb['textures']) == 4
+assert len(review['variants']) == len(bb['textures']) == 5
 for texture in bb['textures']:
     path = HERE / 'textures' / texture['name']
     assert review['variants'][path.stem] == texture['source']

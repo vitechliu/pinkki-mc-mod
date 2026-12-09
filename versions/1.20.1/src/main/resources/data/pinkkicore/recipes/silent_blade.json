@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "PSP",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "pinkkicore:silence_core"
+    },
+    "P": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "S": {
+      "item": "minecraft:diamond_sword"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:silent_blade"
+  }
+}

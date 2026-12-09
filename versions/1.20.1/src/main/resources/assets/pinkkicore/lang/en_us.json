@@ -1,4 +1,11 @@
 {
+  "entity.pinkkicore.silence_mo_gan": "Mo Gan",
+  "item.pinkkicore.silence_core": "Silence Core",
+  "item.pinkkicore.silent_blade": "Silent Blade",
+  "item.pinkkicore.silence_guaba_dragon_egg": "Mo Gan Guaba Dragon Egg",
+  "entity.pinkkicore.pet_silence_guaba_dragon": "Mo Gan Guaba Dragon",
+  "advancements.pinkkicore.entered_silence.title": "Is That You, Mo Gan?!",
+  "advancements.pinkkicore.entered_silence.description": "Enter a silence field for the first time.",
   "entity.pinkkicore.jiaochou_cat": "Jiaochou Cat",
   "message.pinkkicore.jiaochou_cat.death": "浇愁猫：苦也！",
   "item.pinkkicore.sorrow_tear": "Tear of Sorrow",

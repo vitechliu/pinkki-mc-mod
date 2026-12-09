@@ -49,6 +49,10 @@ public final class ModEntities {
         EntityType.Builder.of(JiaochouCat::new, MobCategory.MONSTER)
             .sized(0.6F, 0.7F).clientTrackingRange(8).build(ModInfo.ID + ":jiaochou_cat"));
 
+    public static final RegistryObject<EntityType<SilenceMoGan>> SILENCE_MO_GAN = ENTITIES.register("silence_mo_gan", () ->
+        EntityType.Builder.of(SilenceMoGan::new, MobCategory.CREATURE)
+            .sized(0.6F, 1.8F).clientTrackingRange(8).build(ModInfo.ID + ":silence_mo_gan"));
+
     private ModEntities() {}
 
     public static void register(IEventBus bus) {
@@ -65,6 +69,7 @@ public final class ModEntities {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(GUABA_YINGRONG.get(), GuabaYingrongEntity.createAttributes().build());
         event.put(JIAOCHOU_CAT.get(), JiaochouCat.attributes().build());
+        event.put(SILENCE_MO_GAN.get(), SilenceMoGan.attributes().build());
         event.put(PINKKI.get(), PinkkiEntity.createAttributes().build());
         event.put(GUABA_DRAGON.get(), GuabaDragonEntity.createAttributes().build());
         event.put(PET_GUABA_DRAGON.get(), PetGuabaDragonEntity.createAttributes().build());

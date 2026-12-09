@@ -215,6 +215,8 @@ const items = {
 <!-- guide-version: 1.20.1 -->
 ## 瓜巴龙蛋 {#guaba-dragon-eggs}
 
+[默感瓜巴龙蛋的合成图](./silence.md#silence-dragon)。
+
 ### 普通瓜巴龙蛋
 
 <CraftingRecipe :recipe="dragonEgg" :items="items" />

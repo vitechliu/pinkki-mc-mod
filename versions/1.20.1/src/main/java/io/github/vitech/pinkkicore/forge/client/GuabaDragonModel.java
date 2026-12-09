@@ -17,6 +17,8 @@ public final class GuabaDragonModel<T extends Mob & GeoEntity> extends GeoModel<
     private static final ResourceLocation CLOUD = variantTexture(GuabaDragonVariant.CLOUD);
     private static final ResourceLocation NETHER = variantTexture(GuabaDragonVariant.NETHER);
 
+    private static final ResourceLocation SILENCE = variantTexture(GuabaDragonVariant.SILENCE);
+
     private static ResourceLocation variantTexture(GuabaDragonVariant variant) {
         return new ResourceLocation(ModInfo.ID, "textures/entity/" + variant.id() + ".png");
     }
@@ -24,6 +26,7 @@ public final class GuabaDragonModel<T extends Mob & GeoEntity> extends GeoModel<
     @Override public ResourceLocation getTextureResource(T entity) {
         if (!(entity instanceof PetGuabaDragonEntity pet)) return TEXTURE;
         return switch (pet.getVariant()) {
+            case SILENCE -> SILENCE;
             case PINK -> PINK;
             case CLOUD -> CLOUD;
             case NETHER -> NETHER;

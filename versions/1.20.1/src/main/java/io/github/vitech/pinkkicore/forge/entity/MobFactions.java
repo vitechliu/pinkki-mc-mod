@@ -28,7 +28,8 @@ public final class MobFactions {
 
     @SubscribeEvent public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || !(event.getEntity() instanceof Mob mob)
-                || !isPinkkiCoreMob(mob) || mob instanceof GuabaYingrongEntity || mob instanceof JiaochouCat) return;
+                || !isPinkkiCoreMob(mob) || mob instanceof GuabaYingrongEntity || mob instanceof JiaochouCat
+                || mob instanceof SilenceMoGan || mob instanceof PetGuabaDragonEntity pet && pet.getVariant() == GuabaDragonVariant.SILENCE) return;
         // Dimension transfer can join the same object twice. Never accumulate duplicate goals.
         if (mob.targetSelector.getAvailableGoals().stream().noneMatch(goal -> goal.getGoal() instanceof AttackYingrongGoal)) {
             // All existing retaliation/player acquisition goals have priority 1 or greater.

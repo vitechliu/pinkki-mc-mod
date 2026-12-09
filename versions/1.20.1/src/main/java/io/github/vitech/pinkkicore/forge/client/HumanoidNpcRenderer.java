@@ -1,7 +1,7 @@
 package io.github.vitech.pinkkicore.forge.client;
 
 import io.github.vitech.pinkkicore.core.ModInfo;
-import io.github.vitech.pinkkicore.forge.entity.HumanoidNpcEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
-public class HumanoidNpcRenderer<T extends HumanoidNpcEntity> extends MobRenderer<T, PlayerModel<T>> {
+public class HumanoidNpcRenderer<T extends Mob> extends MobRenderer<T, PlayerModel<T>> {
     private final ResourceLocation texture;
     public HumanoidNpcRenderer(EntityRendererProvider.Context context, String textureName) {
         super(context, new Model<T>(context.bakeLayer(ModelLayers.PLAYER_SLIM)), 0.5F);
@@ -28,7 +28,7 @@ public class HumanoidNpcRenderer<T extends HumanoidNpcEntity> extends MobRendere
     }
     @Override public ResourceLocation getTextureLocation(T entity) { return texture; }
 
-    private static final class Model<T extends HumanoidNpcEntity> extends PlayerModel<T> {
+    private static final class Model<T extends Mob> extends PlayerModel<T> {
         Model(ModelPart root) { super(root, true); }
         @Override public void setupAnim(T entity, float limbSwing, float limbAmount,
                                         float age, float yaw, float pitch) {

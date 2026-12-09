@@ -29,6 +29,7 @@ export default defineConfig({
         { text: '粉红矿', link: '/tools#pink-ore' },
         { text: '张哥之爱', link: '/galgame#zhang-fav' },
         { text: '牛魔', link: '/niumo#pinkki-nm' },
+        { text: '沉默之核', link: '/silence#silence-core' },
         { text: '愁神之泪', link: '/jiaochou-cat#sorrow-tear' },
         { text: '瓜巴床', link: '/tools#guaba-bed' },
         { text: '瓜巴龙蛋', link: '/tools#guaba-dragon-eggs' },
@@ -43,6 +44,7 @@ export default defineConfig({
       { text: '武器与饰品', link: '/equipment', items: [
         { text: '瓜巴剑', link: '/equipment#guaba-sword' },
         { text: '瓜巴弓', link: '/equipment#guaba-bow' },
+        { text: '无声之刃', link: '/silence#silent-blade' },
         { text: '牛魔刀', link: '/niumo#niumato' },
         { text: '饰品', link: '/equipment#guaba-hood' },
         { text: '伍咒之戒', link: '/equipment#ring-of-five-curses' },
@@ -57,7 +59,9 @@ export default defineConfig({
         { text: '牛魔', link: '/niumo#niumo' }
       ] },
       { text: '生物', items: [
+        { text: '默感瓜巴龙', link: '/silence#silence-dragon' },
         { text: '瓜巴龙与变种', link: '/bosses#guaba-dragon' },
+        { text: '默感与沉默领域', link: '/silence#mo-gan' },
         { text: '粉红妹', link: '/bosses#pinkki' },
         { text: '瓜巴影融', link: '/bosses#guaba-yingrong' },
         { text: '浇愁猫', link: '/bosses#jiaochou-cat' },

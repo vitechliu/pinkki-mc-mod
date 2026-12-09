@@ -77,6 +77,10 @@ public final class ModItems {
     public static final RegistryObject<Item> CLOUD_GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.CLOUD);
     public static final RegistryObject<Item> NETHER_GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.NETHER);
 
+    public static final RegistryObject<Item> SILENCE_GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.SILENCE);
+    public static final RegistryObject<Item> SILENCE_CORE = ITEMS.register("silence_core", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SILENT_BLADE = ITEMS.register("silent_blade", SilentBladeItem::new);
+
     private static RegistryObject<Item> dragonEgg(GuabaDragonVariant variant) {
         return ITEMS.register(variant.eggId(), () -> new GuabaDragonEggItem(variant));
     }
@@ -97,6 +101,7 @@ public final class ModItems {
             event.accept(THUNDER_GUABA_DRAGON_EGG);
             event.accept(CLOUD_GUABA_DRAGON_EGG);
             event.accept(NETHER_GUABA_DRAGON_EGG);
+            event.accept(SILENCE_GUABA_DRAGON_EGG);
             event.accept(CHARGED_CREEPER_EGG);
             event.accept(PINKKI_SPAWN_EGG);
             event.accept(GUABA_YINGRONG_SPAWN_EGG);
@@ -108,6 +113,7 @@ public final class ModItems {
             event.accept(ZHANG_FAV);
             event.accept(NIUMO);
             event.accept(DEMON_SOUL);
+            event.accept(SILENCE_CORE);
             event.accept(GALGAME_SOUL);
             event.accept(GUABA);
             event.accept(THUNDER_GUABA);
@@ -120,6 +126,7 @@ public final class ModItems {
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);
             event.accept(NIUMATO);
+            event.accept(SILENT_BLADE);
             event.accept(NIUMO_HELMET);
             event.accept(NIUMO_WHISKERS);
             event.accept(CAT_LOVER);

@@ -16,6 +16,7 @@ VARIANT_COLORS = {
     'pink_guaba_dragon': ((210, 76, 122), (255, 190, 211), (241, 112, 160), (133, 53, 104), (231, 142, 189)),
     'cloud_guaba_dragon': ((215, 229, 240), (250, 250, 245), (178, 210, 232), (111, 150, 181), (166, 202, 220)),
     'nether_guaba_dragon': ((118, 30, 40), (217, 86, 52), (175, 46, 41), (56, 20, 36), (124, 45, 64)),
+    'silence_guaba_dragon': ((26, 25, 32), (66, 64, 78), (42, 40, 53), (16, 16, 23), (86, 82, 98)),
 }
 VARIANT_PALETTES = {name: {**PALETTE, **dict(zip(('red', 'gold', 'orange', 'blue', 'cyan'), colors))}
                     for name, colors in VARIANT_COLORS.items()}
@@ -163,6 +164,7 @@ EGG_COLORS = {
     'pink_guaba_dragon_egg': ('71364e','fff1f8','f8c9df','da93b7','b5779e','db5791','f788b0','ad466f'),
     'thunder_guaba_dragon_egg': ('22395e','e5f5ff','bcdaf3','7399c2','506d9e','ffbd50','fff48a','4591dd'),
     'cloud_guaba_dragon_egg': ('496884','ffffff','e5f4fb','bad2e4','91b2cd','94cfe5','f8ffff','7399cc'),
+    'silence_guaba_dragon_egg': ('101016','888491','5f5d68','46434e','292731','393641','696575','221f2b'),
     'nether_guaba_dragon_egg': ('3c212d','ffac86','da765f','a54744','74333f','e55338','ff9848','a92442'),
 }
 

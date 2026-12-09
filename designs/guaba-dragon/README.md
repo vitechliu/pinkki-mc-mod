@@ -29,9 +29,9 @@
 
 ## 文件与复现
 
-- `guaba_dragon.bbmodel`：Blockbench 4.10 GeckoLib 工程，内嵌四套贴图和五段动作。主贴图分配给各面，在纹理列表可将其他配色应用到全模型。
+- `guaba_dragon.bbmodel`：Blockbench 4.10 GeckoLib 工程，内嵌五套贴图和五段动作。主贴图分配给各面，在纹理列表可将其他配色应用到全模型。
 - `guaba_dragon.geo.json` / `guaba_dragon.animation.json` / `textures/guaba_dragon.png`：与 1.20.1 入包文件一致。
-- `review.html`：内嵌真实导出数据的离线 WebGL 审阅器，无 CDN。支持四套配色、旋转、缩放、四向视角、播放/暂停、时间轴、骨骼和背鬃开关。
+- `review.html`：内嵌真实导出数据的离线 WebGL 审阅器，无 CDN。支持五套配色、旋转、缩放、四向视角、播放/暂停、时间轴、骨骼和背鬃开关。
 - `generate.py` / `review-template.html`：确定性生成源，建模和渲染基础由 `designs/bingwa/` 适配，不修改饼蛙资产。
 - `validate.py`：坐标与 UV 往返、PNG 数据与 CRC、骨骼层级、关键帧和审阅数据一致性。
 - `check-geckolib.py` / `GeckoAssetCheck.java`：使用本地缓存的最低 GeckoLib 4.2.3 / Forge 1.20.1 解析，不启动游戏。
@@ -42,9 +42,9 @@ python3 designs/guaba-dragon/validate.py
 python3 designs/guaba-dragon/check-geckolib.py
 ```
 
-生成后将几何、动画和龙身贴图同步到 1.20.1 资源。五枚龙蛋图标由生成器的 16×16 像素图案与各自配色生成，同时供游戏和 Wiki 使用。发行校验核对源资产、Wiki 图标和入包文件的一致性。
+生成后将几何、动画和龙身贴图同步到 1.20.1 资源。六枚龙蛋图标由生成器的 16×16 像素图案与各自配色生成，同时供游戏和 Wiki 使用。发行校验核对源资产、Wiki 图标和入包文件的一致性。
 
-普通宠物及雷霆沿用朱罗纪瓜巴龙的底色。粉红从躯干到颈腹改用玫瑰粉渐变色组，云梦采用白色与浅蓝，冥梦采用深红与暗紫。雷霆电弧和云雾粒子在游戏服务端生成。
+普通宠物及雷霆沿用朱罗纪瓜巴龙的底色。粉红从躯干到颈腹改用玫瑰粉渐变色组，云梦采用白色与浅蓝，冥梦采用深红与暗紫，默感采用炭黑与灰紫。雷霆电弧和云雾粒子在游戏服务端生成。
 
 ## 审阅边界
 

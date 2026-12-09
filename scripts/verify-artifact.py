@@ -267,7 +267,7 @@ def main():
             assert dragon_loot == {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [
                 {"type": "minecraft:item", "name": "pinkkicore:guaba_dragon_egg", "functions": [
                     {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}]}]}
-            dragon_variants = ("", "pink_", "thunder_", "cloud_", "nether_")
+            dragon_variants = ("", "pink_", "thunder_", "cloud_", "nether_", "silence_")
             for prefix in dragon_variants:
                 egg_id = f"{prefix}guaba_dragon_egg"
                 assert json.loads(archive.read(f"assets/pinkkicore/models/item/{egg_id}.json")) == {
@@ -275,7 +275,7 @@ def main():
                 icon = archive.read(f"assets/pinkkicore/textures/item/{egg_id}.png")
                 assert icon == (ROOT / "designs/guaba-dragon/textures" / f"{egg_id}.png").read_bytes()
                 assert icon == (ROOT / "wiki/public/images" / f"{egg_id}.png").read_bytes()
-            for variant in ("pink", "cloud", "nether"):
+            for variant in ("pink", "cloud", "nether", "silence"):
                 texture_name = f"{variant}_guaba_dragon.png"
                 assert archive.read(f"assets/pinkkicore/textures/entity/{texture_name}") == (ROOT / "designs/guaba-dragon/textures" / texture_name).read_bytes()
             assert json.loads(archive.read("data/pinkkicore/tags/worldgen/biome/guaba_dragon_spawns.json"))["values"] == ["#minecraft:is_nether", "#minecraft:is_badlands"]

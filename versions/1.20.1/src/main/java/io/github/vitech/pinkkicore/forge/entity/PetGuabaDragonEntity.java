@@ -151,6 +151,7 @@ public final class PetGuabaDragonEntity extends TamableAnimal implements GeoEnti
     }
 
     private boolean isCombatTarget(LivingEntity victim) {
+        if (getVariant() == GuabaDragonVariant.SILENCE) return false;
         LivingEntity owner = getOwner();
         return owner != null && owner.isAlive() && !owner.isSpectator()
             && victim != null && victim != this && !(victim instanceof Player) && victim.isAlive()

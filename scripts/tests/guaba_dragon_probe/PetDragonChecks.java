@@ -77,8 +77,9 @@ final class PetDragonChecks {
         checkEggs();
         checkRecipes();
         checkNetherAttributes();
-        followPet = pet(GuabaDragonVariant.NORMAL, 135, 100, 7);
-        System.out.println("GUABA_DRAGON_PETS five eggs + consumption + collision + variant/owner/name NBT + all recipes + Nether stats PASS");
+        SilenceChecks.run(level, owner, otherPlayer);
+        followPet = pet(GuabaDragonVariant.SILENCE, 135, 100, 7);
+        System.out.println("GUABA_DRAGON_PETS six eggs + consumption + collision + variant/owner/name NBT + all recipes + Nether stats PASS");
     }
 
     private FakePlayer player(String uuid, String name, double x, double z) {
@@ -96,6 +97,7 @@ final class PetDragonChecks {
             new VariantCase(ModItems.PINK_GUABA_DRAGON_EGG.get(), GuabaDragonVariant.PINK, 120, 0.23),
             new VariantCase(ModItems.THUNDER_GUABA_DRAGON_EGG.get(), GuabaDragonVariant.THUNDER, 30, 0.69),
             new VariantCase(ModItems.CLOUD_GUABA_DRAGON_EGG.get(), GuabaDragonVariant.CLOUD, 30, 0.46),
+            new VariantCase(ModItems.SILENCE_GUABA_DRAGON_EGG.get(), GuabaDragonVariant.SILENCE, 30, 0.23),
             new VariantCase(ModItems.NETHER_GUABA_DRAGON_EGG.get(), GuabaDragonVariant.NETHER, 30, 0.23));
         for (VariantCase variant : variants) {
             owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(variant.egg(), 2));
@@ -134,6 +136,12 @@ final class PetDragonChecks {
         grid.setItem(0, new ItemStack(Items.EGG));
         grid.setItem(7, new ItemStack(ModItems.GUABA.get()));
         check(craft(grid).is(ModItems.GUABA_DRAGON_EGG.get()), "ordinary shapeless recipe");
+        for (int index : new int[]{1, 7}) grid.setItem(index, new ItemStack(ModItems.SILENCE_CORE.get()));
+        grid.setItem(0, ItemStack.EMPTY);
+        for (int index : new int[]{3, 5}) grid.setItem(index, new ItemStack(PinkOreContent.INGOT.get()));
+        grid.setItem(4, new ItemStack(Items.DIAMOND_SWORD));
+        check(craft(grid).is(ModItems.SILENT_BLADE.get()), "silent blade recipe");
+        checkRing(grid, ModItems.SILENCE_CORE.get(), ModItems.SILENCE_GUABA_DRAGON_EGG.get());
         checkRing(grid, PinkOreContent.INGOT.get(), ModItems.PINK_GUABA_DRAGON_EGG.get());
         checkRing(grid, ModItems.CLOUD_DREAM.get(), ModItems.CLOUD_GUABA_DRAGON_EGG.get());
         grid.setItem(1, new ItemStack(ModItems.GUABA_CLOUD_DREAM.get()));

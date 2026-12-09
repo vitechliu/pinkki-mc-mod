@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:silence_core"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.entered_silence.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.entered_silence.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:entered_silence"
+    }
+  }
+}

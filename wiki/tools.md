@@ -59,9 +59,11 @@
 ![云梦瓜巴龙蛋](/images/cloud_guaba_dragon_egg.png)
 ![冥梦瓜巴龙蛋](/images/nether_guaba_dragon_egg.png)
 
+![默感瓜巴龙蛋](/images/silence_guaba_dragon_egg.png)
+
 手持龙蛋右键地面，召唤对应的[宠物瓜巴龙](./bosses.md#pet-guaba-dragons)。需要留出足够的放置空间。
 
-击杀[朱罗纪瓜巴龙](./bosses.md#guaba-dragon)可获得 1–2 枚普通龙蛋，也可用瓜巴与鸡蛋制作。普通龙蛋可进一步[合成或加工为四种龙蛋](./recipes.md#guaba-dragon-eggs)。云梦和冥梦配方各需八份同一种材料。
+击杀[朱罗纪瓜巴龙](./bosses.md#guaba-dragon)可获得 1–2 枚普通龙蛋，也可用瓜巴与鸡蛋制作。普通龙蛋可进一步[合成或加工为其他龙蛋](./recipes.md#guaba-dragon-eggs)。也可用沉默之核制作[默感瓜巴龙蛋](./silence.md#silence-dragon)。云梦和冥梦配方各需八份同一种材料。
 <!-- /guide-version -->
 
 ## 闪电苦力怕刷怪蛋 {#charged-creeper-spawn-egg}
