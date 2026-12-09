@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:adventure/guaba",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guaba_za_fish"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.za_fish_impact.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.za_fish_impact.description"
+    }
+  },
+  "criteria": {
+    "first_throw": {
+      "trigger": "pinkkicore:threw_guaba_za_fish"
+    }
+  }
+}

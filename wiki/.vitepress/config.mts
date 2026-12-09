@@ -31,6 +31,8 @@ export default defineConfig({
         { text: '牛魔', link: '/niumo#pinkki-nm' },
         { text: '沉默之核', link: '/silence#silence-core' },
         { text: '愁神之泪', link: '/jiaochou-cat#sorrow-tear' },
+        { text: '杂鱼与熟杂鱼', link: '/tools#za-fish' },
+        { text: '瓜巴杂鱼', link: '/tools#guaba-za-fish' },
         { text: '瓜巴床', link: '/tools#guaba-bed' },
         { text: '瓜巴龙蛋', link: '/tools#guaba-dragon-eggs' },
         { text: '刷怪蛋', link: '/tools#charged-creeper-spawn-egg' }

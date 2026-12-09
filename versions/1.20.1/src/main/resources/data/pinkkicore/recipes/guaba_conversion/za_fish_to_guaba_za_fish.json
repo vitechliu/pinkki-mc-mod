@@ -1,0 +1,12 @@
+{
+  "type": "pinkkicore:guaba_conversion",
+  "ingredient": {
+    "item": "pinkkicore:za_fish"
+  },
+  "input_count": 1,
+  "guaba_cost": 1,
+  "result": {
+    "item": "pinkkicore:guaba_za_fish",
+    "count": 16
+  }
+}

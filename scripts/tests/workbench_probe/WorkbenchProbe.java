@@ -296,6 +296,15 @@ public final class WorkbenchProbe {
             check(guaba==2 && dirt==3 && mud==4 && block==1,"break drops: "+guaba+"/"+dirt+"/"+mud+"/"+block);
             check(!menu.stillValid(player),"removed machine menu stayed valid");
             System.out.println("WORKBENCH block + inventory drops exactly once + removed menu invalid PASS");
+            reset();
+            machine.inventory.setStackInSlot(0, new ItemStack(ModItems.GUABA.get()));
+            machine.inventory.setStackInSlot(1, new ItemStack(ModItems.ZA_FISH.get()));
+            tick(20);
+            var fishBatch = machine.inventory.getStackInSlot(2);
+            check(fishBatch.is(ModItems.GUABA_ZA_FISH.get()) && fishBatch.getCount() == 16
+                && machine.inventory.getStackInSlot(0).isEmpty() && machine.inventory.getStackInSlot(1).isEmpty(),
+                "Guaba fish batch or costs");
+            ZaFishChecks.run(level);
             ChargingChecks.run(level,player);
             System.out.println("WORKBENCH_PROBE PASS");
         } catch(Throwable error) { error.printStackTrace();System.out.println("WORKBENCH_PROBE FAIL "+error); }

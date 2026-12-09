@@ -287,5 +287,13 @@
   "tooltip.pinkkicore.niumato": "Hold use for 5 seconds to slash up to 8 blocks away",
   "tooltip.pinkkicore.niumato.flavor": "“Give me the Niumato!”",
   "death.attack.pinkkicore.niumato_slash": "%1$s was struck down by %2$s’s Niumato Slash",
-  "death.attack.pinkkicore.niumato_slash.item": "%1$s was struck down by %2$s using %3$s"
+  "death.attack.pinkkicore.niumato_slash.item": "%1$s was struck down by %2$s using %3$s",
+  "item.pinkkicore.za_fish": "Za Fish",
+  "item.pinkkicore.cooked_za_fish": "Cooked Za Fish",
+  "item.pinkkicore.guaba_za_fish": "Guaba Za Fish",
+  "entity.pinkkicore.guaba_za_fish": "Guaba Za Fish",
+  "advancements.pinkkicore.za_fish_impact.title": "Za Fish Impact!",
+  "advancements.pinkkicore.za_fish_impact.description": "Throw a Guaba Za Fish for the first time.",
+  "jei.pinkkicore.throw_guaba_za_fish.title": "Throwing a Guaba Za Fish",
+  "jei.pinkkicore.throw_guaba_za_fish.rolls": "Drops 1–3 items on impact. Each is rolled separately."
 }

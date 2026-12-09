@@ -24,6 +24,12 @@ public final class ModItems {
     public static final RegistryObject<Item> GUABA_BOW = ITEMS.register("guaba_bow", GuabaBowItem::new);
     public static final RegistryObject<Item> NIUMATO = ITEMS.register("niumato", NiumatoItem::new);
     public static final RegistryObject<Item> GUABA_SWORD = ITEMS.register("guaba_sword", GuabaSwordItem::new);
+    public static final RegistryObject<Item> ZA_FISH = ITEMS.register("za_fish", () ->
+        new Item(new Item.Properties().food(net.minecraft.world.food.Foods.SALMON)));
+    public static final RegistryObject<Item> COOKED_ZA_FISH = ITEMS.register("cooked_za_fish", () ->
+        new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
+            .nutrition(4).saturationMod(0.8F).build())));
+    public static final RegistryObject<Item> GUABA_ZA_FISH = ITEMS.register("guaba_za_fish", GuabaZaFishItem::new);
     public static final RegistryObject<Item> GUABA = ITEMS.register("guaba", GuabaItem::new);
     public static final RegistryObject<Item> THUNDER_GUABA = ITEMS.register("thunder_guaba",
         () -> new Item(new Item.Properties().stacksTo(64).fireResistant()));
@@ -106,6 +112,10 @@ public final class ModItems {
             event.accept(PINKKI_SPAWN_EGG);
             event.accept(GUABA_YINGRONG_SPAWN_EGG);
         }
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(ZA_FISH);
+            event.accept(COOKED_ZA_FISH);
+        }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(GUIDE_BOOK);
         if (event.getTabKey() == CreativeModeTabs.COMBAT) { event.accept(GUABA_HOOD); event.accept(PINK_BLESSING); event.accept(GUABA_SWORD); event.accept(GUABA_BOW); }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
@@ -123,6 +133,7 @@ public final class ModItems {
             event.accept(GUABA_NETHER_DREAM);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(GUABA_ZA_FISH);
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);
             event.accept(NIUMATO);

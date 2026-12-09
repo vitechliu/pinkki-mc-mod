@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-09 · 杂鱼
+
+- 各类水域都能钓到可食用的[杂鱼](./tools.md#za-fish)。把它烤熟，或制成[瓜巴杂鱼](./tools.md#guaba-za-fish)投掷，命中后可获得随机道具。JEI 可查询七种掉落物的获取途径。
+
 ## 2026-12-09 · 沉默领域
 
 - 在远古城市、要塞和下界要塞中可遇到[默感](./silence.md#mo-gan)。它掉落的沉默之核可以制成[无声之刃](./silence.md#silent-blade)和[默感瓜巴龙蛋](./silence.md#silence-dragon)。

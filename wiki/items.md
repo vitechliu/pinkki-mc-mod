@@ -74,7 +74,7 @@ onMounted(() => {
 ![云梦](/images/cloud_dream.png)
 ![瓜巴云梦](/images/guaba_cloud_dream.png)
 
-在主世界把床放在 **Y=192～196**，入睡至少 5 秒后醒来获得 1 个云梦。云梦加瓜巴可[合成瓜巴云梦](./recipes.md#guaba-cloud-dream)。
+在主世界把床放在 **Y=192～196**，入睡至少 5 秒后醒来获得 1 个云梦。投掷[瓜巴杂鱼](./tools.md#guaba-za-fish)也有机会获得云梦。云梦加瓜巴可[合成瓜巴云梦](./recipes.md#guaba-cloud-dream)。
 <!-- /guide-version -->
 
 <!-- guide-version: 1.20.1 -->
@@ -83,7 +83,7 @@ onMounted(() => {
 ![冥梦](/images/nether_dream.png)
 ![瓜巴冥梦](/images/guaba_nether_dream.png)
 
-在下界的[瓜巴床](./tools.md#guaba-bed)上短睡至自然醒来，获得 1 个冥梦。冥梦加瓜巴可[合成瓜巴冥梦](./recipes.md#guaba-nether-dream)。
+在下界的[瓜巴床](./tools.md#guaba-bed)上短睡至自然醒来，获得 1 个冥梦。投掷[瓜巴杂鱼](./tools.md#guaba-za-fish)也有机会获得冥梦。冥梦加瓜巴可[合成瓜巴冥梦](./recipes.md#guaba-nether-dream)。
 <!-- /guide-version -->
 
 <!-- wiki-only -->

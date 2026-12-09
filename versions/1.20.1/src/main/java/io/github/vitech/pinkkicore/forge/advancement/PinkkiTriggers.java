@@ -18,6 +18,7 @@ public final class PinkkiTriggers {
     public static final PlayerTrigger HATCHED_DRAGON = action("hatched_dragon");
     public static final PlayerTrigger JIAOCHOU_CAT = action("jiaochou_cat");
     public static final PlayerTrigger ENTERED_SILENCE = action("entered_silence");
+    public static final PlayerTrigger THREW_GUABA_ZA_FISH = action("threw_guaba_za_fish");
     private static final PlayerTrigger CRAFTED_ACCESSORY = action("crafted_accessory");
 
     private PinkkiTriggers() {}
@@ -33,6 +34,7 @@ public final class PinkkiTriggers {
         CriteriaTriggers.register(HATCHED_DRAGON);
         CriteriaTriggers.register(JIAOCHOU_CAT);
         CriteriaTriggers.register(ENTERED_SILENCE);
+        CriteriaTriggers.register(THREW_GUABA_ZA_FISH);
         CriteriaTriggers.register(CRAFTED_ACCESSORY);
     }
 

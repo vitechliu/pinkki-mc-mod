@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'silence_core', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -177,6 +177,8 @@ def player_chapters(pages):
 
     chapter('tools', '道具')
     add('pink-ore', '粉红矿', part('tools', 'pink-ore', children=False))
+    add('za-fish', '杂鱼与熟杂鱼', part('tools', 'za-fish'))
+    add('guaba-za-fish', '瓜巴杂鱼', part('tools', 'guaba-za-fish'))
     add('guaba-bed', '瓜巴床', part('tools', 'guaba-bed'), recipe('guaba-bed'))
     add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))

@@ -39,6 +39,7 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.LAO_CAI.get(), ctx -> new NiumoMobRenderer(ctx, "lao_cai"));
         event.registerEntityRenderer(ModEntities.LITTLE_ZHANG.get(), ZhangRenderer::new);
         event.registerEntityRenderer(ModEntities.BIG_ZHANG.get(), ZhangRenderer::new);
+        event.registerEntityRenderer(ModEntities.GUABA_ZA_FISH.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.BINGWA.get(), BingwaRenderer::new);
         event.registerEntityRenderer(ModEntities.GUABA_DRAGON.get(), GuabaDragonRenderer::new);
         event.registerEntityRenderer(ModEntities.PET_GUABA_DRAGON.get(), GuabaDragonRenderer::new);

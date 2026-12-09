@@ -1,3 +1,10 @@
+<script setup>
+import cookedFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/cooked_za_fish_from_smelting.json'
+import throwableFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_za_fish.json'
+import convertedFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_conversion/za_fish_to_guaba_za_fish.json'
+const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_za_fish: '熟杂鱼', guaba_za_fish: '瓜巴杂鱼', guaba: '瓜巴'}).map(([id, name]) => ['pinkkicore:' + id, {name, image: '/images/' + id + '.png'}]))
+</script>
+
 # 道具
 
 <!-- wiki-only -->
@@ -37,6 +44,33 @@
 ![粗粉红块](/images/raw_pink_block.png)
 
 9 个粉红粒可合成 1 个粉红锭；9 个粉红锭可合成 1 个粉红块；9 个粗粉红锭可合成 1 个粗粉红块。均可反向拆分，见[压缩与拆分](./recipes.md#pink-storage)。以上物品与方块物品每组最多 64 个。
+
+<!-- guide-version: 1.20.1 -->
+## 杂鱼与熟杂鱼 {#za-fish}
+
+![杂鱼](/images/za_fish.png)
+
+各类水域都能钓到杂鱼，普通鱼竿每次成功收竿约有两成机会。生吃恢复 2 点饥饿值。用熔炉、烟熏炉或营火烤成熟杂鱼，食用恢复 4 点。
+
+<SmeltingRecipe :recipe="cookedFish" :items="fishItems" />
+
+## 瓜巴杂鱼 {#guaba-za-fish}
+
+手持瓜巴杂鱼右键投出。砸中生物或方块时溅开彩色粒子，伤害与雪球相同。每次命中随机掉落 1～3 件道具，每件独立抽取，可以重复。
+
+| 掉落物 | 每件抽取概率 |
+| --- | --- |
+| 瓜巴 | 50% |
+| 雷霆瓜巴 | 20% |
+| 粉红锭 | 10% |
+| 牛魔、杂鱼、云梦、冥梦 | 各 5% |
+
+捡回的杂鱼和瓜巴可以继续制作下一批。安装 JEI 后，在任一掉落物上按 **R** 可查到这条获取途径，在瓜巴杂鱼上按 **U** 可查看完整掉落池。
+
+<CraftingRecipe :recipe="throwableFish" :items="fishItems" />
+
+<GuabaConversion :recipe="convertedFish" :items="fishItems" />
+<!-- /guide-version -->
 
 <!-- guide-version: 1.20.1 -->
 ## 瓜巴床 {#guaba-bed}

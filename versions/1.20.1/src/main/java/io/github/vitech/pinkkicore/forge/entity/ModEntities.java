@@ -53,6 +53,10 @@ public final class ModEntities {
         EntityType.Builder.of(SilenceMoGan::new, MobCategory.CREATURE)
             .sized(0.6F, 1.8F).clientTrackingRange(8).build(ModInfo.ID + ":silence_mo_gan"));
 
+    public static final RegistryObject<EntityType<ThrownGuabaZaFish>> GUABA_ZA_FISH = ENTITIES.register("guaba_za_fish", () ->
+        EntityType.Builder.<ThrownGuabaZaFish>of(ThrownGuabaZaFish::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ModInfo.ID + ":guaba_za_fish"));
+
     private ModEntities() {}
 
     public static void register(IEventBus bus) {

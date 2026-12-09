@@ -39,11 +39,13 @@ public final class GuabaJeiPlugin implements IModPlugin {
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation(ModInfo.ID, "guaba_workbench"); }
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(
+            new GuabaZaFishCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaChargingCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaConversionCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaLightningCategory(registration.getJeiHelpers().getGuiHelper()));
     }
     @Override public void registerRecipes(IRecipeRegistration registration) {
+        registration.addRecipes(GuabaZaFishCategory.TYPE, List.of(GuabaZaFishCategory.Throw.INSTANCE));
         registration.addRecipes(GuabaLightningCategory.TYPE, List.of(GuabaLightningCategory.Conversion.INSTANCE));
         var level = Minecraft.getInstance().level;
         if (level == null) return;
