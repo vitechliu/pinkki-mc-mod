@@ -18,13 +18,14 @@ class GuideContentTest(unittest.TestCase):
         self.assertEqual([entry['title'] for entry in entries.values()], ['序章', '基础材料', '道具', '工作方块', '武器与饰品', '药水效果', '生物'])
         self.assertIn('pinkkicore:guide_book', recipe_ids(entries['handbook']))
         self.assertIn('pinkkicore:guaba_conversion/dirt_to_mud', recipe_ids(entries['work-blocks']))
+        self.assertIn('pinkkicore:counter_bracelet', recipe_ids(entries['weapons']))
         work_blocks = entries['work-blocks']['blocks']
         self.assertEqual([b['toc'] for b in work_blocks if 'toc' in b], ['瓜巴工作台', '瓜巴充电桩', '石中剑', '旮旯游戏机', '牛魔台'])
         for name in ('guaba_charging_station', 'galgame_arcade', 'niumo_table'):
             self.assertEqual([b['type'] for b in work_blocks if b.get('id') == f'pinkkicore:{name}'],
                              ['item', 'recipe'])
         self.assertEqual([b['toc'] for b in entries['creatures']['blocks'] if 'toc' in b][:5], ['张小弟与张哥', '牛人', '又菜又爱玩', '瓜巴龙与变种', '粉红妹'])
-        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '饰品', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人'])
+        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '饰品', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '反串手镯'])
         self.assertEqual(
             {id for id in recipe_ids(entries['work-blocks']) if id.startswith('pinkkicore:niumo_table/')},
             {f'pinkkicore:niumo_table/{name}' for name in ('splash_potion', 'niumo', 'raw_beef', 'steak', 'enchanted_apple', 'demon_soul')})

@@ -45,6 +45,10 @@ public final class ModEntities {
         EntityType.Builder.<NiumoMob>of(NiumoMob.LaoCai::new, MobCategory.CREATURE)
             .sized(0.7F, 1.45F).clientTrackingRange(8).build(ModInfo.ID + ":lao_cai"));
 
+    public static final RegistryObject<EntityType<YueTianHan>> YUE_TIAN_HAN = ENTITIES.register("yue_tian_han", () ->
+        EntityType.Builder.of(YueTianHan::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F).clientTrackingRange(8).build(ModInfo.ID + ":yue_tian_han"));
+
     public static final RegistryObject<EntityType<JiaochouCat>> JIAOCHOU_CAT = ENTITIES.register("jiaochou_cat", () ->
         EntityType.Builder.of(JiaochouCat::new, MobCategory.MONSTER)
             .sized(0.6F, 0.7F).clientTrackingRange(8).build(ModInfo.ID + ":jiaochou_cat"));
@@ -63,6 +67,11 @@ public final class ModEntities {
         ENTITIES.register(bus);
         bus.addListener(ModEntities::attributes);
         bus.addListener(NiumoSpawns::register);
+        bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) ->
+            event.register(YUE_TIAN_HAN.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.monster.Monster::checkMonsterSpawnRules,
+                net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));
         bus.addListener(WildlifeSpawns::register);
         bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) ->
             event.register(GUABA_DRAGON.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
@@ -72,6 +81,7 @@ public final class ModEntities {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(GUABA_YINGRONG.get(), GuabaYingrongEntity.createAttributes().build());
+        event.put(YUE_TIAN_HAN.get(), YueTianHan.createAttributes().build());
         event.put(JIAOCHOU_CAT.get(), JiaochouCat.attributes().build());
         event.put(SILENCE_MO_GAN.get(), SilenceMoGan.attributes().build());
         event.put(PINKKI.get(), PinkkiEntity.createAttributes().build());

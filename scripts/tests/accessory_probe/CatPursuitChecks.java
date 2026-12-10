@@ -237,6 +237,7 @@ final class CatPursuitChecks {
                 }
                 if (recalled[0] && actor.getHealth() < actor.getMaxHealth()) {
                     level.removePlayerImmediately(actor, Entity.RemovalReason.DISCARDED);
+                    YueTianHanChecks.afterRestart(level);
                     System.out.println("ACCESSORY cold restart and remote chunk recall: same wounded cat, permanent count and resumed melee PASS");
                     System.out.println("ACCESSORY_PROBE PASS");
                 } else {

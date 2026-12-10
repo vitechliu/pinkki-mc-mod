@@ -50,6 +50,7 @@ public final class AccessoryProbe {
                 grid.setItem(4,new ItemStack(ingot));
                 check(!((net.minecraft.world.item.crafting.CraftingRecipe)recipe).matches(grid,level), "extra ingredient accepted");
             }
+            YueTianHanChecks.run(level);
             AdvancementChecks.run(level);
             CatPursuitChecks.run(level);
             check(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get()).getMaxStackSize() == 1, "ring stack size");

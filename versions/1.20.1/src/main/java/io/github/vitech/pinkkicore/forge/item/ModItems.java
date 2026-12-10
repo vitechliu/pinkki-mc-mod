@@ -69,6 +69,8 @@ public final class ModItems {
     public static final RegistryObject<Item> FAVORITE_PERSON = ITEMS.register("favorite_person",
         () -> new AccessoryItem("favorite_person"));
     public static final RegistryObject<Item> SORROW_TEAR = ITEMS.register("sorrow_tear", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CHUAN_ZI = ITEMS.register("chuan_zi", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COUNTER_BRACELET = ITEMS.register("counter_bracelet", () -> new AccessoryItem("counter_bracelet"));
     public static final RegistryObject<Item> CAT_LOVER = ITEMS.register("cat_lover", () -> new AccessoryItem("cat_lover"));
     public static final RegistryObject<Item> GALGAME_HEART = ITEMS.register("galgame_heart",
         () -> new AccessoryItem("galgame_heart"));
@@ -119,6 +121,7 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(GUIDE_BOOK);
         if (event.getTabKey() == CreativeModeTabs.COMBAT) { event.accept(GUABA_HOOD); event.accept(PINK_BLESSING); event.accept(GUABA_SWORD); event.accept(GUABA_BOW); }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(CHUAN_ZI);
             event.accept(SORROW_TEAR);
             event.accept(ZHANG_FAV);
             event.accept(NIUMO);
@@ -140,6 +143,7 @@ public final class ModItems {
             event.accept(SILENT_BLADE);
             event.accept(NIUMO_HELMET);
             event.accept(NIUMO_WHISKERS);
+            event.accept(COUNTER_BRACELET);
             event.accept(CAT_LOVER);
             event.accept(GALGAME_HEART);
         }

@@ -32,6 +32,7 @@ public final class ClientEvents {
     }
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GUABA_YINGRONG.get(), GuabaYingrongRenderer::new);
+        event.registerEntityRenderer(ModEntities.YUE_TIAN_HAN.get(), YueTianHanRenderer::new);
         event.registerEntityRenderer(ModEntities.JIAOCHOU_CAT.get(), JiaochouCatRenderer::new);
         event.registerEntityRenderer(ModEntities.SILENCE_MO_GAN.get(), ctx -> new HumanoidNpcRenderer<>(ctx, "silence_mo_gan"));
         event.registerEntityRenderer(ModEntities.PINKKI.get(), PinkkiRenderer::new);

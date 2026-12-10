@@ -21,6 +21,12 @@
         "custom_model_data": 3
       },
       "model": "pinkkicore:item/advancement/jiaochou_cat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "pinkkicore:item/advancement/yue_tian_han"
     }
   ]
 }

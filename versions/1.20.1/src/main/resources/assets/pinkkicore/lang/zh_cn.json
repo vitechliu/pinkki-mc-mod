@@ -295,5 +295,11 @@
   "advancements.pinkkicore.za_fish_impact.title": "杂鱼冲击！",
   "advancements.pinkkicore.za_fish_impact.description": "第一次投出瓜巴杂鱼。",
   "jei.pinkkicore.throw_guaba_za_fish.title": "投掷瓜巴杂鱼",
-  "jei.pinkkicore.throw_guaba_za_fish.rolls": "命中后掉落 1～3 件，每件独立抽取。"
+  "jei.pinkkicore.throw_guaba_za_fish.rolls": "命中后掉落 1～3 件，每件独立抽取。",
+  "entity.pinkkicore.yue_tian_han": "牢寒",
+  "item.pinkkicore.chuan_zi": "串子",
+  "item.pinkkicore.counter_bracelet": "反串手镯",
+  "tooltip.pinkkicore.counter_bracelet": "戴在手镯或粉饰槽时，免疫牢寒的偷窃和缴械。",
+  "advancements.pinkkicore.yue_tian_han.title": "牛魔牢寒！！",
+  "advancements.pinkkicore.yue_tian_han.description": "被牢寒偷走一件背包物品或击落一件主手物品。"
 }

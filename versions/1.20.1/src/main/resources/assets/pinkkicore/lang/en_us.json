@@ -295,5 +295,11 @@
   "advancements.pinkkicore.za_fish_impact.title": "Za Fish Impact!",
   "advancements.pinkkicore.za_fish_impact.description": "Throw a Guaba Za Fish for the first time.",
   "jei.pinkkicore.throw_guaba_za_fish.title": "Throwing a Guaba Za Fish",
-  "jei.pinkkicore.throw_guaba_za_fish.rolls": "Drops 1–3 items on impact. Each is rolled separately."
+  "jei.pinkkicore.throw_guaba_za_fish.rolls": "Drops 1–3 items on impact. Each is rolled separately.",
+  "entity.pinkkicore.yue_tian_han": "Yue Tian Han",
+  "item.pinkkicore.chuan_zi": "Rainbow Skewer",
+  "item.pinkkicore.counter_bracelet": "Counter Bracelet",
+  "tooltip.pinkkicore.counter_bracelet": "Wear in a bracelet or Pinkki slot to prevent theft and disarming by Yue Tian Han.",
+  "advancements.pinkkicore.yue_tian_han.title": "Yue Tian Han Strikes!!",
+  "advancements.pinkkicore.yue_tian_han.description": "Have an item stolen or knocked from your main hand by Yue Tian Han."
 }

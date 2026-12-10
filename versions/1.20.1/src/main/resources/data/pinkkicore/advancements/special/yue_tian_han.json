@@ -1,0 +1,20 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guide_book",
+      "nbt": "{CustomModelData:4}"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.yue_tian_han.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.yue_tian_han.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:yue_tian_han"
+    }
+  }
+}

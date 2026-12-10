@@ -31,6 +31,7 @@ export default defineConfig({
         { text: '牛魔', link: '/niumo#pinkki-nm' },
         { text: '沉默之核', link: '/silence#silence-core' },
         { text: '愁神之泪', link: '/jiaochou-cat#sorrow-tear' },
+        { text: '串子', link: '/yue-tian-han#chuan-zi' },
         { text: '杂鱼与熟杂鱼', link: '/tools#za-fish' },
         { text: '瓜巴杂鱼', link: '/tools#guaba-za-fish' },
         { text: '瓜巴床', link: '/tools#guaba-bed' },
@@ -51,6 +52,7 @@ export default defineConfig({
         { text: '饰品', link: '/equipment#guaba-hood' },
         { text: '伍咒之戒', link: '/equipment#ring-of-five-curses' },
         { text: '爱猫之人', link: '/jiaochou-cat#cat-lover' },
+        { text: '反串手镯', link: '/yue-tian-han#counter-bracelet' },
         { text: '粉饰', link: '/galgame#favorite-person' },
         { text: '牛魔饰品', link: '/niumo#niumo-helmet' }
       ] },
@@ -67,6 +69,7 @@ export default defineConfig({
         { text: '粉红妹', link: '/bosses#pinkki' },
         { text: '瓜巴影融', link: '/bosses#guaba-yingrong' },
         { text: '浇愁猫', link: '/bosses#jiaochou-cat' },
+        { text: '牢寒', link: '/yue-tian-han#yue-tian-han' },
         { text: '饼蛙', link: '/bosses#bingwa' },
         { text: '闪电苦力怕', link: '/tools#charged-creeper-spawn-egg' },
         { text: '阵营与野外掉落', link: '/bosses#factions' },

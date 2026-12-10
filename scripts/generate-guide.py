@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'jiaochou-cat', 'silence')
+        sources += ('guide', 'galgame', 'niumo', 'jiaochou-cat', 'silence', 'yue-tian-han')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -184,6 +184,7 @@ def player_chapters(pages):
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))
     add('silence-core', '沉默之核', part('silence', 'silence-core'))
     add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
+    add('chuan-zi', '串子', part('yue-tian-han', 'chuan-zi'))
 
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
     for anchor, title in (('charged-creeper-spawn-egg', '闪电苦力怕刷怪蛋'), ('guaba-dragon-spawn-egg', '朱罗纪瓜巴龙刷怪蛋'),
@@ -219,6 +220,7 @@ def player_chapters(pages):
     add('niumo-whiskers', '牛魔绸鬓', part('niumo', 'niumo-whiskers'))
 
     add('cat-lover', '爱猫之人', part('jiaochou-cat', 'cat-lover'))
+    add('counter-bracelet', '反串手镯', part('yue-tian-han', 'counter-bracelet'))
 
     chapter('guaba-potions', '药水效果')
     add('guaba', '瓜巴药水', part('guaba-potions', children=False), part('guaba-potions', '酿造', heading=True),
@@ -238,6 +240,7 @@ def player_chapters(pages):
         add(anchor, title, part('bosses', anchor))
     add('factions', '阵营与特殊敌对', part('bosses', 'factions'), part('bosses', '头顶名称', heading=True))
     add('jiaochou-cat', '浇愁猫', part('bosses', 'jiaochou-cat'))
+    add('yue-tian-han', '牢寒', part('yue-tian-han', 'yue-tian-han'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))

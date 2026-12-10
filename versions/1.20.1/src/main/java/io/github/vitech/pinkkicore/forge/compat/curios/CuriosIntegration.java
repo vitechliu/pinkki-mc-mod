@@ -50,6 +50,11 @@ public final class CuriosIntegration {
                 return "necklace".equals(context.identifier());
             }
         });
+        CuriosApi.registerCurio(ModItems.COUNTER_BRACELET.get(), new ICurioItem() {
+            @Override public boolean canEquip(SlotContext context, ItemStack stack) {
+                return "bracelet".equals(context.identifier()) || GalgameAccessories.SLOT.equals(context.identifier());
+            }
+        });
         CuriosApi.registerCurio(ModItems.CAT_LOVER.get(), new ICurioItem() {
             @Override public boolean canEquip(SlotContext context, ItemStack stack) {
                 return GalgameAccessories.SLOT.equals(context.identifier())
@@ -70,6 +75,11 @@ public final class CuriosIntegration {
     }
     public static boolean wearingPinkki(LivingEntity entity, Item item) {
         return wearingSlot(entity, item, GalgameAccessories.SLOT);
+    }
+
+    public static boolean wearingCounterBracelet(LivingEntity entity) {
+        var bracelet = ModItems.COUNTER_BRACELET.get();
+        return wearingPinkki(entity, bracelet) || wearingSlot(entity, bracelet, "bracelet");
     }
 
     public static boolean wearingNiumoHelmet(LivingEntity entity) {

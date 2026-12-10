@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "GTG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "T": {
+      "item": "pinkkicore:chuan_zi"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:counter_bracelet"
+  }
+}

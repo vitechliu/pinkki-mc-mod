@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牢寒模型</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 880px; margin: 36px auto; padding: 0 20px; color: #362c25; background: #f5f0e6; }
+  .viz-row { display: flex; gap: 14px; align-items: baseline; }
+  strong { font-size: 24px; }
+  .text-small { color: #645548; font-size: 14px; }
+  canvas { margin: 16px 0; background: #eae1d3; border: 1px solid #d6c7b7; border-radius: 10px; }
+  .btn { color: inherit; font: inherit; background: #fff9ef; padding: 8px 14px; border: 1px solid #b9a287; border-radius: 5px; cursor: pointer; }
+  .btn:hover, .btn:focus-visible { background: #ecd8bb; }
+</style>
+<div id="yue-tian-han-review">
+  <div class="viz-row"><strong>牢寒</strong><span class="text-small">红色恶魔涂装 · 小僵尸</span></div>
+  <canvas aria-label="牢寒三维模型，可拖动旋转并用滚轮缩放" role="img"></canvas>
+  <div class="viz-controls">
+    <button class="btn" type="button" data-view="iso">立体</button>
+    <button class="btn" type="button" data-view="top">俯视</button>
+    <button class="btn" type="button" data-view="front">正面</button>
+    <button class="btn" type="button" data-view="side">侧面</button>
+    <button class="btn" type="button" data-view="back">背面</button>
+  </div>
+</div>
+<style>
+#yue-tian-han-review canvas{display:block;width:100%;height:360px;touch-action:none;cursor:grab}
+</style>
+<script>
+(() => {
+const root=document.getElementById('yue-tian-han-review');
+const data={"elements":[{"name":"Head","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[-3.0,12.0,-3.0],"to":[3.0,18.0,3.0],"autouv":0,"color":0,"origin":[0,0,0],"faces":{"north":{"uv":[8,8,16,16],"texture":0},"east":{"uv":[0,8,8,16],"texture":0},"south":{"uv":[24,8,32,16],"texture":0},"west":{"uv":[16,8,24,16],"texture":0},"up":{"uv":[16,8,8,0],"texture":0},"down":{"uv":[24,0,16,8],"texture":0}},"type":"cube","uuid":"d786fd6b-6690-b0b8-a0ec-cfce60b0fcb6","visibility":true},{"name":"Body","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[-2.0,6.0,-1.0],"to":[2.0,12.0,1.0],"autouv":0,"color":0,"origin":[0,0,0],"uv_offset":[16,16],"faces":{"north":{"uv":[20,20,28,32],"texture":0},"east":{"uv":[16,20,20,32],"texture":0},"south":{"uv":[32,20,40,32],"texture":0},"west":{"uv":[28,20,32,32],"texture":0},"up":{"uv":[28,20,20,16],"texture":0},"down":{"uv":[36,16,28,20],"texture":0}},"type":"cube","uuid":"a8746623-8d46-8bae-560c-507a4366323d","visibility":true},{"name":"Right Arm","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[2.0,6.0,-1.0],"to":[4.0,12.0,1.0],"autouv":0,"color":0,"origin":[0,0,0],"uv_offset":[40,16],"faces":{"north":{"uv":[44,20,48,32],"texture":0},"east":{"uv":[40,20,44,32],"texture":0},"south":{"uv":[52,20,56,32],"texture":0},"west":{"uv":[48,20,52,32],"texture":0},"up":{"uv":[48,20,44,16],"texture":0},"down":{"uv":[52,16,48,20],"texture":0}},"type":"cube","uuid":"6ac6c4a5-74ac-a5e3-2fd7-9dc6bd7a4814","visibility":true},{"name":"Left Arm","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[-4.0,6.0,-1.0],"to":[-2.0,12.0,1.0],"autouv":0,"color":0,"origin":[0,0,0],"uv_offset":[32,48],"faces":{"north":{"uv":[48,20,44,32],"texture":0},"east":{"uv":[52,20,48,32],"texture":0},"south":{"uv":[56,20,52,32],"texture":0},"west":{"uv":[44,20,40,32],"texture":0},"up":{"uv":[44,20,48,16],"texture":0},"down":{"uv":[48,16,52,20],"texture":0}},"type":"cube","uuid":"d4f84ca8-ff63-97a3-15ab-d847e1bed9b2","visibility":true},{"name":"Right Leg","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[-0.05,0.0,-1.0],"to":[1.95,6.0,1.0],"autouv":0,"color":0,"origin":[0,0,0],"uv_offset":[0,16],"faces":{"north":{"uv":[4,20,8,32],"texture":0},"east":{"uv":[0,20,4,32],"texture":0},"south":{"uv":[12,20,16,32],"texture":0},"west":{"uv":[8,20,12,32],"texture":0},"up":{"uv":[8,20,4,16],"texture":0},"down":{"uv":[12,16,8,20],"texture":0}},"type":"cube","uuid":"1a6c7846-b9d2-c5fe-65a4-4bd4207d63a8","visibility":true},{"name":"Left Leg","box_uv":false,"render_order":"default","locked":false,"export":true,"scope":0,"allow_mirror_modeling":true,"from":[-1.95,0.0,-1.0],"to":[0.05,6.0,1.0],"autouv":0,"color":0,"origin":[0,0,0],"uv_offset":[16,48],"faces":{"north":{"uv":[8,20,4,32],"texture":0},"east":{"uv":[12,20,8,32],"texture":0},"south":{"uv":[16,20,12,32],"texture":0},"west":{"uv":[4,20,0,32],"texture":0},"up":{"uv":[4,20,8,16],"texture":0},"down":{"uv":[8,16,12,20],"texture":0}},"type":"cube","uuid":"53527952-f1b3-522c-f242-e67eecaecc9f","visibility":true}],"texture":"data:image/png;base64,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"};
+const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),img=new Image();
+let yaw=3.86159,pitch=.62,zoom=1,drag=null;
+function faces(bounds) {
+ const [x0,y0,z0]=bounds.from,[x1,y1,z1]=bounds.to;
+ return {north:[[x1,y1,z0],[x0,y1,z0],[x0,y0,z0],[x1,y0,z0]],south:[[x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[x0,y0,z1]],east:[[x1,y1,z1],[x1,y1,z0],[x1,y0,z0],[x1,y0,z1]],west:[[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],[x0,y0,z0]],up:[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],down:[[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]]};
+}
+function rotate(p){const x=p[0],y=p[1]-9,z=p[2];const a=x*Math.cos(yaw)-z*Math.sin(yaw),b=x*Math.sin(yaw)+z*Math.cos(yaw);return [a,y*Math.cos(pitch)-b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)];}
+function draw(){
+ const w=canvas.clientWidth,h=360,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+ const scale=Math.min(w/28,h/24)*zoom;
+ const project=p=>{const r=rotate(p);return [w/2+r[0]*scale,h/2-r[1]*scale,r[2]]};
+ const theme=getComputedStyle(root),line=theme.getPropertyValue('--border').trim()||'rgba(128,128,128,.25)';ctx.strokeStyle=line;ctx.lineWidth=1;
+ const ground = [];
+ for(let x=-12;x<=12;x+=4) ground.push([[x,0,-12],[x,0,12]]);
+ for(let z=-12;z<=12;z+=4) ground.push([[-12,0,z],[12,0,z]]);
+ for(const [start,end] of ground){const a=project(start),b=project(end);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+ const list=data.elements.flatMap(bounds=>Object.entries(faces(bounds)).filter(([name])=>bounds.faces[name]).map(([name,points])=>({bounds,name,p:points.map(project)}))).sort((a,b)=>a.p.reduce((s,v)=>s+v[2],0)-b.p.reduce((s,v)=>s+v[2],0));
+ for(const {bounds,name,p} of list){
+  const [a,b,,d]=p,cross=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);if(cross<=0)continue;
+  const uv=bounds.faces[name].uv,tw=uv[2]-uv[0],th=uv[3]-uv[1];
+  ctx.save();ctx.transform((b[0]-a[0])/tw,(b[1]-a[1])/tw,(d[0]-a[0])/th,(d[1]-a[1])/th,a[0],a[1]);
+  ctx.drawImage(img,uv[0],uv[1],tw,th,0,0,tw,th);
+  ctx.fillStyle=name==='up'?'rgba(0,0,0,0)':name==='north'||name==='south'?'rgba(0,0,0,.12)':'rgba(0,0,0,.25)';ctx.fillRect(0,0,tw,th);ctx.restore();
+ }
+ canvas.dataset.view=[yaw.toFixed(3),pitch.toFixed(3),zoom.toFixed(3)].join(',');
+}
+img.onload=draw;img.src=data.texture;
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.65,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});
+root.querySelectorAll('button[data-view]').forEach(button=>button.addEventListener('click',()=>{[yaw,pitch]=({iso:[3.86159,.62],top:[0,1.55],front:[Math.PI,.16],side:[Math.PI/2,.16],back:[0,.16]})[button.dataset.view];draw()}));
+new ResizeObserver(draw).observe(canvas);
+})();
+</script>
+
+</html>
