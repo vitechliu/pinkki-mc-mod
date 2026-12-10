@@ -9,5 +9,65 @@
       "pinkkicore:niumo/niumo_006",
       "pinkkicore:niumo/niumo_007"
     ]
+  },
+  "white_saint.lock": {
+    "subtitle": "subtitles.pinkkicore.white_saint.lock",
+    "sounds": [
+      "pinkkicore:white_saint/lock"
+    ]
+  },
+  "white_saint.transform": {
+    "subtitle": "subtitles.pinkkicore.white_saint.transform",
+    "sounds": [
+      "pinkkicore:white_saint/transform"
+    ]
+  },
+  "white_saint.pulse": {
+    "subtitle": "subtitles.pinkkicore.white_saint.pulse",
+    "sounds": [
+      "pinkkicore:white_saint/pulse"
+    ]
+  },
+  "white_saint.curse": {
+    "subtitle": "subtitles.pinkkicore.white_saint.curse",
+    "sounds": [
+      "pinkkicore:white_saint/curse"
+    ]
+  },
+  "white_saint.launch": {
+    "subtitle": "subtitles.pinkkicore.white_saint.launch",
+    "sounds": [
+      "pinkkicore:white_saint/launch"
+    ]
+  },
+  "white_saint.burst": {
+    "subtitle": "subtitles.pinkkicore.white_saint.burst",
+    "sounds": [
+      "pinkkicore:white_saint/burst"
+    ]
+  },
+  "white_saint.contact": {
+    "subtitle": "subtitles.pinkkicore.white_saint.contact",
+    "sounds": [
+      "pinkkicore:white_saint/contact"
+    ]
+  },
+  "white_saint.hover": {
+    "subtitle": "subtitles.pinkkicore.white_saint.hover",
+    "sounds": [
+      "pinkkicore:white_saint/hover"
+    ]
+  },
+  "white_saint.rush": {
+    "subtitle": "subtitles.pinkkicore.white_saint.rush",
+    "sounds": [
+      "pinkkicore:white_saint/rush"
+    ]
+  },
+  "white_saint.frenzy": {
+    "subtitle": "subtitles.pinkkicore.white_saint.frenzy",
+    "sounds": [
+      "pinkkicore:white_saint/frenzy"
+    ]
   }
 }

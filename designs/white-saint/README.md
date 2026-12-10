@@ -5,3 +5,7 @@
 [小白工程](little_white_rat.bbmodel)使用六块纯白的头、躯干和四肢，双脚固定。[白圣帝君工程](white_saint_emperor.bbmodel)使用八束不同粗细和倾角的闭合白线，每束由十八段连接。常态扭动每 3.2 秒循环，疯狂扭动每 0.8 秒循环，振幅也随之增大。位移、粒子和碰撞由实体控制。
 
 模型以 16 单位为一格，脚底 Y=0，正面朝负 Z。使用装有 GeckoLib 插件的 Blockbench 打开工程。在仓库根目录用安装 Pillow 的 Python 运行 `python3 designs/white-saint/generate.py`，可重新生成工程、离线审阅页、两种物品图标及 1.20.1 已接入的几何、动画与贴图。生成参数集中在该脚本中。
+
+在审阅页选择「疯狂扭动」可查看八束线各自过渡到不同色相。切回「常态扭动」即恢复白色。游戏按个体 UUID 和世界时间选色，同一只帝君在不同玩家眼中使用同一组颜色。
+
+运行 `python3 designs/white-saint/generate-sounds.py`（需要 NumPy 和 SoundFile 0.13+）可从合成参数重建十个 44.1 kHz 单声道 Vorbis 音效。锁血与诅咒共用玻璃和弦的音色特征，转形采用吸气、碎裂和低频冲击，悬浮与高速掠过采用不同长短的气流声。

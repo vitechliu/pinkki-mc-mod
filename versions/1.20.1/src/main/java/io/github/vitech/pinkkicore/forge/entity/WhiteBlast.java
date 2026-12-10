@@ -2,8 +2,6 @@ package io.github.vitech.pinkkicore.forge.entity;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -16,7 +14,8 @@ final class WhiteBlast {
 
     static void explode(ServerLevel level, Vec3 center, Entity direct, Entity owner,
                         Entity exempt, int radius, float peakDamage, boolean afflict) {
-        level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2, 1);
+        WhiteSaintSounds.play(direct, center, afflict ? WhiteSaintSounds.BURST : WhiteSaintSounds.TRANSFORM,
+            afflict ? 1.15F : 1.65F, 1);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y, center.z, 1, 0, 0, 0, 0);
         var area = new AABB(center, center).inflate(radius);
         var damage = level.damageSources().explosion(direct, owner);

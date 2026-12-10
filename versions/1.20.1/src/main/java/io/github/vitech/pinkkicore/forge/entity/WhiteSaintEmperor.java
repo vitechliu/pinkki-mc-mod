@@ -42,6 +42,7 @@ public final class WhiteSaintEmperor extends NamedPathfinderMob implements GeoEn
     private Vec3 heading = Vec3.ZERO;
     private UUID curseTarget;
     private int cycle;
+    private long nextContactSound;
 
     public WhiteSaintEmperor(EntityType<? extends WhiteSaintEmperor> type, Level level) {
         super(type, level);
@@ -99,16 +100,35 @@ public final class WhiteSaintEmperor extends NamedPathfinderMob implements GeoEn
                 attack(server, phase);
             }
             hover();
+            if (phase == 200) {
+                WhiteSaintSounds.play(this, position(), WhiteSaintSounds.FRENZY, 1.1F, 1);
+            }
         }
+        Vec3 beforeMove = position();
         super.aiStep();
         if (isDeadOrDying()) return;
         if (level() instanceof ServerLevel server) {
+            int phase = cycle % 400;
+            if (position().subtract(beforeMove).horizontalDistanceSqr() > 0.01) {
+                if (isFrenzied() && phase % 16 == 0) {
+                    WhiteSaintSounds.play(this, position(), WhiteSaintSounds.RUSH, 0.65F, 0.95F + phase % 3 * 0.07F);
+                } else if (!isFrenzied() && phase % 36 == 12) {
+                    WhiteSaintSounds.play(this, position(), WhiteSaintSounds.HOVER, 0.42F, 0.96F + phase % 5 * 0.02F);
+                }
+            }
             long now = server.getGameTime();
             nextContact.values().removeIf(expiry -> expiry <= now);
+            boolean contact = false;
             for (var target : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox(), WhiteSaintEmperor::isVictim)) {
                 if (target == this || nextContact.containsKey(target.getUUID())) continue;
-                if (target.hurt(damageSources().mobAttack(this), isFrenzied() ? 20 : 10))
+                if (target.hurt(damageSources().mobAttack(this), isFrenzied() ? 20 : 10)) {
                     nextContact.put(target.getUUID(), now + 20);
+                    contact = true;
+                }
+            }
+            if (contact && now >= nextContactSound) {
+                WhiteSaintSounds.play(this, position(), WhiteSaintSounds.CONTACT, 0.85F, isFrenzied() ? 0.82F : 1.08F);
+                nextContactSound = now + 5;
             }
         } else {
             for (int i = 0; i < (isFrenzied() ? 12 : 4); i++)
@@ -129,17 +149,25 @@ public final class WhiteSaintEmperor extends NamedPathfinderMob implements GeoEn
 
     private void attack(ServerLevel server, int phase) {
         if (phase == 60) {
+            WhiteSaintSounds.play(this, position(), WhiteSaintSounds.PULSE, 1.4F, 1);
             for (var victim : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20), WhiteSaintEmperor::isVictim)) {
                 if (victim != this && distanceToSqr(victim) <= 400) victim.hurt(damageSources().mobAttack(this), 10);
             }
         }
         if (phase == 120 && getTarget() != null) {
-            if (cycle < 400) server.addFreshEntity(new WhiteCannonball(this, getTarget()));
-            else curseTarget = getTarget().getUUID();
+            if (cycle < 400) {
+                if (server.addFreshEntity(new WhiteCannonball(this, getTarget())))
+                    WhiteSaintSounds.play(this, position(), WhiteSaintSounds.LAUNCH, 1.1F, 1);
+            } else {
+                curseTarget = getTarget().getUUID();
+            }
         }
         if (curseTarget != null && phase >= 120 && phase <= 150 && phase % 10 == 0) {
-            if (server.getEntity(curseTarget) instanceof LivingEntity victim && isVictim(victim))
-                victim.addEffect(new MobEffectInstance(CURSES[(phase - 120) / 10], 600, 1), this);
+            if (server.getEntity(curseTarget) instanceof LivingEntity victim && isVictim(victim)) {
+                int step = (phase - 120) / 10;
+                victim.addEffect(new MobEffectInstance(CURSES[step], 600, 1), this);
+                WhiteSaintSounds.play(this, victim.position(), WhiteSaintSounds.CURSE, 0.82F, 1.16F - step * 0.12F);
+            }
             if (phase == 150) curseTarget = null;
         }
     }

@@ -5,6 +5,12 @@ import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.entity.WhiteCannonball;
 import io.github.vitech.pinkkicore.forge.entity.WhiteSaintEmperor;
 import io.github.vitech.pinkkicore.forge.item.ModItems;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.PlayLevelSoundEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -33,7 +39,31 @@ final class WhiteSaintChecks {
         return cow;
     }
 
+    public static final class Cues {
+        private final Map<String, Integer> counts = new HashMap<>();
+
+        @SubscribeEvent public void onSound(PlayLevelSoundEvent.AtPosition event) {
+            if (event.getSound() == null) return;
+            var id = event.getSound().value().getLocation();
+            if (!id.getNamespace().equals("pinkkicore") || !id.getPath().startsWith("white_saint.")) return;
+            check(event.getSource() == SoundSource.HOSTILE, "white saint positional sound category");
+            counts.merge(id.getPath().substring("white_saint.".length()), 1, Integer::sum);
+        }
+
+        int count(String cue) { return counts.getOrDefault(cue, 0); }
+    }
+
     static void run(ServerLevel level) {
+        var cues = new Cues();
+        MinecraftForge.EVENT_BUS.register(cues);
+        try {
+            encounter(level, cues);
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(cues);
+        }
+    }
+
+    private static void encounter(ServerLevel level, Cues cues) {
         BlockPos floor = new BlockPos(128, 225, 128);
         level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
         var center = Vec3.atBottomCenterOf(floor.above());
@@ -81,6 +111,7 @@ final class WhiteSaintChecks {
         check(rat.isRemoved() && bosses.size() == 1 && level.getBlockState(floor).is(Blocks.STONE), "single transformation");
         check(witness.getHealth() < 182 && witness.getHealth() >= 180, "transformation damage near center");
         witness.discard();
+        check(cues.count("lock") == 4 && cues.count("transform") == 1, "four lock cues and one transformation");
         var boss = bosses.get(0);
         check(boss.getHealth() == 1000 && boss.hasCustomName() && boss.isCustomNameVisible(), "emperor health/name");
         var near = target(level, center.add(8, 0, 0));
@@ -126,6 +157,10 @@ final class WhiteSaintChecks {
             }
         }
         check(!boss.isFrenzied() && level.getEntitiesOfClass(WhiteCannonball.class, area).isEmpty(), "two rounds");
+        check(cues.count("frenzy") == 2 && cues.count("pulse") == 2 && cues.count("launch") == 1
+            && cues.count("burst") == 1 && cues.count("curse") == 4, "attack/frenzy cue counts " + cues.counts);
+        check(cues.count("hover") > 0 && cues.count("rush") > 0, "both movement cues");
+        int contactSounds = cues.count("contact");
         var first = target(level, center);
         var second = target(level, center);
         boss.moveTo(center);
@@ -141,6 +176,7 @@ final class WhiteSaintChecks {
         clock.setGameTime(now + 20);
         boss.moveTo(center);
         boss.aiStep();
+        check(cues.count("contact") == contactSounds + 2, "group collision should sound once per impact");
         check(first.getHealth() == 180 && second.getHealth() == 180, "contact tick 20");
         var tag = boss.saveWithoutId(new CompoundTag());
         tag.putInt("CombatCycle", 199);
@@ -156,6 +192,7 @@ final class WhiteSaintChecks {
         int souls = level.getEntitiesOfClass(ItemEntity.class, area).stream().map(ItemEntity::getItem)
             .filter(s -> s.is(ModItems.GUABA_SOUL.get())).mapToInt(ItemStack::getCount).sum();
         check(souls >= 5 && souls <= 11 && AdvancementChecks.done(player, "adventure/white_saint_emperor"), "loot and advancement");
+        System.out.println("ACCESSORY white saint positional cues PASS " + cues.counts);
         System.out.println("ACCESSORY white saint: summon, four locks, reload at zero, two rounds, blast, collision, loot and kill advancement PASS");
     }
 }

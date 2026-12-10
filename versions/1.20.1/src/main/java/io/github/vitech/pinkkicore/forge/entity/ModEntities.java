@@ -83,6 +83,7 @@ public final class ModEntities {
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
+        WhiteSaintSounds.register(bus);
         bus.addListener(ModEntities::attributes);
         bus.addListener(NiumoSpawns::register);
         bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) ->

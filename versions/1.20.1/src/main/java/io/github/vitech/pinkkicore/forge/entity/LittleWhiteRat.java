@@ -65,6 +65,7 @@ public final class LittleWhiteRat extends NamedPathfinderMob implements GeoEntit
                 entityData.set(STAGE, stage + 1);
                 lockTicks = 100;
                 health = threshold;
+                WhiteSaintSounds.play(this, position(), WhiteSaintSounds.LOCK, 0.95F, 1.12F - stage * 0.12F);
                 var line = Component.translatable("chat.pinkkicore.little_white_rat." + (stage + 1));
                 for (var player : server.players()) {
                     if (distanceToSqr(player) <= 64 * 64) player.sendSystemMessage(line);
