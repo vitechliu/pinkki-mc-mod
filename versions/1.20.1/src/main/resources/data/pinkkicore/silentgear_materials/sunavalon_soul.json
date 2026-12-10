@@ -1,0 +1,85 @@
+{
+  "type": "silentgear:standard",
+  "simple": true,
+  "harvest_tier": "minecraft:netherite",
+  "availability": {
+    "tier": 5,
+    "categories": [
+      "metal"
+    ],
+    "visible": true,
+    "gear_blacklist": [],
+    "can_salvage": true
+  },
+  "crafting_items": {
+    "main": {
+      "item": "pinkkicore:sunavalon_soul"
+    }
+  },
+  "name": {
+    "translate": "material.pinkkicore.sunavalon_soul"
+  },
+  "stats": {
+    "main": {
+      "durability": 1980.0,
+      "armor_durability": 42.9,
+      "enchantment_value": 15,
+      "rarity": 94,
+      "charging_value": 1,
+      "repair_value": 0.25,
+      "harvest_speed": 12,
+      "melee_damage": 5.225,
+      "attack_speed": 0.522,
+      "ranged_damage": 2.85,
+      "ranged_speed": 0.095,
+      "projectile_speed": 1.1,
+      "projectile_accuracy": 1.1,
+      "armor": 22.0,
+      "armor/helmet": 3.3,
+      "armor/chestplate": 8.8,
+      "armor/leggings": 6.6,
+      "armor/boots": 3.3,
+      "armor_toughness": 11.0
+    },
+    "rod": {
+      "durability": {
+        "mul2": 0.05
+      },
+      "harvest_speed": {
+        "mul2": 0.15
+      },
+      "attack_speed": {
+        "add": 0.3
+      }
+    }
+  },
+  "model": {
+    "main/all": [
+      {
+        "texture": "silentgear:main_generic_lc",
+        "color": "#B5B55F"
+      }
+    ],
+    "main/fragment": [
+      {
+        "texture": "silentgear:main_generic_lc",
+        "color": "#B5B55F"
+      }
+    ],
+    "rod/all": [
+      {
+        "texture": "silentgear:rod_generic_lc",
+        "color": "#B5B55F"
+      }
+    ],
+    "rod/part": [
+      {
+        "texture": "silentgear:rod",
+        "color": "#B5B55F"
+      }
+    ]
+  },
+  "name_prefix": {
+    "translate": "material.pinkkicore.sunavalon_soul"
+  }
+}

@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'jiaochou-cat', 'silence', 'yue-tian-han')
+        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -64,7 +64,7 @@ def read_pages(root, minecraft_version, primary):
                 blocks.append(dict(type='potion_stats', id=effect))
             elif line.startswith(('<thead', '<tbody', '</table')):
                 continue
-            elif any(f'<{component} ' in line for component in ('CraftingRecipe', 'GuabaConversion', 'GuabaCharging', 'SmeltingRecipe')):
+            elif any(f'<{component} ' in line for component in ('CraftingRecipe', 'SunavalonRecipe', 'GuabaConversion', 'GuabaCharging', 'SmeltingRecipe')):
                 variable = re.search(r':recipe="(\w+)"', line).group(1)
                 path = (root / 'wiki' / imports[variable]).resolve()
                 relative = path.relative_to(root / 'versions/1.20.1/src/main/resources/data')
@@ -174,6 +174,7 @@ def player_chapters(pages):
     add('dream-materials', '梦系材料联动', part('compatibility', 'dream-materials'), required_mods=equipment_mods)
     add('galgame-soul', '旮旯之魂', part('galgame', 'galgame-soul'))
     add('demon-soul', '魔人之魂', part('niumo', 'demon-soul'))
+    add('sunavalon-soul', '圣天之魂', part('sunseed', 'sunavalon-soul'))
 
     chapter('tools', '道具')
     add('pink-ore', '粉红矿', part('tools', 'pink-ore', children=False))
@@ -187,6 +188,7 @@ def player_chapters(pages):
     add('chuan-zi', '串子', part('yue-tian-han', 'chuan-zi'))
 
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
+    add('planting', '瓜巴种植与树木', part('sunseed', 'planting'), part('sunseed', 'mother', heading=True))
     for anchor, title in (('charged-creeper-spawn-egg', '闪电苦力怕刷怪蛋'), ('guaba-dragon-spawn-egg', '朱罗纪瓜巴龙刷怪蛋'),
                           ('pinkki-spawn-egg', '粉红妹刷怪蛋'), ('guaba-yingrong-spawn-egg', '瓜巴影融刷怪蛋'),
                           ('bingwa-spawn-egg', '饼蛙刷怪蛋'), ('mob-spawn-eggs', '其他生物刷怪蛋')):
@@ -203,6 +205,7 @@ def player_chapters(pages):
     add('galgame-arcade', '旮旯游戏机', part('galgame', 'galgame-arcade'))
     add('niumo-table', '牛魔台', part('niumo', 'niumo-table'))
     add('irons-charging', '铁魔法充能', part('recipes', 'irons-charging'), toc=False, required_mods=('irons_spellbooks',))
+    add('ritual', '圣天树仪式', part('sunseed', 'ritual'))
 
     chapter('weapons', '武器与饰品')
     add('guaba-sword', '瓜巴剑', part('equipment', 'guaba-sword'), recipe('guaba-sword'))
@@ -221,6 +224,7 @@ def player_chapters(pages):
 
     add('cat-lover', '爱猫之人', part('jiaochou-cat', 'cat-lover'))
     add('counter-bracelet', '反串手镯', part('yue-tian-han', 'counter-bracelet'))
+    add('greaves', '圣天之胫', part('sunseed', 'greaves'))
 
     chapter('guaba-potions', '药水效果')
     add('guaba', '瓜巴药水', part('guaba-potions', children=False), part('guaba-potions', '酿造', heading=True),
@@ -244,6 +248,7 @@ def player_chapters(pages):
     add('mo-gan', '默感', part('silence', 'mo-gan'))
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))
+    add('specter', 'Specter 交易', part('sunseed', 'specter'))
 
     for entry in entries:
         for block in entry['blocks']:

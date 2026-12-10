@@ -1,0 +1,39 @@
+{
+  "primary": 8.075,
+  "secondary": 2.5,
+  "tertiary": 4.25,
+  "durability": 1980,
+  "integrityCost": 2,
+  "integrityGain": 9,
+  "magicCapacity": 100,
+  "toolLevel": "minecraft:netherite",
+  "toolEfficiency": 12,
+  "requiredTools": {
+    "hammer_dig": "minecraft:diamond"
+  },
+  "key": "pinkkicore_sunavalon_soul",
+  "category": "pinkkicore_sunavalon_soul",
+  "tints": {
+    "glyph": "B5B55F",
+    "texture": "B5B55F"
+  },
+  "textures": [
+    "metal",
+    "default"
+  ],
+  "material": {
+    "items": [
+      "pinkkicore:sunavalon_soul"
+    ],
+    "count": 1
+  },
+  "effects": {
+    "pinkkicore_sunavalon_soul": 1
+  },
+  "features": [
+    "pinkkicore_sunavalon_soul"
+  ],
+  "attributes": {
+    "generic.attack_speed": 0.285
+  }
+}

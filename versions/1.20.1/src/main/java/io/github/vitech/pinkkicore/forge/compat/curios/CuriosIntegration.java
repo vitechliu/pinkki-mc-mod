@@ -39,6 +39,7 @@ public final class CuriosIntegration {
             }
         });
         FiveCursesRing.register();
+        registerPinkki(io.github.vitech.pinkkicore.forge.sunseed.Sunseed.GREAVES.get());
         registerPinkki(ModItems.FAVORITE_PERSON.get());
         CuriosApi.registerCurio(ModItems.NIUMO_HELMET.get(), new ICurioItem() {
             @Override public boolean canEquip(SlotContext context, ItemStack stack) {

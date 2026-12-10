@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "pinkkicore:block/guaba_sunavalon_log"
+    },
+    "axis=x": {
+      "model": "pinkkicore:block/guaba_sunavalon_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "pinkkicore:block/guaba_sunavalon_log",
+      "x": 90
+    }
+  }
+}

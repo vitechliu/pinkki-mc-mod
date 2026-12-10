@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "SBS",
+    "ISI"
+  ],
+  "key": {
+    "I": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "S": {
+      "item": "pinkkicore:sunavalon_soul"
+    },
+    "B": {
+      "item": "minecraft:diamond_boots"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:sunavalon_greaves"
+  }
+}

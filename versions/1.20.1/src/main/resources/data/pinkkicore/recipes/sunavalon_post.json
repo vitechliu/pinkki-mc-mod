@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "pinkkicore:guaba_sunavalon_log"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:sunavalon_post"
+  }
+}

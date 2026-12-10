@@ -27,6 +27,8 @@ public final class DreamEquipment {
     static final int NETHER = 2;
     static final int GALGAME = 4;
     static final int DEMON = 8;
+    static final int SUN = 16;
+    private static final UUID SUN_SPEED = UUID.fromString("15e6f9f5-5614-491b-bc1f-cb610c58aeb1");
     private static final UUID GALGAME_SPEED = UUID.fromString("79596ebc-bc0f-49ad-8c2e-5a064f039c61");
     private static final UUID GALGAME_HEALTH = UUID.fromString("0e2b8b25-5b60-46e0-8e56-db09ca307d56");
     private static final UUID LIGHTWEIGHT = UUID.fromString("d5230124-d8d8-4cee-8daa-49a6e1a09535");
@@ -64,18 +66,27 @@ public final class DreamEquipment {
         boolean inNether = active && player.level().dimension().equals(Level.NETHER);
         ItemStack mainHand = player.getMainHandItem();
         int held = active ? effects(mainHand) : 0;
+        boolean sun = active && (heldSunavalon(mainHand, held) || heldSunavalon(player.getOffhandItem(), effects(player.getOffhandItem())));
         boolean lightweight = (held & CLOUD) != 0;
         double armorBonus = 0;
         boolean galgameArmor = false;
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             ItemStack armor = player.getItemBySlot(slot);
             int worn = active ? effects(armor) : 0;
+            sun |= (worn & SUN) != 0 && contributes(armor, slot, Attributes.ARMOR);
             lightweight |= (worn & CLOUD) != 0;
             galgameArmor |= (worn & GALGAME) != 0 && contributes(armor, slot, Attributes.ARMOR);
             if (inNether && (worn & NETHER) != 0 && contributes(armor, slot, Attributes.ARMOR)) {
                 armorBonus += 2;
             }
         }
+        update(player.getAttribute(Attributes.MOVEMENT_SPEED), SUN_SPEED, "pinkkicore.sunavalon_speed",
+            sun ? -0.05 : 0, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        var blessing = io.github.vitech.pinkkicore.forge.sunseed.Sunseed.BLESSING.get();
+        var current = player.getEffect(blessing);
+        if (sun && (current == null || current.getDuration() <= 10)) {
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(blessing, 40, 0, true, false, true));
+        } else if (!sun && current != null) player.removeEffect(blessing);
         boolean netherAttack = inNether && (held & NETHER) != 0
             && contributes(mainHand, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
         update(player.getAttribute(Attributes.MOVEMENT_SPEED), LIGHTWEIGHT, "pinkkicore.dream_lightweight",
@@ -97,6 +108,20 @@ public final class DreamEquipment {
         if (galgameArmor) {
             GalgameEquipment.refreshArmor(player);
         }
+    }
+
+    private static boolean heldSunavalon(ItemStack stack, int materialFlags) {
+        return (materialFlags & SUN) != 0 && net.minecraft.world.entity.LivingEntity.getEquipmentSlotForItem(stack).getType() == EquipmentSlot.Type.HAND;
+    }
+
+    public static boolean hasSunavalon(ServerPlayer player) {
+        if (heldSunavalon(player.getMainHandItem(), effects(player.getMainHandItem()))
+                || heldSunavalon(player.getOffhandItem(), effects(player.getOffhandItem()))) return true;
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            ItemStack armor = player.getItemBySlot(slot);
+            if ((effects(armor) & SUN) != 0 && contributes(armor, slot, Attributes.ARMOR)) return true;
+        }
+        return false;
     }
 
     public static boolean containsGalgameSoul(ItemStack stack) {
@@ -175,6 +200,7 @@ public final class DreamEquipment {
             case "nether_dream", "guaba_nether_dream" -> NETHER;
             case "galgame_soul" -> GALGAME;
             case "demon_soul" -> DEMON;
+            case "sunavalon_soul" -> SUN;
             default -> 0;
         };
     }

@@ -310,6 +310,15 @@ public final class GuideScreen extends Screen {
             }
             g.drawString(font, "→", x+75, y+43, 0x594B38, false);
             slot(g, crafting.getResultItem(minecraft.level.registryAccess()), x+96, y+38);
+        } else if (recipe instanceof io.github.vitech.pinkkicore.forge.sunseed.SunRecipe ritual) {
+            var ring = io.github.vitech.pinkkicore.forge.sunseed.RitualStand.RING;
+            for (int i = 0; i < ring.length; i++) {
+                slot(g, sample(i % 2 == 0 ? ritual.cardinal() : ritual.diagonal()),
+                    x + 40 + ring[i][0] * 20, y + 40 + ring[i][1] * 20);
+            }
+            slot(g, new ItemStack(io.github.vitech.pinkkicore.forge.sunseed.Sunseed.SHRINE.get()), x+40, y+40);
+            g.drawString(font, "→", x+108, y+46, 0x594B38, false);
+            slot(g, ritual.getResultItem(minecraft.level.registryAccess()), x+128, y+40);
         } else if (recipe instanceof AbstractCookingRecipe cooking) {
             label(g, Component.translatable(cooking instanceof BlastingRecipe ? "guide.pinkkicore.blasting" : "guide.pinkkicore.smelting"), x, y);
             slot(g, sample(cooking.getIngredients().get(0)), x, y+22);

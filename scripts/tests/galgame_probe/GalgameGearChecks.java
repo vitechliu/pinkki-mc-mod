@@ -33,6 +33,7 @@ import static io.github.vitech.pinkkicore.test.GalgameProbe.require;
 
 final class GalgameGearChecks {
     private static final String SOUL = "pinkkicore:galgame_soul";
+    private static final String SUN = "pinkkicore:sunavalon_soul";
     private static final String DEMON = "pinkkicore:demon_soul";
 
     private GalgameGearChecks() {}
@@ -56,6 +57,8 @@ final class GalgameGearChecks {
             shoot(level, "Silent Gear crossbow", gear(SOUL, "crossbow", types[3], false), true);
             shoot(level, "Silent Gear slingshot", gear(SOUL, "slingshot", types[4], false), false);
             shoot(level, "Silent Gear trident", gear(SOUL, "trident", types[5], true), false);
+            SunseedChecks.equipment(level, gear(SUN, "sword", types[0], true), EquipmentSlot.OFFHAND);
+            SunseedChecks.equipment(level, gear(SUN, "chestplate", types[1], false), EquipmentSlot.CHEST);
             var demonMaterial = net.silentchaos512.gear.gear.material.MaterialManager.get(new ResourceLocation(DEMON));
             require(demonMaterial != null && demonMaterial.getIngredient().test(new ItemStack(ModItems.DEMON_SOUL.get())),
                 "Silent Gear Demon Soul ingredient");
@@ -98,6 +101,9 @@ final class GalgameGearChecks {
             melee(level, "Tinkers", sword);
             armor(level, "Tinkers", gear(SOUL, "plate_chestplate", 2));
             shoot(level, "Tinkers longbow", gear(SOUL, "longbow", 3), false);
+            plating(level, SUN, io.github.vitech.pinkkicore.forge.sunseed.Sunseed.SOUL.get());
+            SunseedChecks.equipment(level, gear(SUN, "sword", 3), EquipmentSlot.MAINHAND);
+            SunseedChecks.equipment(level, gear(SUN, "plate_chestplate", 2), EquipmentSlot.CHEST);
             var demonId = new slimeknights.tconstruct.library.materials.definition.MaterialId(DEMON);
             var demonRecipe = slimeknights.tconstruct.library.recipe.material.MaterialRecipeCache.findRecipe(
                 new ItemStack(ModItems.DEMON_SOUL.get()));
@@ -165,6 +171,11 @@ final class GalgameGearChecks {
             var thrown = new se.mickelus.tetra.items.modular.ThrownModularItemEntity(level, user, knife);
             require(level.addFreshEntity(thrown), "Tetra knife projectile fixture");
             hit(level, "Tetra knife", user, thrown);
+            var sunBlade = new ItemStack(item("tetra:modular_sword"));
+            apply(sunBlade, "sword/basic_blade", "basic_blade/pinkkicore_sunavalon_soul");
+            apply(sunBlade, "sword/basic_hilt", "basic_hilt/iron");
+            assemble(sunBlade, level);
+            SunseedChecks.equipment(level, sunBlade, EquipmentSlot.OFFHAND);
             var demon = se.mickelus.tetra.data.DataManager.instance.materialData.getData(
                 new ResourceLocation("tetra:metal/pinkkicore_demon_soul"));
             require(demon != null && demon.material.getApplicableItemStacks()[0].is(ModItems.DEMON_SOUL.get()),

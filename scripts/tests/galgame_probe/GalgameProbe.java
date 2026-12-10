@@ -93,6 +93,7 @@ public final class GalgameProbe {
                 GalgameGearChecks.Tetra.run(level);
             }
             NiumoChecks.spawns(level);
+            SunseedChecks.run(level);
             System.out.println("GALGAME_PROBE PASS");
         } catch (Throwable error) {
             System.out.println("GALGAME_PROBE FAIL " + error.getMessage());

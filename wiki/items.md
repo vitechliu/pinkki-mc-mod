@@ -24,7 +24,7 @@ onMounted(() => {
 基础材料可用于制作联动模组的装备部件。
 
 <!-- wiki-only -->
-在 Minecraft 1.20.1 Forge 中，以下八种材料均支持匠魂、Tetra 和寂静装备。
+在 Minecraft 1.20.1 Forge 中，以下九种材料均支持匠魂、Tetra 和寂静装备。
 
 | 材料 | 制成装备后的特性 |
 | --- | --- |
@@ -34,6 +34,7 @@ onMounted(() => {
 | [冥梦、瓜巴冥梦](#nether-dream) | 在下界提高攻击力或护甲，瓜巴冥梦另带瓜巴之触 |
 | [旮旯之魂](#galgame-soul) | 武器命中获得旮旯效果，护甲可延长效果 |
 | [魔人之魂](#demon-soul) | 武器命中施加牛魔效果，护甲受击时对攻击者施加牛魔 |
+| [圣天之魂](./sunseed.md#sunavalon-soul) | 植物地表上的战斗与环境伤害减免 60% |
 <!-- /wiki-only -->
 
 ## 瓜巴（Guaba） {#guaba}

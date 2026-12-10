@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LTL",
+    "TGT",
+    "LTL"
+  ],
+  "key": {
+    "L": {
+      "item": "pinkkicore:guaba_sunavalon_log"
+    },
+    "T": {
+      "item": "pinkkicore:thunder_guaba"
+    },
+    "G": {
+      "item": "pinkkicore:sunseed_loci"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:sunvine_shrine"
+  }
+}

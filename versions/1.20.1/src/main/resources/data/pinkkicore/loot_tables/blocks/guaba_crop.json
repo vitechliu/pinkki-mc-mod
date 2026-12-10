@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba_seeds"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba_seeds"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "pinkkicore:guaba_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:sunseed_loci",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba_sunavalon_sapling",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:sunseed_twin",
+          "weight": 10
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "pinkkicore:guaba_crop",
+          "properties": {
+            "age": "7"
+          }
+        }
+      ]
+    }
+  ]
+}

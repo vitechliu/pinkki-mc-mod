@@ -1,0 +1,12 @@
+{
+  "type": "pinkkicore:sunavalon",
+  "cardinal": {
+    "item": "pinkkicore:sunseed_loci"
+  },
+  "diagonal": {
+    "item": "pinkkicore:pink_ingot"
+  },
+  "result": {
+    "item": "pinkkicore:sunavalon_soul"
+  }
+}

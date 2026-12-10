@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "pinkkicore:block/stripped_sunavalon_mother_log_top",
+    "side": "pinkkicore:block/stripped_sunavalon_mother_log"
+  }
+}

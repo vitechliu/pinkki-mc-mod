@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "pinkkicore:guaba_sunavalon_log",
+    "pinkkicore:stripped_guaba_sunavalon_log",
+    "pinkkicore:sunavalon_mother_log",
+    "pinkkicore:stripped_sunavalon_mother_log"
+  ]
+}

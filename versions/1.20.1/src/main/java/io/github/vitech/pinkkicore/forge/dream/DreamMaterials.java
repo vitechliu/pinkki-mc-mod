@@ -59,6 +59,7 @@ final class DreamMaterials {
     }
 
     private static final class Tetra {
+        private static final ItemEffect SUN = ItemEffect.get("pinkkicore_sunavalon_soul");
         private static final ItemEffect CLOUD = ItemEffect.get("pinkkicore_cloud_dream");
         private static final ItemEffect NETHER = ItemEffect.get("pinkkicore_nether_dream");
         private static final ItemEffect GALGAME = ItemEffect.get("pinkkicore_galgame_soul");
@@ -73,7 +74,8 @@ final class DreamMaterials {
             int nether = item.getEffectLevel(stack, NETHER) > 0 ? DreamEquipment.NETHER : 0;
             int galgame = item.getEffectLevel(stack, GALGAME) > 0 ? DreamEquipment.GALGAME : 0;
             int demon = item.getEffectLevel(stack, DEMON) > 0 ? DreamEquipment.DEMON : 0;
-            return cloud | nether | galgame | demon;
+            int sun = item.getEffectLevel(stack, SUN) > 0 ? DreamEquipment.SUN : 0;
+            return cloud | nether | galgame | demon | sun;
         }
     }
 }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣种系列 · 3D 审阅</title>
+<style>
+  :root{--foreground:#30253d;--border:#b6a6bb;--destructive:#aa264b}
+  body{margin:24px auto;padding:0 18px;max-width:840px;font:15px system-ui,sans-serif;color:var(--foreground);background:#f6eff6}
+  button,select{margin:4px;padding:7px 11px;font:inherit;border:1px solid var(--border);border-radius:5px;background:#fcf8fc;color:inherit}
+  #galgame-canvas{width:100%;height: min(63vh,500px);min-height:300px;display:block;background:#fefaff;touch-action:none;cursor:grab}
+  #galgame-canvas:active{cursor:grabbing}
+  #galgame-time{width:min(380px,100%)}
+</style>
+<main id="galgame-model-review">
+<h1>圣种系列</h1>
+<label>模型 <select id="galgame-model"><option value="specter">Specter</option><option value="sunavalon_post">圣天之桩</option><option value="sunvine_shrine">圣蔓之社</option></select></label>
+<canvas id="galgame-canvas" aria-label="三维模型，拖动旋转，滚轮缩放"></canvas>
+<p id="galgame-error" role="alert" hidden></p>
+<nav aria-label="相机视角">
+<button data-view="three">斜前方</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button>
+</nav>
+<div id="galgame-motion-controls">
+<label>动作 <select id="galgame-motion"><option value="static">静态</option><option value="idle">待机</option><option value="walk">行走</option></select></label>
+<button id="galgame-play">播放</button>
+<br><label for="galgame-time">时间 <span id="galgame-time-label"></span></label>
+<input id="galgame-time" type="range" min="0" max="0" step="0.01">
+</div>
+</main>
+<script id="galgame-payload" type="application/json">{"sunavalon_post":{"model":{"credit":"PinkkiCore","textures":{"atlas":"pinkkicore:block/sunavalon_post","particle":"pinkkicore:block/sunavalon_post"},"elements":[{"name":"core","from":[4,0,4],"to":[12,16,12],"faces":{"north":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"south":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"east":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"west":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"vine_0","from":[3.8,1,3.8],"to":[12.2,2.4,12.2],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"vine_1","from":[3.9,3,4.5],"to":[5,5,12],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"vine_2","from":[4.3,4,11],"to":[8,6,12.1],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}}],"display":{"gui":{"rotation":[27,225,0],"translation":[0,0,0],"scale":[0.78,0.78,0.78]},"ground":{"scale":[0.4,0.4,0.4],"translation":[0,2,0]},"fixed":{"scale":[0.7,0.7,0.7]}}},"texture":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADkklEQVR4nO3bP2/TQBjH8UtkVBTxZ2AIXUBtI9ECZYB2gQWmiIElEjNvgJF3gXgHjIgFKStiYy/qUgFFaomKhIQHFoQisQC6tBc5yZ19ju9P0nw/Q6NatV319/h5nItbe/38yT9x4s3bvcHr44ebalPudpufKdr3VmtZxPS+/jPq+e8kl6KeP5FfPuwejWwc/75o+7T7fvz2W7x4tiwOD3+IGD7tfxHnH90U3XcHUc6f9vri5dMHYmfna5Tz7+2nxwWgwmgsiWg+H4T9I2y0VifCaK40RCwyjM31ZvDzDgvgxpVzopf+EjGNhxKy2JoRw5dihC/Vo5wVM2PYAWaJr3EQqsPMk5ksAB9hhb7HmBeMgAU3dQfYun3V6m1h7CvXV9vvtFvR3j5K29urTt4+JkUhS72TxZysEOGvrV0eFMC0IVYtnk67NXjVBR0ifBmypAva1dpBbgG4DlkVlO2xXS8QyYIqUxhdxyGrgrI9tusFIlVQ2WM7vwnMGw1VC8o2OFPHCLHi2MkZDaG6hqlwdNuTKleyLlDfo0GGq65kXaAh7vY7p2g0jBTASvPCcDUw267F7tHIKqEu5Oy+NturtOtQV7Ip1JAh60J1ORq0HWAQmCZkuV0Gmsf0Mzb7lgl5vDBc3+13Pcz/Msf0Mf91x5xYBzCFZBOe6SPfMsGXIUPPBq+6Riyddmukc8ToGtnOYVNQicsrWY0GV12grFgfKysx1wWm7RozuxRsg+Xd6ua2APhgxw0+C1hwc9cBaPueCyD2o2HyOb1aciZa2097/ahPCMlHw0I+ITRRAK4fDZMFJdkW1fX1a06vcllQkqmoxrkOXhWU7bFdB68KynTsxFXIsnB01PYqRVWlIGRBVT1GkbwHSkN0krwHSosKyroA8kaDKXwXVNtXV7IKNLQ0ZzSECtkUaJWukdi26xBPDee16xDBpzntOmTIulB93RMkrtu17Wgoatcx7vabHuZ/mWP6mP/ORoCJ6hq6oKcdDWXu9hkNaaXRYFUARaPBNxWybhQwGpqV/rZWBeB6NJiY2n72nuA0jIayfK4JzMxKIGv7cdTa97aG/x6uNJb+Dl77f+pW26vse3/DboHGl1ffj3+vWO5ePBv1/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALIL/Yn6nG2iOzCwAAAAASUVORK5CYII=","height":16},"sunvine_shrine":{"model":{"credit":"PinkkiCore","textures":{"atlas":"pinkkicore:block/sunvine_shrine","particle":"pinkkicore:block/sunvine_shrine"},"elements":[{"name":"core","from":[0,0,0],"to":[16,16,16],"faces":{"north":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"south":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"east":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"west":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"vine_0","from":[-0.2,1,-0.2],"to":[16.2,2.4,16.2],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"vine_1","from":[-0.1,3,0.5],"to":[1,5,16],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"vine_2","from":[0.3,4,15],"to":[4,6,16.1],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"root","from":[2,0,2],"to":[14,2,14],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}}],"display":{"gui":{"rotation":[27,225,0],"translation":[0,0,0],"scale":[0.78,0.78,0.78]},"ground":{"scale":[0.4,0.4,0.4],"translation":[0,2,0]},"fixed":{"scale":[0.7,0.7,0.7]}},"render_type":"minecraft:translucent"},"texture":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADMklEQVR4nO3bP2iTQRjH8WsMQvHPJskSkEyCQrt1FYoOFTI5ZHFxdAmKfwYHN3WTLo6O4uAgGRwsBSdBCmLBuXPetQ4RF+WQVy7t+7ze2949T02+H0gJHe4Iv+e9J+/l3qWt119+OUOXuj3L6d27H09M5x9esP38bf/nw9Z7k8knxb57ev+Be/tm22T+b3u7bvWec+Pxnsn8xWTqho97bvvjZ5P5d79+/1MA3qTYH3U75zXn3zwYxpX+irNSTKau0102m9+HsbJ6Tn3eVvlGOfxDLMP3LMP3LMKfKYAc7t6+M3OV4+Rp5Q6fIljAAghDf/Hq5SjHHDihBUD4C1IA169tmIZ/c7juLA0GfdP516+u5S8AH3JV0FV7BznC9yFLQWvsHQwGfTFojb0DH7IUdKq9g7/7AFWOskFUF35YTDFjpw45LKaYsceJQw6LKWbs1BtEYTGVY9cWQKzw6vchS+Fq7Dj6kKVwtVaNsRCu1qohFU7V/49UAOWV7AO1+NJXXslVgWqFLAWqFbIUaNNVox2zXF/uXdwMAy6v5Jzh1y3XmiFXhaoZclWoKVuDWABVIZfvfdhNw69rDVr9v8mY4wz9v8mYOfp/1Zi1dwEHQy6DlsJvcteQA3cNa43vGsQVQAo5LIKDV77Vz8olq5+VS1Y/Kx9n1ahcAWKWd7Z458OhAmArd4ELgPAXuAAIf8ELoOzpj549H/mzelb80TD/sjwaVkympkfD/EvLzF2AL4LUR8PCYooZO/XRsLCYYsbuJD4aFhZTzNipj4aFxVQ1djtVyFK4GmcN6w6Uapw1LGoOlGqcNaw7UPqvgmo1CVlqDVohS61BK+RCaA1aIUut4TirRjt2udYKWQpVK2QpVK2QpVBznRqeKYAc/b/JmDn6f5MxOxn6f5Mxc/T/ZC1AQmuY/tetIepLIK1hOretIaoAeGpo2c3rU0NhAfAUzwJaurXx0PTx8NM/T1lO73bOfjKd/8aZJFsxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAyX4DlrKeVXWk9XsAAAAASUVORK5CYII=","height":16},"specter":{"geometry":{"bones":[{"name":"Head","pivot":[0,0,0],"cubes":[{"origin":[-4,24,-4],"size":[8,8,8],"uv":{"north":{"uv":[8,8],"uv_size":[8,8]},"east":{"uv":[0,8],"uv_size":[8,8]},"south":{"uv":[24,8],"uv_size":[8,8]},"west":{"uv":[16,8],"uv_size":[8,8]},"up":{"uv":[16,8],"uv_size":[-8,-8]},"down":{"uv":[24,0],"uv_size":[-8,8]}}}]},{"name":"Body","pivot":[0,0,0],"cubes":[{"origin":[-4,12,-2],"size":[8,12,4],"uv":{"north":{"uv":[20,20],"uv_size":[8,12]},"east":{"uv":[16,20],"uv_size":[4,12]},"south":{"uv":[32,20],"uv_size":[8,12]},"west":{"uv":[28,20],"uv_size":[4,12]},"up":{"uv":[28,20],"uv_size":[-8,-4]},"down":{"uv":[36,16],"uv_size":[-8,4]}}}]},{"name":"Right Arm","pivot":[0,0,0],"cubes":[{"origin":[4,12,-2],"size":[3,12,4],"uv":{"north":{"uv":[44,20],"uv_size":[3,12]},"east":{"uv":[40,20],"uv_size":[4,12]},"south":{"uv":[51,20],"uv_size":[3,12]},"west":{"uv":[47,20],"uv_size":[4,12]},"up":{"uv":[47,20],"uv_size":[-3,-4]},"down":{"uv":[50,16],"uv_size":[-3,4]}}}]},{"name":"Left Arm","pivot":[0,0,0],"cubes":[{"origin":[-7,12,-2],"size":[3,12,4],"uv":{"north":{"uv":[36,52],"uv_size":[3,12]},"east":{"uv":[32,52],"uv_size":[4,12]},"south":{"uv":[43,52],"uv_size":[3,12]},"west":{"uv":[39,52],"uv_size":[4,12]},"up":{"uv":[39,52],"uv_size":[-3,-4]},"down":{"uv":[42,48],"uv_size":[-3,4]}}}]},{"name":"Right Leg","pivot":[0,0,0],"cubes":[{"origin":[-0.1,0,-2],"size":[4.0,12,4],"uv":{"north":{"uv":[4,20],"uv_size":[4,12]},"east":{"uv":[0,20],"uv_size":[4,12]},"south":{"uv":[12,20],"uv_size":[4,12]},"west":{"uv":[8,20],"uv_size":[4,12]},"up":{"uv":[8,20],"uv_size":[-4,-4]},"down":{"uv":[12,16],"uv_size":[-4,4]}}}]},{"name":"Left Leg","pivot":[0,0,0],"cubes":[{"origin":[-3.9,0,-2],"size":[4.0,12,4],"uv":{"north":{"uv":[20,52],"uv_size":[4,12]},"east":{"uv":[16,52],"uv_size":[4,12]},"south":{"uv":[28,52],"uv_size":[4,12]},"west":{"uv":[24,52],"uv_size":[4,12]},"up":{"uv":[24,52],"uv_size":[-4,-4]},"down":{"uv":[28,48],"uv_size":[-4,4]}}}]}]},"texture":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAB6UlEQVR4nO3av0/CQBgG4LdfbjUOhqBIjGwuGFkMDjo4+B+44cbG6izR2dWNgYFNNjdDiOBg4oKKg5EBQ8BEExkcmEw0xdC0DRQKJ5Z+9yy96/Uud9fej6SnYYhS6f7bKb1We3bMn0zua/AwAnME5gjMEZgjMEdgjsCclsmcO67zy+EVIxyLrlrSKtUXtJqNiSrw3/sEMcpDvYbrDfYbMcpDfmy4qzmgXLhAPNTphvWrHu+Ffd8B8VAH74tzOLy8NRqsx/OPV2AzBE73Nh3jrJbBcvEGfkJuM+zsbsFPNPuNdvvTsi9oND8s6RvrEcd1257fzl6enZvyzWUNyzcIgTkCcwTmtLuHumXMroQXXI1ZO1E/Qmj7rG/a63UKX5GTcerZt35OdRt1ThCQLHH8hlw61b325NJBIy2bhf+HQKLbCb+N1q963NwhXiJkF1gs5I1w70sw33M7pGZ6Ekx49K2bEZgjMEdgTmDG6HsJw4R7ir4dUK08WeLzgQDGZZ79vUpgxgSXDoxw6y86IBpbs8S9tm4riqIoiqIoiqIoiqJMSoNkMs8XyPj/PwyBOQJzBObEpAXYzxfIfn5QPllzAoE5AnME5gjMEZgjMEdgTsDn//+n3gFViecLWH4BQcn//6feAdEZO1/wA33ynrOvyilXAAAAAElFTkSuQmCC","height":32}}</script>
+<script>
+(() => {
+  const root = document.getElementById('galgame-model-review');
+  const $ = id => root.querySelector('#galgame-' + id);
+  const assets = JSON.parse(document.getElementById('galgame-payload').textContent);
+  const canvas = $('canvas');
+  let data, bones, tw, th;
+  let textureToken = 0;
+  let modelScale = 1, center = 15;
+  function model(name) {
+    modelScale = name === 'big_zhang' ? 2 : 1;
+    data = assets[name === 'big_zhang' ? 'zhang' : name];
+    center = data.height * modelScale / 2;
+    tw = th = name === 'specter' ? 64 : 128;
+    bones = data.geometry?.bones || [{name:'block',pivot:[0,0,0],cubes:data.model.elements.map(element => ({
+      origin:[element.from[0]-8,element.from[1],element.from[2]-8],
+      size:element.to.map((coordinate,i)=>coordinate-element.from[i]),
+      uv:Object.fromEntries(Object.entries(element.faces).map(([face,{uv:[u,v,x,y]}]) =>
+        [face,{uv:[u*8,v*8],uv_size:[(x-u)*8,(y-v)*8]}]))
+    }))}];
+    root.dataset.textureReady='false';
+    const token = ++textureToken;
+    const image = new Image();
+    image.onload=()=>{
+      if (token !== textureToken) return;
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      root.dataset.textureReady='true';
+    };
+    image.onerror=()=>error('贴图载入失败。');
+    image.src=data.texture;
+  }
+  const gl = canvas.getContext('webgl', {antialias:true, alpha:true, preserveDrawingBuffer:true});
+  const error = message => { $('error').hidden=false; $('error').textContent=message; };
+  if (!gl) { error('浏览器未提供 WebGL，请在 Blockbench 中打开源模型审阅。'); return; }
+  const vertexSource = `attribute vec3 aPosition; attribute vec3 aNormal; attribute vec2 aUV;
+    uniform mat4 uMVP; varying vec2 vUV; varying float vLight;
+    void main(){gl_Position=uMVP*vec4(aPosition,1.0);vUV=aUV;
+      vLight=0.72+0.28*max(0.0,dot(normalize(aNormal),normalize(vec3(-0.4,0.85,-0.65))));}`;
+  const fragmentSource = `precision mediump float; uniform sampler2D uTexture; uniform float uMode;
+    uniform vec4 uColor; varying vec2 vUV; varying float vLight;
+    void main(){if(uMode>1.5){float a=pow(max(0.0,1.0-length(vUV)),2.0)*uColor.a;gl_FragColor=vec4(uColor.rgb,a);}
+      else if(uMode>0.5){gl_FragColor=uColor;}else{vec4 c=texture2D(uTexture,vUV);if(c.a<0.1)discard;gl_FragColor=vec4(c.rgb*vLight,c.a);}}`;
+  function shader(type, source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+  const program=gl.createProgram();
+  try {gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}
+  catch(e){error(e.message);return;}
+  gl.useProgram(program);
+  const loc={};['aPosition','aNormal','aUV'].forEach(n=>loc[n]=gl.getAttribLocation(program,n));
+  ['uMVP','uMode','uColor','uTexture'].forEach(n=>loc[n]=gl.getUniformLocation(program,n));
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  for(const [name,size,offset] of [['aPosition',3,0],['aNormal',3,12],['aUV',2,24]]){gl.enableVertexAttribArray(loc[name]);gl.vertexAttribPointer(loc[name],size,gl.FLOAT,false,32,offset);}
+  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([230,228,194,255]));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.uniform1i(loc.uTexture,0);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const identity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  const multiply=(a,b)=>{const c=Array(16).fill(0);for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)c[col*4+row]+=a[k*4+row]*b[col*4+k];return c;};
+  const translate=v=>{const m=identity();m[12]=v[0];m[13]=v[1];m[14]=v[2];return m;};
+  const scale=v=>[v[0],0,0,0,0,v[1],0,0,0,0,v[2],0,0,0,0,1];
+  function rotation(v){const [x,y,z]=v.map(n=>n*Math.PI/180),cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z);
+    return multiply([cz,sz,0,0,-sz,cz,0,0,0,0,1,0,0,0,0,1],multiply([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1],[1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1]));}
+  const point=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+  const sub=(a,b)=>a.map((n,i)=>n-b[i]);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const normal=a=>{let l=Math.hypot(...a)||1;return a.map(n=>n/l);};
+  const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
+  function view(eye,target){const z=normal(sub(eye,target)),x=normal(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+  function perspective(aspect){const f=1/Math.tan(42*Math.PI/360),near=.1,far=200;return [f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0];}
+  function pivotTransform(p,r,s=[1,1,1],t=[0,0,0]){return multiply(translate(p.map((n,i)=>n+t[i])),multiply(rotation(r),multiply(scale(s),translate(p.map(n=>-n)))));}
+  let state={motion:'static',yaw:-.58,pitch:.23,distance:53,time:0};
+  model('specter');
+  let playing=false,last=0,drag=null;
+  function sample(channel,time,base){if(!channel)return base;const entries=Object.entries(channel).map(([t,v])=>[+t,v]).sort((a,b)=>a[0]-b[0]);
+    if(time<=entries[0][0])return entries[0][1];for(let i=1;i<entries.length;i++){const [t,b]=entries[i],[p,a]=entries[i-1];if(time<=t){const f=(time-p)/(t-p);return a.map((n,j)=>n+(b[j]-n)*f);}}return entries[entries.length-1][1];}
+  const selectedAnimation=()=>data.animations?.['animation.zhang.'+state.motion];
+  function matrices(){const result={};const animation=selectedAnimation();
+    const world=scale([modelScale,modelScale,modelScale]);
+    for(const bone of bones){const a=animation?.bones[bone.name]||{};const r=sample(a.rotation,state.time,[0,0,0]).map((n,i)=>n+(bone.rotation?.[i]||0));
+      result[bone.name]=multiply(result[bone.parent]||world,pivotTransform(bone.pivot,r,sample(a.scale,state.time,[1,1,1]),sample(a.position,state.time,[0,0,0])));
+    }
+    return result;}
+  function draw(vertices,mode,color,primitive=gl.TRIANGLES){gl.uniform1f(loc.uMode,mode);gl.uniform4fv(loc.uColor,color);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);gl.drawArrays(primitive,0,vertices.length/8);}
+  function rgba(css,alpha){const swatch=document.createElement('span');swatch.style.color=css;root.appendChild(swatch);const value=getComputedStyle(swatch).color;swatch.remove();
+    const c=document.createElement('canvas');c.width=c.height=1;const ctx=c.getContext('2d');ctx.fillStyle=value;ctx.fillRect(0,0,1,1);const p=ctx.getImageData(0,0,1,1).data;return [p[0]/255,p[1]/255,p[2]/255,alpha];}
+  let groundColor,lineColor;
+  function refreshColors(){groundColor=rgba('var(--foreground)',.055);lineColor=rgba('var(--border)',.5);}
+  refreshColors();new MutationObserver(refreshColors).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshColors);
+  function render(){const ratio=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const eye=[Math.sin(state.yaw)*Math.cos(state.pitch)*state.distance,center+Math.sin(state.pitch)*state.distance,-Math.cos(state.yaw)*Math.cos(state.pitch)*state.distance];
+    gl.uniformMatrix4fv(loc.uMVP,false,new Float32Array(multiply(perspective(w/h),view(eye,[0,center,0]))));
+    const ground=[];for(const p of [[-20,0,-15],[20,0,-15],[20,0,15],[-20,0,-15],[20,0,15],[-20,0,15]])ground.push(...p,0,1,0,0,0);draw(ground,1,groundColor);
+    const grid=[];for(let i=-16;i<=16;i+=4){for(const p of [[i,.015,-12],[i,.015,12],[-16,.015,i],[16,.015,i]])grid.push(...p,0,1,0,0,0);}draw(grid,1,lineColor,gl.LINES);
+    const mats=matrices();
+    const vertices=[];
+    for(const bone of bones){for(const cube of bone.cubes||[]){const [x0,y0,z0]=cube.origin,[x1,y1,z1]=cube.origin.map((n,i)=>n+cube.size[i]);
+      const faces={north:[[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],south:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],east:[[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],west:[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],up:[[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],down:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]};
+      const m=cube.rotation?multiply(mats[bone.name],pivotTransform(cube.pivot,cube.rotation)):mats[bone.name];
+      for(const [face,points] of Object.entries(faces)){const world=points.map(p=>point(m,p)),n=normal(cross(sub(world[1],world[0]),sub(world[2],world[0]))),uv=cube.uv[face];
+        const u=(uv.uv[0]+.25)/tw,v=(uv.uv[1]+.25)/th,U=(uv.uv[0]+uv.uv_size[0]-.25)/tw,V=(uv.uv[1]+uv.uv_size[1]-.25)/th,coords=[[u,V],[U,V],[U,v],[u,v]];
+        for(const i of [0,1,2,0,2,3])vertices.push(...world[i],...n,...coords[i]);}}}
+    draw(vertices,0,[1,1,1,1]);
+    root.dataset.rendered='true';root.dataset.motion=state.motion;root.dataset.angle=state.yaw.toFixed(3);root.dataset.zoom=state.distance.toFixed(3);root.dataset.time=state.time.toFixed(3);
+  }
+  function updateControls() {
+    const length=selectedAnimation()?.animation_length||0;
+    $('motion').value=state.motion;
+    $('motion-controls').hidden=!data.animations;
+    $('time').max=length;
+    $('time').disabled=!length;
+    $('time').value=state.time;
+    $('time-label').textContent=state.time.toFixed(2)+' / '+length.toFixed(2)+' 秒';
+    $('play').textContent=playing?'暂停':'播放';
+    $('play').setAttribute('aria-pressed',String(playing));
+  }
+  const fit=()=>Math.max(29,data.height*modelScale*1.68);
+  $('model').addEventListener('change',event=>{
+    model(event.target.value);state.distance=fit();state.motion='static';state.time=0;playing=false;updateControls();
+  });
+  $('motion').addEventListener('change',e=>{state.motion=e.target.value;state.time=0;playing=false;updateControls();});
+  $('play').addEventListener('click',()=>{
+    if(state.motion==='static')state.motion='idle';
+    if(state.time>=selectedAnimation().animation_length)state.time=0;
+    playing=!playing;updateControls();
+  });
+  $('time').addEventListener('input',e=>{state.time=+e.target.value;playing=false;updateControls();});
+  root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+    state.yaw={three:-.58,front:0,side:Math.PI/2,back:Math.PI}[button.dataset.view];
+    state.pitch=button.dataset.view==='three'?.23:.08;
+  }));
+  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch};canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(drag){state.yaw=drag.yaw+(e.clientX-drag.x)*.008;state.pitch=Math.max(-.5,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*.006));}});
+  canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();state.distance=Math.max(fit()*.55,Math.min(fit()*2.3,state.distance*Math.exp(e.deltaY*.001)));
+  },{passive:false});
+  updateControls();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing){const a=selectedAnimation();state.time+=dt;if(state.time>a.animation_length){if(a.loop)state.time%=a.animation_length;else{state.time=a.animation_length;playing=false;}}updateControls();}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+})();
+</script>
+</html>

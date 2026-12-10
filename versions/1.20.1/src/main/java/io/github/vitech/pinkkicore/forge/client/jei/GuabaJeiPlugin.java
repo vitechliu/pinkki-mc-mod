@@ -1,6 +1,7 @@
 package io.github.vitech.pinkkicore.forge.client.jei;
 
 import io.github.vitech.pinkkicore.core.ModInfo;
+import io.github.vitech.pinkkicore.forge.sunseed.Sunseed;
 import io.github.vitech.pinkkicore.forge.client.GuabaWorkbenchScreen;
 import io.github.vitech.pinkkicore.forge.client.GuabaChargingScreen;
 import io.github.vitech.pinkkicore.forge.client.NiumoTableScreen;
@@ -39,6 +40,8 @@ public final class GuabaJeiPlugin implements IModPlugin {
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation(ModInfo.ID, "guaba_workbench"); }
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(
+            new SunavalonCategory(registration.getJeiHelpers().getGuiHelper()),
+            new SunleafCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaZaFishCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaChargingCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaConversionCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -49,12 +52,19 @@ public final class GuabaJeiPlugin implements IModPlugin {
         registration.addRecipes(GuabaLightningCategory.TYPE, List.of(GuabaLightningCategory.Conversion.INSTANCE));
         var level = Minecraft.getInstance().level;
         if (level == null) return;
+        registration.addRecipes(SunavalonCategory.TYPE, level.getRecipeManager().getAllRecipesFor(Sunseed.RITUAL.get()));
+        registration.addRecipes(SunleafCategory.TYPE, List.of(
+            new SunleafCategory.Drop(new ItemStack(Sunseed.GUABA.leaves().get()), new ItemStack(Sunseed.SEEDS.get()), "0.5%"),
+            new SunleafCategory.Drop(new ItemStack(Sunseed.MOTHER.leaves().get()), new ItemStack(Sunseed.SOUL.get()), "50%"),
+            new SunleafCategory.Drop(new ItemStack(Sunseed.GUABA.leaves().get()), new ItemStack(Sunseed.GUABA.sapling().get()), "5%"),
+            new SunleafCategory.Drop(new ItemStack(Sunseed.MOTHER.leaves().get()), new ItemStack(Sunseed.MOTHER.sapling().get()), "5%")));
         var recipes = level.getRecipeManager().getAllRecipesFor(WorkbenchContent.RECIPE.get()).stream()
             .sorted(Comparator.comparing(recipe -> recipe.getId().toString())).toList();
         registration.addRecipes(GuabaConversionCategory.TYPE, recipes);
         registration.addRecipes(GuabaChargingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ChargingContent.RECIPE.get()));
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(Sunseed.SHRINE.get()), SunavalonCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(WorkbenchContent.ITEM.get()), GuabaConversionCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ChargingContent.ITEM.get()), GuabaChargingCategory.TYPE);
     }

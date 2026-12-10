@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "pinkkicore:sunavalon_soul"
+    },
+    {
+      "item": "pinkkicore:guaba_sunavalon_sapling"
+    }
+  ],
+  "result": {
+    "item": "pinkkicore:sunavalon_mother_sapling"
+  }
+}

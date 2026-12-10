@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "pinkkicore:block/guaba_sunavalon_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}
