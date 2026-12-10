@@ -52,6 +52,10 @@ public final class JiaochouCat extends PathfinderMob {
         setTarget(target);
     }
 
+    @Override public void setTarget(LivingEntity target) {
+        if (target == null || target.getUUID().equals(quarry)) super.setTarget(target);
+    }
+
     public UUID quarry() { return quarry; }
 
     // Keep the cat in its home dimension even when standing inside a portal.

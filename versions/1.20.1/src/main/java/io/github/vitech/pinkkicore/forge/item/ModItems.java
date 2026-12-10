@@ -7,6 +7,8 @@ import io.github.vitech.pinkkicore.forge.entity.GuabaDragonVariant;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.workbench.WorkbenchContent;
 import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.BedItem;
@@ -44,14 +46,11 @@ public final class ModItems {
     public static final RegistryObject<Item> GUABA_BED = ITEMS.register("guaba_bed",
         () -> new BedItem(GuabaBedBlock.BLOCK.get(), new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> BINGWA_SPAWN_EGG = ITEMS.register("bingwa_spawn_egg", () ->
-        new ForgeSpawnEggItem(ModEntities.BINGWA, 0xEFE4BD, 0xE89328, new Item.Properties()));
+    public static final RegistryObject<Item> BINGWA_SPAWN_EGG = spawnEgg(ModEntities.BINGWA, 0xEFE4BD, 0xE89328);
 
-    public static final RegistryObject<Item> PINKKI_SPAWN_EGG = ITEMS.register("pinkki_spawn_egg", () ->
-        new ForgeSpawnEggItem(ModEntities.PINKKI, 0xF4BFD0, 0xCFF4EB, new Item.Properties()));
+    public static final RegistryObject<Item> PINKKI_SPAWN_EGG = spawnEgg(ModEntities.PINKKI, 0xF4BFD0, 0xCFF4EB);
 
-    public static final RegistryObject<Item> GUABA_YINGRONG_SPAWN_EGG = ITEMS.register("guaba_yingrong_spawn_egg", () ->
-        new ForgeSpawnEggItem(ModEntities.GUABA_YINGRONG, 0x302C21, 0xCBA45A, new Item.Properties()));
+    public static final RegistryObject<Item> GUABA_YINGRONG_SPAWN_EGG = spawnEgg(ModEntities.GUABA_YINGRONG, 0x302C21, 0xCBA45A);
 
     public static final RegistryObject<Item> GUABA_HOOD = ITEMS.register("guaba_hood", () -> new AccessoryItem("guaba_hood"));
     public static final RegistryObject<Item> SWORD_IN_STONE = ITEMS.register("sword_in_stone",
@@ -76,8 +75,16 @@ public final class ModItems {
         () -> new AccessoryItem("galgame_heart"));
     public static final RegistryObject<Item> PINK_BLESSING = ITEMS.register("pink_blessing", () -> new AccessoryItem("pink_blessing"));
 
-    public static final RegistryObject<Item> GUABA_DRAGON_SPAWN_EGG = ITEMS.register("guaba_dragon_spawn_egg", () ->
-        new ForgeSpawnEggItem(ModEntities.GUABA_DRAGON, 0xB13022, 0x1E689A, new Item.Properties()));
+    public static final RegistryObject<Item> GUABA_DRAGON_SPAWN_EGG = spawnEgg(ModEntities.GUABA_DRAGON, 0xB13022, 0x1E689A);
+
+    public static final RegistryObject<Item> SILENCE_MO_GAN_SPAWN_EGG = spawnEgg(ModEntities.SILENCE_MO_GAN, 0x242529, 0x777578);
+    public static final RegistryObject<Item> JIAOCHOU_CAT_SPAWN_EGG = spawnEgg(ModEntities.JIAOCHOU_CAT, 0xD98236, 0xFFF0CC);
+    public static final RegistryObject<Item> YUE_TIAN_HAN_SPAWN_EGG = spawnEgg(ModEntities.YUE_TIAN_HAN, 0xAE252B, 0x441F25);
+    public static final RegistryObject<Item> LITTLE_ZHANG_SPAWN_EGG = spawnEgg(ModEntities.LITTLE_ZHANG, 0x413833, 0xAD997F);
+    public static final RegistryObject<Item> BIG_ZHANG_SPAWN_EGG = spawnEgg(ModEntities.BIG_ZHANG, 0x352D29, 0xDAC5A6);
+    public static final RegistryObject<Item> BULLMAN_SPAWN_EGG = spawnEgg(ModEntities.BULLMAN, 0x58392C, 0xDCC7A1);
+    public static final RegistryObject<Item> LAO_CAI_SPAWN_EGG = spawnEgg(ModEntities.LAO_CAI, 0x7595AB, 0xDDD1A8);
+    public static final RegistryObject<Item> PET_GUABA_DRAGON_SPAWN_EGG = spawnEgg(ModEntities.PET_GUABA_DRAGON, 0xB13022, 0xE0B051);
 
     public static final RegistryObject<Item> GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.NORMAL);
     public static final RegistryObject<Item> PINK_GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.PINK);
@@ -88,6 +95,11 @@ public final class ModItems {
     public static final RegistryObject<Item> SILENCE_GUABA_DRAGON_EGG = dragonEgg(GuabaDragonVariant.SILENCE);
     public static final RegistryObject<Item> SILENCE_CORE = ITEMS.register("silence_core", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SILENT_BLADE = ITEMS.register("silent_blade", SilentBladeItem::new);
+
+    private static RegistryObject<Item> spawnEgg(RegistryObject<? extends EntityType<? extends Mob>> type, int base, int spots) {
+        return ITEMS.register(type.getId().getPath() + "_spawn_egg",
+            () -> new ForgeSpawnEggItem(type, base, spots, new Item.Properties()));
+    }
 
     private static RegistryObject<Item> dragonEgg(GuabaDragonVariant variant) {
         return ITEMS.register(variant.eggId(), () -> new GuabaDragonEggItem(variant));
@@ -113,6 +125,14 @@ public final class ModItems {
             event.accept(CHARGED_CREEPER_EGG);
             event.accept(PINKKI_SPAWN_EGG);
             event.accept(GUABA_YINGRONG_SPAWN_EGG);
+            event.accept(SILENCE_MO_GAN_SPAWN_EGG);
+            event.accept(JIAOCHOU_CAT_SPAWN_EGG);
+            event.accept(YUE_TIAN_HAN_SPAWN_EGG);
+            event.accept(LITTLE_ZHANG_SPAWN_EGG);
+            event.accept(BIG_ZHANG_SPAWN_EGG);
+            event.accept(BULLMAN_SPAWN_EGG);
+            event.accept(LAO_CAI_SPAWN_EGG);
+            event.accept(PET_GUABA_DRAGON_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ZA_FISH);

@@ -189,7 +189,7 @@ def player_chapters(pages):
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
     for anchor, title in (('charged-creeper-spawn-egg', '闪电苦力怕刷怪蛋'), ('guaba-dragon-spawn-egg', '朱罗纪瓜巴龙刷怪蛋'),
                           ('pinkki-spawn-egg', '粉红妹刷怪蛋'), ('guaba-yingrong-spawn-egg', '瓜巴影融刷怪蛋'),
-                          ('bingwa-spawn-egg', '饼蛙刷怪蛋')):
+                          ('bingwa-spawn-egg', '饼蛙刷怪蛋'), ('mob-spawn-eggs', '其他生物刷怪蛋')):
         add(anchor, title, part('tools', anchor))
 
     chapter('work-blocks', '工作方块')

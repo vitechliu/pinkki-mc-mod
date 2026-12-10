@@ -123,3 +123,24 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 注册 ID：`pinkkicore:bingwa_spawn_egg`。
 
 功能：对方块使用，召唤一只[饼蛙](./bosses.md#bingwa)。
+
+<!-- guide-version: 1.20.1 -->
+## 其他生物刷怪蛋 {#mob-spawn-eggs}
+
+在创造模式的「刷怪蛋」分类中，手持对应的蛋，对方块使用即可召唤生物。
+
+| 刷怪蛋 | 注册 ID |
+| --- | --- |
+| 默感刷怪蛋 | `pinkkicore:silence_mo_gan_spawn_egg` |
+| 浇愁猫刷怪蛋 | `pinkkicore:jiaochou_cat_spawn_egg` |
+| 牢寒刷怪蛋 | `pinkkicore:yue_tian_han_spawn_egg` |
+| 张小弟刷怪蛋 | `pinkkicore:little_zhang_spawn_egg` |
+| 张哥刷怪蛋 | `pinkkicore:big_zhang_spawn_egg` |
+| 牛人刷怪蛋 | `pinkkicore:bullman_spawn_egg` |
+| 又菜又爱玩刷怪蛋 | `pinkkicore:lao_cai_spawn_egg` |
+| 瓜巴龙刷怪蛋 | `pinkkicore:pet_guaba_dragon_spawn_egg` |
+
+刷怪蛋召唤的[浇愁猫](./bosses.md#jiaochou-cat)没有仇恨目标，受到攻击也不会还手。
+
+瓜巴龙刷怪蛋召唤无主的普通瓜巴龙。要让它认主并跟随你，请使用[瓜巴龙蛋](#guaba-dragon-eggs)。
+<!-- /guide-version -->

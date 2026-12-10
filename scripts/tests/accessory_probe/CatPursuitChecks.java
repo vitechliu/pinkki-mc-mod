@@ -5,24 +5,33 @@ import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.item.ModItems;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.registries.ForgeRegistries;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import static pinkkicore.test.AccessoryProbe.check;
@@ -64,11 +73,47 @@ final class CatPursuitChecks {
         check(Math.abs(cat.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) - 0.3 * Math.min(3, 1 + value * 0.1)) < 0.001, "speed at " + value);
     }
 
+    private static void checkSpawnEggs(ServerLevel level, ServerPlayer player) {
+        var floor = FLOOR.offset(3, 0, 0);
+        var hit = new BlockHitResult(Vec3.atBottomCenterOf(floor.above()), Direction.UP, floor, false);
+        int checked = 0;
+        for (var type : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            var id = ForgeRegistries.ENTITY_TYPES.getKey(type);
+            if (!id.getNamespace().equals("pinkkicore") || type.getCategory() == MobCategory.MISC) continue;
+            var egg = ForgeSpawnEggItem.fromEntityType(type);
+            check(egg != null && ForgeRegistries.ITEMS.getKey(egg).equals(new ResourceLocation(id.getNamespace(), id.getPath() + "_spawn_egg")), "egg for " + id);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(egg));
+            var result = egg.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+            var mobs = level.getEntitiesOfClass(Mob.class, new AABB(floor.above()).inflate(1), mob -> mob.getType() == type);
+            check(result.consumesAction() && mobs.size() == 1, "egg placement for " + id);
+            var mob = mobs.get(0);
+            if (mob instanceof JiaochouCat cat) {
+                cat.hurt(level.damageSources().playerAttack(player), 1);
+                cat.setTarget(player);
+                cat.tick();
+                check(cat.quarry() == null && cat.getTarget() == null && cat.getMaxHealth() == 10, "egg cat aggro");
+                var saved = cat.saveWithoutId(new CompoundTag());
+                cat.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+                var restored = ModEntities.JIAOCHOU_CAT.get().create(level);
+                restored.load(saved);
+                check(level.addFreshEntity(restored), "egg cat reload");
+                restored.tick();
+                check(restored.isAlive() && restored.quarry() == null && restored.getTarget() == null, "reloaded egg cat aggro");
+                restored.discard();
+            } else {
+                mob.discard();
+            }
+            checked++;
+        }
+        System.out.println("ACCESSORY spawn egg placement for " + checked + " mobs and passive egg cat PASS");
+    }
+
     static void run(ServerLevel level) {
         for (BlockPos pos : BlockPos.betweenClosed(FLOOR.offset(-5,0,-5), FLOOR.offset(5,0,5))) {
             level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
         }
         var actor = player(level);
+        checkSpawnEggs(level, actor);
         var first = player(level);
         killCat(level, first, 1);
         check(cats(level, first).isEmpty() && data(first).getLong(COUNT) == 1, "5% rejection");
