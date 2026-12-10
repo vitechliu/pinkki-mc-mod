@@ -24,6 +24,12 @@ Minecraft 对象、注册、事件、网络、存档、客户端渲染均放在�
 
 客户端专属类放适配层的 `client` 包，并通过对应加载器提供的客户端生命周期入口加载。服务端可加载的入口与 common 中不能直接引用客户端类。
 
+## 生物头顶名称
+
+Forge 1.20.1 的 `forge/entity/MobNames` 在实体构造时为服务端所有 PinkkiCore `Mob` 设置实体类型的可翻译名称和可见标记，由原版同步给客户端。注册新生物时提供对应语言键。变种共用实体类型时，孵化和读取旧存档都应解析当前变种的名称。
+
+普通寻路生物继承 `NamedPathfinderMob`。需要继承原版其他基类时，在 `readAdditionalSaveData` 读完变种等字段后调用 `MobNames.restore`，在 `addAdditionalSaveData` 中调用 `MobNames.saveVisibility`。这样可迁移无名旧档、保留命名牌或指令改名，也能区分缺省与显式隐藏。验收使用 `scripts/check-pinkki.py`，其发行服探针按注册表遍历本模组生物。
+
 ## 为什么是三个独立构建
 
 1.19.1 官方工具链是 ForgeGradle 5 / Gradle 7 / Java 17；1.20.1 使用 ForgeGradle 6 / Gradle 8；NeoForge 使用 ModDevGradle / Java 21。独立构建能避免插件与 Java 运行环境冲突。脚本和 CI 统一调度，元数据与业务源码共享，所以不需要维护三个长期分支。

@@ -1,6 +1,5 @@
 package io.github.vitech.pinkkicore.forge.entity;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,7 +35,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** Hunts cats and retaliates when hurt. MobFactions attaches the Yingrong rivalry on server join. */
-public class BingwaEntity extends PathfinderMob implements GeoEntity {
+public class BingwaEntity extends NamedPathfinderMob implements GeoEntity {
     private static final double TONGUE_REACH_SQR = 6.25;
     private static final double MELEE_SPEED = 1.15;
     // The land move controller halves the speed, so this gives 0.715 versus a sprinting cat's 0.52.
@@ -51,8 +50,6 @@ public class BingwaEntity extends PathfinderMob implements GeoEntity {
 
     public BingwaEntity(EntityType<? extends BingwaEntity> type, Level level) {
         super(type, level);
-        setCustomName(type.getDescription());
-        setCustomNameVisible(true);
         moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, false) {
             @Override protected float rotlerp(float current, float wanted, float maxTurn) {
                 // At chase speed the ordinary land turn rate can carry the frog past its next waypoint.
@@ -62,17 +59,6 @@ public class BingwaEntity extends PathfinderMob implements GeoEntity {
         setPathfindingMalus(BlockPathTypes.WATER, 0);
         setPathfindingMalus(BlockPathTypes.WATER_BORDER, 0);
         setMaxUpStep(1.0F);
-    }
-
-    @Override public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        // Migrate old unnamed mobs, while preserving saved/custom names and explicit visibility.
-        if (!tag.contains("CustomName", 8)) {
-            setCustomName(getType().getDescription());
-            setCustomNameVisible(true);
-        } else if (!tag.contains("CustomNameVisible", 1)) {
-            setCustomNameVisible(true);
-        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {

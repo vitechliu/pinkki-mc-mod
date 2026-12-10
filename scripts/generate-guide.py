@@ -238,7 +238,7 @@ def player_chapters(pages):
         part('bosses', 'pet-guaba-dragons', heading=True), toc='瓜巴龙与变种')
     for anchor, title in (('pinkki', '粉红妹'), ('guaba-yingrong', '瓜巴影融'), ('bingwa', '饼蛙')):
         add(anchor, title, part('bosses', anchor))
-    add('factions', '阵营与特殊敌对', part('bosses', 'factions'), part('bosses', '头顶名称', heading=True))
+    add('factions', '阵营与特殊敌对', part('bosses', 'factions'))
     add('jiaochou-cat', '浇愁猫', part('bosses', 'jiaochou-cat'))
     add('yue-tian-han', '牢寒', part('yue-tian-han', 'yue-tian-han'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))

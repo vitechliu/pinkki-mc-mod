@@ -16,11 +16,9 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 
 /** A persistent humanoid NPC. Equipment storage, comparison and pickup use Mob's rules. */
-public abstract class HumanoidNpcEntity extends PathfinderMob {
+public abstract class HumanoidNpcEntity extends NamedPathfinderMob {
     protected HumanoidNpcEntity(EntityType<? extends HumanoidNpcEntity> type, Level level) {
         super(type, level);
-        setCustomName(type.getDescription());
-        setCustomNameVisible(true);
         setCanPickUpLoot(true);
         setPersistenceRequired();
     }
@@ -33,14 +31,6 @@ public abstract class HumanoidNpcEntity extends PathfinderMob {
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        // Migrate old unnamed mobs, while preserving saved/custom names and explicit visibility.
-        if (!tag.contains("CustomName", 8)) {
-            setCustomName(getType().getDescription());
-            setCustomNameVisible(true);
-        } else if (!tag.contains("CustomNameVisible", 1)) {
-            setCustomNameVisible(true);
-        }
-
         // /summon supplies a partial tag; Mob otherwise clears the constructor default.
         if (!tag.contains("PersistenceRequired")) setPersistenceRequired();
     }

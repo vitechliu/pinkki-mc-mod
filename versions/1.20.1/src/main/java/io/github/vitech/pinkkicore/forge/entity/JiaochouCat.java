@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 
-public final class JiaochouCat extends PathfinderMob {
+public final class JiaochouCat extends NamedPathfinderMob {
     private UUID quarry;
     private long nextDistanceCheck;
     private static final double CAT_SPRINT = 1.33;

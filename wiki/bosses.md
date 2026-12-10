@@ -30,8 +30,6 @@
 /summon pinkkicore:guaba_dragon ~ ~ ~
 ```
 
-出生后会显示“朱罗纪瓜巴龙”，可用命名牌改名。
-
 <!-- guide-version: 1.20.1 -->
 击杀后会掉落 1–2 枚[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)。
 
@@ -101,10 +99,6 @@
 ```mcfunction
 /summon pinkkicore:bingwa ~ ~ ~
 ```
-
-## 头顶名称
-
-粉红妹、瓜巴影融、饼蛙和朱罗纪瓜巴龙出生后默认显示各自的名字，无需使用命名牌。仍可用命名牌重新命名，改名会随存档保存。
 
 ## 阵营与特殊敌对 {#factions}
 

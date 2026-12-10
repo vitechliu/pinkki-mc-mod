@@ -1,6 +1,7 @@
 package io.github.vitech.pinkkicore.forge.entity;
 
 import io.github.vitech.pinkkicore.forge.galgame.GalgameAccessories;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,6 +37,16 @@ public final class ZhangEntity extends Monster implements GeoEntity {
 
     public ZhangEntity(EntityType<? extends ZhangEntity> type, Level level) {
         super(type, level);
+    }
+
+    @Override public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        MobNames.restore(this, tag);
+    }
+
+    @Override public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        MobNames.saveVisibility(this, tag);
     }
 
     public static AttributeSupplier.Builder attributes(double multiplier) {

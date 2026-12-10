@@ -2,7 +2,9 @@ package pinkkicore.test;
 
 import java.util.UUID;
 import com.mojang.authlib.GameProfile;
+import io.github.vitech.pinkkicore.forge.entity.GuabaDragonVariant;
 import io.github.vitech.pinkkicore.forge.entity.HumanoidNpcEntity;
+import io.github.vitech.pinkkicore.forge.entity.PetGuabaDragonEntity;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -12,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.*;
@@ -24,6 +27,7 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /** Runs only in an isolated dedicated server with the reobfuscated release JAR. */
 @Mod("pinkkicore_pinkki_probe")
@@ -51,9 +55,13 @@ public final class PinkkiProbe {
         var entity = new ItemEntity(level, npc.getX() + offset, npc.getY(), npc.getZ(), new ItemStack(item));
         entity.setNoPickUpDelay(); level.addFreshEntity(entity); return entity;
     }
-    private void checkNames(ServerStartedEvent event) {
-        for (var type : new EntityType<?>[]{ModEntities.PINKKI.get(), ModEntities.BINGWA.get(), ModEntities.GUABA_YINGRONG.get()}) {
-            var fresh = type.create(level);
+    private void checkNames() {
+        var tagger = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("868c947e-1c3b-49af-9fe3-d1b4b745319a"), "PinkkiProbe"));
+        int checked = 0;
+        for (var type : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            if (!EntityType.getKey(type).getNamespace().equals("pinkkicore")) continue;
+            if (!(type.create(level) instanceof Mob fresh)) continue;
+            checked++;
             require(fresh.hasCustomName() && fresh.isCustomNameVisible()
                 && fresh.getCustomName().equals(type.getDescription()), "default name missing " + type);
             var saved = fresh.saveWithoutId(new CompoundTag());
@@ -67,21 +75,37 @@ public final class PinkkiProbe {
             require(restored.getCustomName().getString().equals("test-name") && restored.isCustomNameVisible(), "custom summon name overwritten");
             saved.putBoolean("CustomNameVisible", false); restored.load(saved);
             require(!restored.isCustomNameVisible(), "explicit name visibility overwritten");
-            var tagger = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("868c947e-1c3b-49af-9fe3-d1b4b745319a"), "PinkkiProbe"));
+            var hidden = type.create(level);
+            hidden.load(restored.saveWithoutId(new CompoundTag()));
+            require(!hidden.isCustomNameVisible() && hidden.getName().getString().equals("test-name"), "hidden name lost after save " + type);
             var nameTag = new ItemStack(Items.NAME_TAG);
             nameTag.setHoverName(net.minecraft.network.chat.Component.literal("renamed"));
-            require(nameTag.interactLivingEntity(tagger, (net.minecraft.world.entity.LivingEntity)fresh, InteractionHand.MAIN_HAND).consumesAction(), "name tag rejected");
+            require(nameTag.interactLivingEntity(tagger, fresh, InteractionHand.MAIN_HAND).consumesAction(), "name tag rejected");
             require(fresh.getCustomName().getString().equals("renamed") && fresh.isCustomNameVisible(), "name tag rename failed");
             var renamed = type.create(level); renamed.load(fresh.saveWithoutId(new CompoundTag()));
             require(renamed.getCustomName().getString().equals("renamed") && renamed.isCustomNameVisible(), "renamed NBT lost");
         }
-        System.out.println("PINKKI all three mobs default names + old NBT migration + visibility + real name tag rename PASS");
+        require(checked > 0, "empty mob registry");
+        require(!EntityType.COW.create(level).hasCustomName() && !ModEntities.GUABA_ZA_FISH.get().create(level).hasCustomName(),
+            "assigned default name outside mod mobs");
+        for (var variant : GuabaDragonVariant.values()) {
+            PetGuabaDragonEntity pet = ModEntities.PET_GUABA_DRAGON.get().create(level);
+            pet.initializePet(tagger, variant);
+            require(variant.displayName().equals(pet.getCustomName()) && pet.isCustomNameVisible(), "hatched name " + variant);
+            var saved = pet.saveWithoutId(new CompoundTag());
+            saved.remove("CustomName");
+            saved.remove("CustomNameVisible");
+            var restored = ModEntities.PET_GUABA_DRAGON.get().create(level);
+            restored.load(saved);
+            require(variant.displayName().equals(restored.getCustomName()) && restored.isCustomNameVisible(), "legacy pet " + variant);
+        }
+        System.out.println("PINKKI " + checked + " mob types: default names, old NBT, explicit hiding, name tags and pet variants PASS");
     }
     private void started(ServerStartedEvent event) {
         try {
             level = event.getServer().overworld();
             System.out.println("PINKKI testing NPC " + npcId);
-            checkNames(event);
+            checkNames();
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, event.getServer());
             level.setChunkForced(0, 0, true); level.setChunkForced(1, 0, true);
             for (int x = -4; x <= 35; x++) for (int z = -4; z <= 20; z++) {

@@ -106,12 +106,14 @@ public final class YueTianHan extends Zombie {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        MobNames.saveVisibility(this, tag);
         if (!stolen.isEmpty()) tag.put("StolenItem", stolen.save(new CompoundTag()));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        MobNames.restore(this, tag);
         stolen = ItemStack.of(tag.getCompound("StolenItem"));
         if (!stolen.isEmpty()) setPersistenceRequired();
     }

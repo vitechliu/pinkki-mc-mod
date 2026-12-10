@@ -54,8 +54,6 @@ public class GuabaDragonEntity extends Monster implements GeoEntity {
 
     public GuabaDragonEntity(EntityType<? extends GuabaDragonEntity> type, Level level) {
         super(type, level);
-        setCustomName(type.getDescription());
-        setCustomNameVisible(true);
         setMaxUpStep(1);
         xpReward = 5;
     }
@@ -129,13 +127,13 @@ public class GuabaDragonEntity extends Monster implements GeoEntity {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        MobNames.saveVisibility(this, tag);
         if (breath != null) breath.save(tag);
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (!tag.contains("CustomName", 8)) setCustomName(getType().getDescription());
-        if (!tag.contains("CustomNameVisible", 1)) setCustomNameVisible(true);
+        MobNames.restore(this, tag);
         if (breath != null) breath.load(tag);
         entityData.set(MELEE_TICKS, 0);
     }

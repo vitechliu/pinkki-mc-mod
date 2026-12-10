@@ -78,7 +78,6 @@ public final class PetGuabaDragonEntity extends TamableAnimal implements GeoEnti
 
     public PetGuabaDragonEntity(EntityType<? extends PetGuabaDragonEntity> type, Level level) {
         super(type, level);
-        setCustomNameVisible(true);
         setMaxUpStep(1);
     }
 
@@ -124,7 +123,9 @@ public final class PetGuabaDragonEntity extends TamableAnimal implements GeoEnti
     }
 
     public void initializePet(Player owner, GuabaDragonVariant variant) {
+        boolean useVariantName = !hasCustomName() || getVariant().displayName().equals(getCustomName());
         entityData.set(VARIANT, variant.id());
+        if (useVariantName) setCustomName(variant.displayName());
         setOwnerUUID(owner.getUUID());
         setTame(true);
         setPersistenceRequired();
@@ -283,6 +284,7 @@ public final class PetGuabaDragonEntity extends TamableAnimal implements GeoEnti
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        MobNames.saveVisibility(this, tag);
         tag.putString("GuabaDragonVariant", getVariant().id());
         tag.putInt("GuabaFlightCooldown", isFlying() ? FLIGHT_COOLDOWN : flightCooldown);
         if (isFlying()) tag.remove("NoGravity");
@@ -298,7 +300,7 @@ public final class PetGuabaDragonEntity extends TamableAnimal implements GeoEnti
         if (breath != null) breath.load(tag);
         updateNetherBonus();
         if (tag.contains("Health", Tag.TAG_ANY_NUMERIC)) setHealth(tag.getFloat("Health"));
-        if (!tag.contains("CustomNameVisible", Tag.TAG_BYTE)) setCustomNameVisible(true);
+        MobNames.restore(this, tag, getTypeName());
     }
 
     @Override public boolean isFood(ItemStack stack) { return false; }
