@@ -1,0 +1,14 @@
+{
+  "type": "pinkkicore:reviewed",
+  "biomes": [
+    "minecraft:cherry_grove",
+    "minecraft:meadow"
+  ],
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "pinkki_core:p3",
+  "site": "surface",
+  "ground_layer": 2,
+  "max_relief": 6
+}

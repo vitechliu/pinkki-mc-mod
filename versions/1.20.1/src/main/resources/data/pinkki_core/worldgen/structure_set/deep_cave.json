@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "pinkki_core:p6",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "frequency": 0.125,
+    "spacing": 128,
+    "separation": 48,
+    "salt": 83140372
+  }
+}

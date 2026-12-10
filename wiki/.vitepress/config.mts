@@ -81,6 +81,7 @@ export default defineConfig({
         { text: '张小弟与张哥', link: '/galgame#zhang' },
         { text: '牛人与又菜又爱玩', link: '/niumo#bullman' }
       ] },
+      { text: '世界结构', link: '/structures' },
       { text: '圣种系列', link: '/sunseed' },
       { text: '合成与加工', link: '/recipes' },
       { text: '更新记录', link: '/changelog' }

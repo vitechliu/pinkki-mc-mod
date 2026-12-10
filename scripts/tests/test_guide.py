@@ -15,7 +15,7 @@ class GuideContentTest(unittest.TestCase):
     def test_current_player_pages_compile_with_native_recipe_blocks(self):
         book = guide.compile_book()
         entries = {entry['id']: entry for entry in book['entries']}
-        self.assertEqual([entry['title'] for entry in entries.values()], ['序章', '基础材料', '道具', '工作方块', '武器与饰品', '药水效果', '生物'])
+        self.assertEqual([entry['title'] for entry in entries.values()], ['序章', '基础材料', '道具', '工作方块', '武器与饰品', '药水效果', '生物', '世界结构'])
         self.assertIn('pinkkicore:guide_book', recipe_ids(entries['handbook']))
         self.assertIn('pinkkicore:guaba_conversion/dirt_to_mud', recipe_ids(entries['work-blocks']))
         self.assertIn('pinkkicore:counter_bracelet', recipe_ids(entries['weapons']))

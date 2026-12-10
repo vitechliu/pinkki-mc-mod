@@ -190,6 +190,13 @@ def main():
             ), "Animation dependencies must remain external"
             import runpy
             runpy.run_path(str(ROOT / 'scripts/check-pink-ore-data.py'))['verify'](archive)
+            structure_root = ROOT / 'versions/1.20.1/src/main/resources/data/pinkki_core'
+            for number in range(1, 14):
+                for relative in (f'structures/p{number}.nbt', f'worldgen/structure/p{number}.json'):
+                    assert archive.read(f'data/pinkki_core/{relative}') == (structure_root / relative).read_bytes(), relative
+            for relative in ('worldgen/structure_set/surface.json', 'worldgen/structure_set/deep_cave.json',
+                             'tags/worldgen/biome/has_dock.json', 'loot_tables/chests/pinkki_loot_1.json'):
+                assert archive.read(f'data/pinkki_core/{relative}') == (structure_root / relative).read_bytes(), relative
             guide_generator = runpy.run_path(str(ROOT / 'scripts/generate-guide.py'))
             assert json.loads(archive.read('assets/pinkkicore/guide/zh_cn.json')) == guide_generator['compile_book'](), 'Guide prose differs from Wiki'
             for guide_class in ('guide/GuideBook', 'guide/GuideItem', 'client/guide/GuideScreen', 'client/guide/GuideClientEvents'):

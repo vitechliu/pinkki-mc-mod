@@ -1,0 +1,11 @@
+{
+  "type": "pinkkicore:reviewed",
+  "biomes": "#minecraft:is_overworld",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "pinkki_core:p6",
+  "site": "cave",
+  "ground_layer": 2,
+  "max_relief": 4
+}

@@ -1,0 +1,11 @@
+{
+  "type": "pinkkicore:reviewed",
+  "biomes": "#forge:is_plains",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "pinkki_core:p7",
+  "site": "surface",
+  "ground_layer": 4,
+  "max_relief": 4
+}

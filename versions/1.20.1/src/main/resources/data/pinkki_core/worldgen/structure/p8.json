@@ -1,0 +1,11 @@
+{
+  "type": "pinkkicore:reviewed",
+  "biomes": "#pinkki_core:has_dock",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "pinkki_core:p8",
+  "site": "shore",
+  "ground_layer": 3,
+  "max_relief": 4
+}

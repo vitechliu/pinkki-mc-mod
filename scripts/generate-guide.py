@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint')
+        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -263,6 +263,12 @@ def player_chapters(pages):
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))
     add('specter', 'Specter 交易', part('sunseed', 'specter'))
+
+    chapter('structures', '世界结构')
+    add('', '', part('structures', children=False))
+    add('plains', '平原与草甸', part('structures', 'plains'))
+    add('shore', '山林与水岸', part('structures', 'shore'))
+    add('cave', '地下洞穴', part('structures', 'cave'))
 
     for entry in entries:
         for block in entry['blocks']:

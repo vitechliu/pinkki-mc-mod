@@ -1,0 +1,14 @@
+{
+  "type": "pinkkicore:reviewed",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "pinkki_core:p1",
+  "site": "surface",
+  "ground_layer": 0,
+  "max_relief": 4
+}
