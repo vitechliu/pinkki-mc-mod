@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han')
+        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -192,6 +192,8 @@ def player_chapters(pages):
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))
     add('silence-core', '沉默之核', part('silence', 'silence-core'))
     add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
+    add('guaba-source', '瓜巴之源', part('white-saint', 'guaba-source'))
+    add('guaba-soul', '瓜巴之魂', part('white-saint', 'guaba-soul'))
     add('chuan-zi', '串子', part('yue-tian-han', 'chuan-zi'))
 
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
@@ -255,6 +257,8 @@ def player_chapters(pages):
     add('factions', '阵营与特殊敌对', part('bosses', 'factions'))
     add('jiaochou-cat', '浇愁猫', part('bosses', 'jiaochou-cat'))
     add('yue-tian-han', '牢寒', part('yue-tian-han', 'yue-tian-han'))
+    add('little-white-rat', '小白', part('white-saint', 'little-white-rat'))
+    add('white-saint-emperor', '白圣帝君', part('white-saint', 'white-saint-emperor'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))

@@ -34,6 +34,11 @@ public final class AccessoryProbe {
                 CatPursuitChecks.verifyRestart(level);
                 return;
             }
+            if ("white-saint".equals(System.getProperty("pinkki.catProbe"))) {
+                WhiteSaintChecks.run(level);
+                System.out.println("ACCESSORY_PROBE PASS");
+                return;
+            }
             RainAndClawChecks.run(level);
             if (ModList.get().isLoaded("curios")) RainAndClawChecks.checkReaction(level);
             if ("rain-and-claw".equals(System.getProperty("pinkki.catProbe"))) {

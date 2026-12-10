@@ -20,7 +20,7 @@ final class ItemSourceInfo {
         List<RegistryObject<? extends ItemLike>> items = List.of(
             ModItems.GLASS_SHARDS, ModItems.RAINWATER, ModItems.CLOUD_DREAM, ModItems.NETHER_DREAM,
             ModItems.CHICKEN_CLAW, ModItems.ZHANG_FAV, ModItems.SORROW_TEAR, ModItems.CHUAN_ZI,
-            ModItems.SILENCE_CORE, ModItems.GUABA_DRAGON_EGG, ModItems.NIUMO, ModItems.GUABA,
+            ModItems.GUABA_SOUL, ModItems.SILENCE_CORE, ModItems.GUABA_DRAGON_EGG, ModItems.NIUMO, ModItems.GUABA,
             ModItems.THUNDER_GUABA, PinkOreContent.INGOT, Sunseed.LOCI, Sunseed.TWIN,
             Sunseed.GUABA.sapling(), Sunseed.SEEDS);
         for (var item : items) {

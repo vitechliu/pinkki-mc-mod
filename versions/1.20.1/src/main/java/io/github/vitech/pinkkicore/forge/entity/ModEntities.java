@@ -69,6 +69,16 @@ public final class ModEntities {
         EntityType.Builder.<ThrownGlassShard>of(ThrownGlassShard::new, MobCategory.MISC)
             .sized(0.15F, 0.15F).clientTrackingRange(4).updateInterval(1).build(ModInfo.ID + ":glass_shard"));
 
+    public static final RegistryObject<EntityType<LittleWhiteRat>> LITTLE_WHITE_RAT = ENTITIES.register("little_white_rat", () ->
+        EntityType.Builder.<LittleWhiteRat>of(LittleWhiteRat::new, MobCategory.CREATURE)
+            .sized(0.6F, 1.9F).clientTrackingRange(10).updateInterval(1).build(ModInfo.ID + ":little_white_rat"));
+    public static final RegistryObject<EntityType<WhiteSaintEmperor>> WHITE_SAINT_EMPEROR = ENTITIES.register("white_saint_emperor", () ->
+        EntityType.Builder.<WhiteSaintEmperor>of(WhiteSaintEmperor::new, MobCategory.MONSTER)
+            .sized(3F, 3F).clientTrackingRange(10).updateInterval(1).build(ModInfo.ID + ":white_saint_emperor"));
+    public static final RegistryObject<EntityType<WhiteCannonball>> WHITE_CANNONBALL = ENTITIES.register("white_cannonball", () ->
+        EntityType.Builder.<WhiteCannonball>of(WhiteCannonball::new, MobCategory.MISC)
+            .sized(0.45F, 0.45F).clientTrackingRange(10).updateInterval(1).build(ModInfo.ID + ":white_cannonball"));
+
     private ModEntities() {}
 
     public static void register(IEventBus bus) {
@@ -92,6 +102,8 @@ public final class ModEntities {
         event.put(YUE_TIAN_HAN.get(), YueTianHan.createAttributes().build());
         event.put(JIAOCHOU_CAT.get(), JiaochouCat.attributes().build());
         event.put(SILENCE_MO_GAN.get(), SilenceMoGan.attributes().build());
+        event.put(LITTLE_WHITE_RAT.get(), LittleWhiteRat.attributes().build());
+        event.put(WHITE_SAINT_EMPEROR.get(), WhiteSaintEmperor.attributes().build());
         event.put(INK_PASTA.get(), HumanoidNpcEntity.createAttributes().build());
         event.put(PINKKI.get(), PinkkiEntity.createAttributes().build());
         event.put(GUABA_DRAGON.get(), GuabaDragonEntity.createAttributes().build());

@@ -1,0 +1,24 @@
+{
+  "parent": "pinkkicore:adventure/thunder_guaba",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:guaba_soul"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.white_saint_emperor.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.white_saint_emperor.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "pinkkicore:white_saint_emperor"
+        }
+      }
+    }
+  }
+}

@@ -31,6 +31,9 @@ public final class ClientEvents {
         });
     }
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.LITTLE_WHITE_RAT.get(), ctx -> new WhiteSeriesRenderer<>(ctx, "little_white_rat"));
+        event.registerEntityRenderer(ModEntities.WHITE_SAINT_EMPEROR.get(), ctx -> new WhiteSeriesRenderer<>(ctx, "white_saint_emperor"));
+        event.registerEntityRenderer(ModEntities.WHITE_CANNONBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.75F, true));
         event.registerEntityRenderer(ModEntities.INK_PASTA.get(), ctx -> new HumanoidNpcRenderer<>(ctx, "ink_pasta"));
         event.registerEntityRenderer(ModEntities.GUABA_YINGRONG.get(), GuabaYingrongRenderer::new);
         event.registerEntityRenderer(ModEntities.YUE_TIAN_HAN.get(), YueTianHanRenderer::new);

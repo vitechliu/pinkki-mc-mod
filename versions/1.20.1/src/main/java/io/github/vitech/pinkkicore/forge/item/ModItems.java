@@ -23,6 +23,8 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ModInfo.ID);
     public static final RegistryObject<Item> CHARGED_CREEPER_EGG = ITEMS.register("charged_creeper_spawn_egg", ChargedCreeperEggItem::new);
     public static final RegistryObject<Item> GUIDE_BOOK = ITEMS.register("guide_book", io.github.vitech.pinkkicore.forge.guide.GuideItem::new);
+    public static final RegistryObject<Item> GUABA_SOURCE = ITEMS.register("guaba_source", GuabaSourceItem::new);
+    public static final RegistryObject<Item> GUABA_SOUL = ITEMS.register("guaba_soul", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GUABA_BOW = ITEMS.register("guaba_bow", GuabaBowItem::new);
     public static final RegistryObject<Item> NIUMATO = ITEMS.register("niumato", NiumatoItem::new);
     public static final RegistryObject<Item> GUABA_SWORD = ITEMS.register("guaba_sword", GuabaSwordItem::new);
@@ -120,6 +122,7 @@ public final class ModItems {
 
     private static void addCreativeContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(GUABA_SOURCE);
             event.accept(BINGWA_SPAWN_EGG);
             event.accept(GUABA_DRAGON_SPAWN_EGG);
             event.accept(GUABA_DRAGON_EGG);
@@ -148,6 +151,7 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(GUIDE_BOOK);
         if (event.getTabKey() == CreativeModeTabs.COMBAT) { event.accept(GUABA_HOOD); event.accept(PINK_BLESSING); event.accept(GUABA_SWORD); event.accept(GUABA_BOW); }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(GUABA_SOUL);
             event.accept(GLASS_SHARDS);
             event.accept(RAINWATER);
             event.accept(CHICKEN_CLAW);

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "PWP",
+    "GPG"
+  ],
+  "key": {
+    "G": {
+      "item": "pinkkicore:guaba"
+    },
+    "P": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:guaba_source"
+  }
+}

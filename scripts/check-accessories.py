@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--geckolib', type=Path, required=True)
     parser.add_argument('--extra-mod', type=Path, action='append', default=[], help='Optional local mod JAR for isolated coexistence checks')
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--white-saint', action='store_true', help='Check the Little White and White Saint Emperor encounter')
     modes.add_argument('--rain-and-claw', action='store_true', help='Only check Shattered Rain and Zhaoba')
     modes.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
     args = parser.parse_args()
@@ -46,7 +47,11 @@ def main():
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'
         'difficulty=hard\nenable-rcon=false\nenable-query=false\nonline-mode=false\n')
     phase = 'prepare' if args.check_restart else 'single'
-    boot(run, artifact, gecko, args.extra_mod, 'rain-and-claw' if args.rain_and_claw else phase)
+    if args.white_saint:
+        phase = 'white-saint'
+    elif args.rain_and_claw:
+        phase = 'rain-and-claw'
+    boot(run, artifact, gecko, args.extra_mod, phase)
     if args.check_restart:
         boot(run, artifact, gecko, args.extra_mod, 'restore')
 

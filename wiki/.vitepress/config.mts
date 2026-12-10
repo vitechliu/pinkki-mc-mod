@@ -34,6 +34,8 @@ export default defineConfig({
         { text: '串子', link: '/yue-tian-han#chuan-zi' },
         { text: '杂鱼与熟杂鱼', link: '/tools#za-fish' },
         { text: '瓜巴杂鱼', link: '/tools#guaba-za-fish' },
+        { text: '瓜巴之源', link: '/white-saint#guaba-source' },
+        { text: '瓜巴之魂', link: '/white-saint#guaba-soul' },
         { text: '瓜巴床', link: '/tools#guaba-bed' },
         { text: '瓜巴龙蛋', link: '/tools#guaba-dragon-eggs' },
         { text: '刷怪蛋', link: '/tools#charged-creeper-spawn-egg' }
@@ -71,6 +73,7 @@ export default defineConfig({
         { text: '粉红妹', link: '/bosses#pinkki' },
         { text: '瓜巴影融', link: '/bosses#guaba-yingrong' },
         { text: '浇愁猫', link: '/bosses#jiaochou-cat' },
+        { text: '小白与白圣帝君', link: '/white-saint#little-white-rat' },
         { text: '牢寒', link: '/yue-tian-han#yue-tian-han' },
         { text: '饼蛙', link: '/bosses#bingwa' },
         { text: '闪电苦力怕', link: '/tools#charged-creeper-spawn-egg' },
