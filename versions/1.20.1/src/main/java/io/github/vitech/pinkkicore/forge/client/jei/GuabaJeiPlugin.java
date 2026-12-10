@@ -7,6 +7,7 @@ import io.github.vitech.pinkkicore.forge.client.GuabaChargingScreen;
 import io.github.vitech.pinkkicore.forge.client.NiumoTableScreen;
 import io.github.vitech.pinkkicore.forge.client.guide.GuideScreen;
 import io.github.vitech.pinkkicore.forge.charging.ChargingContent;
+import io.github.vitech.pinkkicore.forge.niumo.NiumoTable;
 import io.github.vitech.pinkkicore.forge.workbench.WorkbenchContent;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -40,6 +41,7 @@ public final class GuabaJeiPlugin implements IModPlugin {
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation(ModInfo.ID, "guaba_workbench"); }
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(
+            new NiumoTableCategory(registration.getJeiHelpers().getGuiHelper()),
             new SunavalonCategory(registration.getJeiHelpers().getGuiHelper()),
             new SunleafCategory(registration.getJeiHelpers().getGuiHelper()),
             new GuabaZaFishCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -48,10 +50,12 @@ public final class GuabaJeiPlugin implements IModPlugin {
             new GuabaLightningCategory(registration.getJeiHelpers().getGuiHelper()));
     }
     @Override public void registerRecipes(IRecipeRegistration registration) {
+        ItemSourceInfo.register(registration);
         registration.addRecipes(GuabaZaFishCategory.TYPE, List.of(GuabaZaFishCategory.Throw.INSTANCE));
         registration.addRecipes(GuabaLightningCategory.TYPE, List.of(GuabaLightningCategory.Conversion.INSTANCE));
         var level = Minecraft.getInstance().level;
         if (level == null) return;
+        registration.addRecipes(NiumoTableCategory.TYPE, level.getRecipeManager().getAllRecipesFor(NiumoTable.RECIPE.get()));
         registration.addRecipes(SunavalonCategory.TYPE, level.getRecipeManager().getAllRecipesFor(Sunseed.RITUAL.get()));
         registration.addRecipes(SunleafCategory.TYPE, List.of(
             new SunleafCategory.Drop(new ItemStack(Sunseed.GUABA.leaves().get()), new ItemStack(Sunseed.SEEDS.get()), "0.5%"),
@@ -64,6 +68,7 @@ public final class GuabaJeiPlugin implements IModPlugin {
         registration.addRecipes(GuabaChargingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ChargingContent.RECIPE.get()));
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(NiumoTable.ITEM.get()), NiumoTableCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(Sunseed.SHRINE.get()), SunavalonCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(WorkbenchContent.ITEM.get()), GuabaConversionCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ChargingContent.ITEM.get()), GuabaChargingCategory.TYPE);
@@ -86,6 +91,7 @@ public final class GuabaJeiPlugin implements IModPlugin {
         registration.addGuiContainerHandler(GuabaWorkbenchScreen.class, new IGuiContainerHandler<GuabaWorkbenchScreen>() {
             @Override public List<Rect2i> getGuiExtraAreas(GuabaWorkbenchScreen screen) { return screen.getExtraGuiAreas(); }
         });
+        registration.addRecipeClickArea(NiumoTableScreen.class, 76, 43, 24, 16, NiumoTableCategory.TYPE);
         registration.addGuiContainerHandler(NiumoTableScreen.class, new IGuiContainerHandler<NiumoTableScreen>() {
             @Override public List<Rect2i> getGuiExtraAreas(NiumoTableScreen screen) { return screen.getExtraGuiAreas(); }
         });

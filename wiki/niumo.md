@@ -49,6 +49,8 @@ const items = {
 
 <CraftingRecipe :recipe="table" :items="items" />
 
+安装 JEI 后，点击牛魔台两槽之间的箭头可浏览当前世界的全部加工配方。在产物上按 **R** 查配方，在原料上按 **U** 查用途。
+
 左侧放原料，点击牛头后从右侧取产物。每次点击加工一份，成功后会从已提供的牛魔音效中随机播放一条。侧栏可设置六面进出料，默认底面出料、其余面进料。
 
 <GuabaCharging :recipe="splash" :items="items" />
