@@ -1,4 +1,13 @@
 {
+  "item.pinkkicore.glass_shards": "Glass Shards",
+  "item.pinkkicore.rainwater": "Rainwater",
+  "item.pinkkicore.shattered_rain": "Shattered Rain",
+  "item.pinkkicore.chicken_claw": "Chicken Claw",
+  "item.pinkkicore.zhaoba": "Zhaoba",
+  "entity.pinkkicore.glass_shard": "Flying Glass Shard",
+  "tooltip.pinkkicore.shattered_rain": "Pinkki slot: taking damage scatters 4 glass shards. Cooldown: 3 seconds.",
+  "advancements.pinkkicore.zhaoba.title": "That’s Not Guaba!",
+  "advancements.pinkkicore.zhaoba.description": "Obtain Zhaoba",
   "item.pinkkicore.silence_mo_gan_spawn_egg": "Mo Gan Spawn Egg",
   "entity.pinkkicore.silence_mo_gan": "Mo Gan",
   "item.pinkkicore.silence_core": "Silence Core",

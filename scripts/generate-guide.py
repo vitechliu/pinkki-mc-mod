@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -178,6 +178,8 @@ def player_chapters(pages):
 
     chapter('tools', '道具')
     add('pink-ore', '粉红矿', part('tools', 'pink-ore', children=False))
+    add('rain-materials', '碎玻璃与雨水', part('tools', 'rain-materials'))
+    add('zhaoba', '爪子与爪巴', part('tools', 'zhaoba'))
     add('za-fish', '杂鱼与熟杂鱼', part('tools', 'za-fish'))
     add('guaba-za-fish', '瓜巴杂鱼', part('tools', 'guaba-za-fish'))
     add('guaba-bed', '瓜巴床', part('tools', 'guaba-bed'), recipe('guaba-bed'))
@@ -216,6 +218,7 @@ def player_chapters(pages):
     add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'), toc=False)
     add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'), toc=False)
 
+    add('shattered-rain', '碎雨相', part('equipment', 'shattered-rain'))
     add('ring-of-five-curses', '伍咒之戒', part('equipment', 'ring-of-five-curses'))
     add('favorite-person', '最爱之人', part('galgame', 'favorite-person'))
     add('galgame-heart', '旮旯之心', part('galgame', 'galgame-heart'))

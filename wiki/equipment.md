@@ -1,3 +1,14 @@
+<script setup>
+import shatteredRain from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/shattered_rain.json'
+const rainItems = {
+  'pinkkicore:guaba': {name: '瓜巴', image: '/images/guaba.png'},
+  'pinkkicore:glass_shards': {name: '碎玻璃', image: '/images/glass_shards.png'},
+  'pinkkicore:rainwater': {name: '雨水', image: '/images/rainwater.png'},
+  'minecraft:oak_log': {name: '橡树原木', image: '/images/minecraft/oak_log.svg'},
+  'pinkkicore:shattered_rain': {name: '碎雨相', image: '/images/shattered_rain.png'},
+}
+</script>
+
 # 武器与饰品
 
 ## 瓜巴剑 {#guaba-sword}
@@ -34,4 +45,16 @@
 ![伍咒之戒](/images/ring_of_five_curses.png)
 
 安装 Curios 后，首次进入世界时，伍咒之戒会自动戴在粉饰槽中。已有角色也会补戴一次。戴上后无法手动取下，死亡后仍会保留。需要经过神秘的仪式才能销毁。
+<!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
+## 碎雨相 {#shattered-rain}
+
+![碎雨相](/images/shattered_rain.png)
+
+将碎雨相戴入 Curios 的**粉饰槽**。受到伤害时，4 枚碎玻璃各自随机选一个水平方向飞出，最远飞 5 格。每枚击中第一个生物即碎裂，造成 3 颗心的基础伤害，并施加 5 秒瓜巴 I。撞到方块也会碎裂。每 3 秒最多触发一次。
+
+用[碎玻璃和雨水](./tools.md#rain-materials)搭配瓜巴、橡树原木在工作台合成。
+
+<CraftingRecipe :recipe="shatteredRain" :items="rainItems" />
 <!-- /guide-version -->

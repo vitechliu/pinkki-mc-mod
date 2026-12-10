@@ -1,4 +1,10 @@
 <script setup>
+import zhaoba from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/zhaoba.json'
+const clawItems = {
+  'pinkkicore:chicken_claw': {name: '爪子', image: '/images/chicken_claw.png'},
+  'minecraft:mud': {name: '泥巴', image: '/images/minecraft/mud.svg'},
+  'pinkkicore:zhaoba': {name: '爪巴', image: '/images/zhaoba.png'},
+}
 import cookedFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/cooked_za_fish_from_smelting.json'
 import throwableFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_za_fish.json'
 import convertedFish from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_conversion/za_fish_to_guaba_za_fish.json'
@@ -143,4 +149,24 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 刷怪蛋召唤的[浇愁猫](./bosses.md#jiaochou-cat)没有仇恨目标，受到攻击也不会还手。
 
 瓜巴龙刷怪蛋召唤无主的普通瓜巴龙。要让它认主并跟随你，请使用[瓜巴龙蛋](#guaba-dragon-eggs)。
+<!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
+## 碎玻璃与雨水 {#rain-materials}
+
+![碎玻璃](/images/glass_shards.png)
+
+徒手或用没有精准采集的工具打破玻璃或玻璃板，每块掉落 1 个碎玻璃。普通、染色和遮光玻璃都适用。
+
+![雨水](/images/rainwater.png)
+
+在露天下雨的地方手持玻璃瓶，朝空气右键即可接一瓶雨水。用它和碎玻璃制作[碎雨相](./equipment.md#shattered-rain)。
+
+## 爪子与爪巴 {#zhaoba}
+
+![爪子](/images/chicken_claw.png)
+
+杀死鸡有 50% 概率掉落 1 个爪子。将爪子与泥巴放进合成栏即可做出爪巴。
+
+<CraftingRecipe :recipe="zhaoba" :items="clawItems" />
 <!-- /guide-version -->

@@ -26,6 +26,11 @@ public final class ModItems {
     public static final RegistryObject<Item> GUABA_BOW = ITEMS.register("guaba_bow", GuabaBowItem::new);
     public static final RegistryObject<Item> NIUMATO = ITEMS.register("niumato", NiumatoItem::new);
     public static final RegistryObject<Item> GUABA_SWORD = ITEMS.register("guaba_sword", GuabaSwordItem::new);
+    public static final RegistryObject<Item> GLASS_SHARDS = ITEMS.register("glass_shards", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RAINWATER = ITEMS.register("rainwater", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CHICKEN_CLAW = ITEMS.register("chicken_claw", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ZHAOBA = ITEMS.register("zhaoba", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SHATTERED_RAIN = ITEMS.register("shattered_rain", () -> new AccessoryItem("shattered_rain"));
     public static final RegistryObject<Item> ZA_FISH = ITEMS.register("za_fish", () ->
         new Item(new Item.Properties().food(net.minecraft.world.food.Foods.SALMON)));
     public static final RegistryObject<Item> COOKED_ZA_FISH = ITEMS.register("cooked_za_fish", () ->
@@ -141,6 +146,10 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(GUIDE_BOOK);
         if (event.getTabKey() == CreativeModeTabs.COMBAT) { event.accept(GUABA_HOOD); event.accept(PINK_BLESSING); event.accept(GUABA_SWORD); event.accept(GUABA_BOW); }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(GLASS_SHARDS);
+            event.accept(RAINWATER);
+            event.accept(CHICKEN_CLAW);
+            event.accept(ZHAOBA);
             event.accept(CHUAN_ZI);
             event.accept(SORROW_TEAR);
             event.accept(ZHANG_FAV);
@@ -156,6 +165,7 @@ public final class ModItems {
             event.accept(GUABA_NETHER_DREAM);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(SHATTERED_RAIN);
             event.accept(GUABA_ZA_FISH);
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);

@@ -1,4 +1,13 @@
 {
+  "item.pinkkicore.glass_shards": "碎玻璃",
+  "item.pinkkicore.rainwater": "雨水",
+  "item.pinkkicore.shattered_rain": "碎雨相",
+  "item.pinkkicore.chicken_claw": "爪子",
+  "item.pinkkicore.zhaoba": "爪巴",
+  "entity.pinkkicore.glass_shard": "飞散的碎玻璃",
+  "tooltip.pinkkicore.shattered_rain": "粉饰：受伤时向四周随机发射 4 枚碎玻璃，冷却 3 秒。",
+  "advancements.pinkkicore.zhaoba.title": "这根本不是瓜巴！",
+  "advancements.pinkkicore.zhaoba.description": "获得爪巴",
   "item.pinkkicore.silence_mo_gan_spawn_egg": "默感刷怪蛋",
   "entity.pinkkicore.silence_mo_gan": "默感",
   "item.pinkkicore.silence_core": "沉默之核",

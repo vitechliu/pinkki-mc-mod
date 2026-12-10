@@ -61,6 +61,10 @@ public final class ModEntities {
         EntityType.Builder.<ThrownGuabaZaFish>of(ThrownGuabaZaFish::new, MobCategory.MISC)
             .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ModInfo.ID + ":guaba_za_fish"));
 
+    public static final RegistryObject<EntityType<ThrownGlassShard>> GLASS_SHARD = ENTITIES.register("glass_shard", () ->
+        EntityType.Builder.<ThrownGlassShard>of(ThrownGlassShard::new, MobCategory.MISC)
+            .sized(0.15F, 0.15F).clientTrackingRange(4).updateInterval(1).build(ModInfo.ID + ":glass_shard"));
+
     private ModEntities() {}
 
     public static void register(IEventBus bus) {

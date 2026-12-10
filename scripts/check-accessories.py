@@ -19,7 +19,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--geckolib', type=Path, required=True)
     parser.add_argument('--extra-mod', type=Path, action='append', default=[], help='Optional local mod JAR for isolated coexistence checks')
-    parser.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--rain-and-claw', action='store_true', help='Only check Shattered Rain and Zhaoba')
+    modes.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
     args = parser.parse_args()
     library_root = ROOT / '.local/package-test/1.20.1'
     eula = library_root / 'eula.txt'
@@ -43,7 +45,8 @@ def main():
         'server-ip=127.0.0.1\nserver-port=25587\nlevel-name=accessory-test-world\n'
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'
         'difficulty=hard\nenable-rcon=false\nenable-query=false\nonline-mode=false\n')
-    boot(run, artifact, gecko, args.extra_mod, 'prepare' if args.check_restart else 'single')
+    phase = 'prepare' if args.check_restart else 'single'
+    boot(run, artifact, gecko, args.extra_mod, 'rain-and-claw' if args.rain_and_claw else phase)
     if args.check_restart:
         boot(run, artifact, gecko, args.extra_mod, 'restore')
 

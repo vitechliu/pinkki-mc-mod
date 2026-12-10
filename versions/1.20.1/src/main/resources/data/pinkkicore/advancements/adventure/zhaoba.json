@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:zhaoba"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.zhaoba.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.zhaoba.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:zhaoba"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

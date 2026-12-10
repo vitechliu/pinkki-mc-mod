@@ -6,6 +6,9 @@ import io.github.vitech.pinkkicore.forge.effect.GuabaEffectFamily;
 import io.github.vitech.pinkkicore.forge.item.ModItems;
 import io.github.vitech.pinkkicore.forge.galgame.GalgameAccessories;
 import io.github.vitech.pinkkicore.forge.galgame.GalgameEffect;
+import io.github.vitech.pinkkicore.forge.entity.ThrownGlassShard;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import java.util.ArrayList;
 import java.util.UUID;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,6 +44,8 @@ public final class CuriosIntegration {
         FiveCursesRing.register();
         registerPinkki(io.github.vitech.pinkkicore.forge.sunseed.Sunseed.GREAVES.get());
         registerPinkki(ModItems.FAVORITE_PERSON.get());
+        registerPinkki(ModItems.SHATTERED_RAIN.get());
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CuriosIntegration::onShatteredRain);
         CuriosApi.registerCurio(ModItems.NIUMO_HELMET.get(), new ICurioItem() {
             @Override public boolean canEquip(SlotContext context, ItemStack stack) {
                 return "head".equals(context.identifier()) || GalgameAccessories.SLOT.equals(context.identifier());
@@ -74,6 +79,17 @@ public final class CuriosIntegration {
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CuriosIntegration::onApplicable);
         MinecraftForge.EVENT_BUS.addListener(CuriosIntegration::onCurioChange);
     }
+    private static void onShatteredRain(LivingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || event.getAmount() <= 0) return;
+        var charm = ModItems.SHATTERED_RAIN.get();
+        if (player.getCooldowns().isOnCooldown(charm) || !wearingPinkki(player, charm)) return;
+        player.getCooldowns().addCooldown(charm, 60);
+        for (int i = 0; i < 4; i++) {
+            double angle = player.getRandom().nextDouble() * 2 * Math.PI;
+            player.serverLevel().addFreshEntity(new ThrownGlassShard(player.level(), player, angle));
+        }
+    }
+
     public static boolean wearingPinkki(LivingEntity entity, Item item) {
         return wearingSlot(entity, item, GalgameAccessories.SLOT);
     }

@@ -34,6 +34,12 @@ public final class AccessoryProbe {
                 CatPursuitChecks.verifyRestart(level);
                 return;
             }
+            RainAndClawChecks.run(level);
+            if (ModList.get().isLoaded("curios")) RainAndClawChecks.checkReaction(level);
+            if ("rain-and-claw".equals(System.getProperty("pinkki.catProbe"))) {
+                System.out.println("ACCESSORY_PROBE PASS");
+                return;
+            }
             var player = player(level);
             for (String id : new String[]{"guaba_hood", "pink_blessing"}) {
                 var recipe = level.getRecipeManager().byKey(new ResourceLocation("pinkkicore", id)).orElseThrow();
