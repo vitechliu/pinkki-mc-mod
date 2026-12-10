@@ -163,7 +163,7 @@ public final class WildlifeProbe {
         if(event.phase!=TickEvent.Phase.END||level==null||done)return;
         try {
             ticks++;
-            if(ticks==30) { checkPlacement(); level.random.setSeed(987654321L); }
+            if(ticks==30) { InkPastaChecks.run(level, observer); checkPlacement(); level.random.setSeed(987654321L); }
             if(ticks>30) {
                 // Exercise vanilla's actual natural-spawn selection and insertion pipeline.
                 for(int i=0;i<100;i++)NaturalSpawner.spawnCategoryForPosition(MobCategory.CREATURE,level,SPAWN);

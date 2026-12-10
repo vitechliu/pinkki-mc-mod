@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GIG",
+    "IDI",
+    "GIG"
+  ],
+  "key": {
+    "G": {
+      "item": "pinkkicore:guaba"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    },
+    "D": {
+      "item": "minecraft:dropper"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:guaba_ink_juicer",
+    "count": 1
+  }
+}

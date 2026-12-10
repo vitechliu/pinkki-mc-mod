@@ -15,6 +15,10 @@ public final class ModEntities {
         EntityType.Builder.of(BingwaEntity::new, MobCategory.CREATURE)
             .sized(1.35F, 1.05F).clientTrackingRange(8).build(ModInfo.ID + ":bingwa"));
 
+    public static final RegistryObject<EntityType<InkPasta>> INK_PASTA = ENTITIES.register("ink_pasta", () ->
+        EntityType.Builder.of(InkPasta::new, MobCategory.CREATURE)
+            .sized(0.6F, 1.8F).clientTrackingRange(10).build(ModInfo.ID + ":ink_pasta"));
+
     public static final RegistryObject<EntityType<PinkkiEntity>> PINKKI = ENTITIES.register("pinkki", () ->
         EntityType.Builder.of(PinkkiEntity::new, MobCategory.CREATURE)
             .sized(0.6F, 1.8F).clientTrackingRange(10).build(ModInfo.ID + ":pinkki"));
@@ -88,6 +92,7 @@ public final class ModEntities {
         event.put(YUE_TIAN_HAN.get(), YueTianHan.createAttributes().build());
         event.put(JIAOCHOU_CAT.get(), JiaochouCat.attributes().build());
         event.put(SILENCE_MO_GAN.get(), SilenceMoGan.attributes().build());
+        event.put(INK_PASTA.get(), HumanoidNpcEntity.createAttributes().build());
         event.put(PINKKI.get(), PinkkiEntity.createAttributes().build());
         event.put(GUABA_DRAGON.get(), GuabaDragonEntity.createAttributes().build());
         event.put(PET_GUABA_DRAGON.get(), PetGuabaDragonEntity.createAttributes().build());

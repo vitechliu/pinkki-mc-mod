@@ -323,7 +323,7 @@
   "jei.pinkkicore.source.guaba_dragon_egg": "朱罗纪瓜巴龙死亡时掉落 1～2 枚瓜巴龙蛋。",
   "jei.pinkkicore.source.pinkki_nm": "牛人和又菜又爱玩死亡时各掉落 1 个牛魔。",
   "jei.pinkkicore.source.niumo_splash": "又菜又爱玩死亡时有 20%% 概率掉落 1 瓶喷溅型牛魔药水。",
-  "jei.pinkkicore.source.guaba": "粉红妹、瓜巴影融、饼蛙死亡时有 70%% 概率掉落 1～3 个瓜巴。收获成熟瓜巴作物时有 50%% 概率获得 1 个。",
+  "jei.pinkkicore.source.guaba": "粉红妹、瓜巴影融、饼蛙死亡时有 70%% 概率掉落 1～3 个瓜巴。收获成熟瓜巴作物时有 50%% 概率获得 1 个。墨汁噫麵有时会抛出瓜巴作为礼物，死亡时也有 50%% 概率掉落一个。",
   "jei.pinkkicore.source.thunder_guaba": "粉红妹、瓜巴影融、饼蛙死亡时有 20%% 概率掉落 1～2 个雷霆瓜巴。",
   "jei.pinkkicore.source.pink_ingot": "粉红妹、瓜巴影融、饼蛙死亡时有 10%% 概率掉落 1～2 个粉红锭。",
   "jei.pinkkicore.source.sunseed_loci": "收获成熟瓜巴作物时，有 30%% 概率获得 1 个圣种之地灵。",
@@ -370,5 +370,9 @@
   "tetra.material.feature.pinkkicore_sunavalon_soul": "圣天之魂",
   "tetra.material.feature.pinkkicore_sunavalon_soul.tooltip": "圣天之佑在植物地表减免 60% 伤害。",
   "advancements.pinkkicore.sunavalon_soul.title": "圣天树之力！",
-  "advancements.pinkkicore.sunavalon_soul.description": "获得圣天之魂。"
+  "advancements.pinkkicore.sunavalon_soul.description": "获得圣天之魂。",
+  "entity.pinkkicore.ink_pasta": "墨汁噫麵",
+  "block.pinkkicore.guaba_ink_juicer": "瓜巴墨囊榨汁机",
+  "item.pinkkicore.ink_pasta_spawn_egg": "墨汁噫麵刷怪蛋",
+  "jei.pinkkicore.ink_juicer.duration": "%s 秒"
 }

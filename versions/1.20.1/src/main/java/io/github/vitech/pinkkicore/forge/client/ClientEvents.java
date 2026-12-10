@@ -31,6 +31,7 @@ public final class ClientEvents {
         });
     }
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.INK_PASTA.get(), ctx -> new HumanoidNpcRenderer<>(ctx, "ink_pasta"));
         event.registerEntityRenderer(ModEntities.GUABA_YINGRONG.get(), GuabaYingrongRenderer::new);
         event.registerEntityRenderer(ModEntities.YUE_TIAN_HAN.get(), YueTianHanRenderer::new);
         event.registerEntityRenderer(ModEntities.JIAOCHOU_CAT.get(), JiaochouCatRenderer::new);

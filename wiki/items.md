@@ -47,6 +47,10 @@ onMounted(() => {
 
 获取方式：[西瓜片与泥巴合成](./recipes.md#guaba)。
 
+<!-- guide-version: 1.20.1 -->
+在海边也可以从[墨汁噫麵](./bosses.md#ink-pasta)收到瓜巴，或把瓜巴投入[榨汁机](./work-blocks.md#guaba-ink-juicer)制成墨囊。
+<!-- /guide-version -->
+
 <!-- wiki-only -->
 查看[瓜巴部件与瓜巴之触](./compatibility.md#guaba)。
 <!-- /wiki-only -->

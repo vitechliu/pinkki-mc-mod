@@ -16,6 +16,7 @@ import rawPinkBlockFromRaw from '../versions/1.20.1/src/main/resources/data/pink
 import rawPinkFromBlock from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/raw_pink_from_raw_pink_block.json'
 import chargeLightningBottle from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_charging/compat/irons_spellbooks/glass_bottle_to_lightning_bottle.json'
 import chargeLightningRune from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_charging/compat/irons_spellbooks/blank_rune_to_lightning_rune.json'
+import inkJuicer from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_ink_juicer.json'
 import chargingStation from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_charging_station.json'
 import chargeGuaba from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_charging/guaba_to_thunder_guaba.json'
 import chargeCreeper from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_charging/creeper_to_charged_creeper.json'
@@ -74,6 +75,9 @@ const items = {
   'pinkkicore:charged_creeper_spawn_egg': { name: '闪电苦力怕刷怪蛋', image: '/images/charged_creeper_spawn_egg.png' },
   'pinkkicore:thunder_guaba': { name: '雷霆瓜巴', image: '/images/thunder_guaba.png' },
   'pinkkicore:guaba_charging_station': { name: '瓜巴充电桩', image: '/images/guaba_charging_station.png' },
+  'minecraft:ink_sac': { name: '墨囊', image: '/images/minecraft/ink_sac.png' },
+  'minecraft:dropper': { name: '投掷器', image: '/images/minecraft/dropper.png' },
+  'pinkkicore:guaba_ink_juicer': { name: '瓜巴墨囊榨汁机', image: '/images/guaba_ink_juicer.png' },
   'minecraft:bow': { name: '弓', image: '/images/minecraft/bow.png' },
   'pinkkicore:guaba_bow': { name: '瓜巴弓', image: '/images/guaba_bow.png', link: '/equipment#guaba-bow' },
   'minecraft:diamond_sword': { name: '钻石剑', image: '/images/minecraft/diamond_sword.png' },
@@ -251,3 +255,11 @@ const items = {
 
 [石中剑、旮旯游戏机、旮旯之魂和粉饰配方](./galgame.md)
 <!-- /wiki-only -->
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴墨囊榨汁机 {#guaba-ink-juicer}
+
+<CraftingRecipe :recipe="inkJuicer" :items="items" />
+
+查看[投料方法与出料方向](./work-blocks.md#guaba-ink-juicer)。
+<!-- /guide-version -->

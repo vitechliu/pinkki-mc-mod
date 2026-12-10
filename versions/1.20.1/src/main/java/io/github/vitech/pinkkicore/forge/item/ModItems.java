@@ -55,6 +55,7 @@ public final class ModItems {
 
     public static final RegistryObject<Item> PINKKI_SPAWN_EGG = spawnEgg(ModEntities.PINKKI, 0xF4BFD0, 0xCFF4EB);
 
+    public static final RegistryObject<Item> INK_PASTA_SPAWN_EGG = spawnEgg(ModEntities.INK_PASTA, 0x242027, 0xD69ED5);
     public static final RegistryObject<Item> GUABA_YINGRONG_SPAWN_EGG = spawnEgg(ModEntities.GUABA_YINGRONG, 0x302C21, 0xCBA45A);
 
     public static final RegistryObject<Item> GUABA_HOOD = ITEMS.register("guaba_hood", () -> new AccessoryItem("guaba_hood"));
@@ -129,6 +130,7 @@ public final class ModItems {
             event.accept(SILENCE_GUABA_DRAGON_EGG);
             event.accept(CHARGED_CREEPER_EGG);
             event.accept(PINKKI_SPAWN_EGG);
+            event.accept(INK_PASTA_SPAWN_EGG);
             event.accept(GUABA_YINGRONG_SPAWN_EGG);
             event.accept(SILENCE_MO_GAN_SPAWN_EGG);
             event.accept(JIAOCHOU_CAT_SPAWN_EGG);
@@ -181,6 +183,7 @@ public final class ModItems {
             event.accept(SWORD_IN_STONE);
             event.accept(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.ITEM);
             event.accept(GALGAME_ARCADE);
+            event.accept(io.github.vitech.pinkkicore.forge.juicer.InkJuicer.ITEM);
             event.accept(WorkbenchContent.ITEM);
             event.accept(GUABA_BED);
             event.accept(io.github.vitech.pinkkicore.forge.charging.ChargingContent.ITEM);

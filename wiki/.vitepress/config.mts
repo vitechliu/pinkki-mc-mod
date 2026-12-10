@@ -41,6 +41,7 @@ export default defineConfig({
       { text: '工作方块', link: '/work-blocks', items: [
         { text: '瓜巴工作台', link: '/guaba-workbench' },
         { text: '瓜巴充电桩', link: '/work-blocks#guaba-charging-station' },
+        { text: '瓜巴墨囊榨汁机', link: '/work-blocks#guaba-ink-juicer' },
         { text: '旮旯游戏机', link: '/galgame#galgame-arcade' },
         { text: '牛魔台', link: '/niumo#niumo-table' }
       ] },
@@ -63,6 +64,7 @@ export default defineConfig({
         { text: '牛魔', link: '/niumo#niumo' }
       ] },
       { text: '生物', items: [
+        { text: '墨汁噫麵', link: '/bosses#ink-pasta' },
         { text: '默感瓜巴龙', link: '/silence#silence-dragon' },
         { text: '瓜巴龙与变种', link: '/bosses#guaba-dragon' },
         { text: '默感与沉默领域', link: '/silence#mo-gan' },

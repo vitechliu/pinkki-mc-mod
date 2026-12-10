@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#pinkkicore:ink_pasta_coasts",
+  "spawners": [
+    {
+      "type": "pinkkicore:ink_pasta",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

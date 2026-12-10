@@ -28,6 +28,7 @@ public final class PinkkiCore {
         io.github.vitech.pinkkicore.forge.sunseed.Sunseed.register(bus);
         io.github.vitech.pinkkicore.forge.item.ZaFishLootModifier.register(bus);
         io.github.vitech.pinkkicore.forge.item.GlassShardsLootModifier.register(bus);
+        io.github.vitech.pinkkicore.forge.juicer.InkJuicer.register(bus);
         ModItems.register(bus);
         GuabaBedBlock.register(bus);
         GalgameBlocks.register(bus);

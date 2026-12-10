@@ -78,6 +78,11 @@ def read_pages(root, minecraft_version, primary):
                     blocks.append(dict(type='text', text=line.removeprefix('<!-- guide-summary: ').removesuffix(' -->')))
             elif re.match(r'!\[.*\]\((.*)\)', line):
                 path = re.match(r'!\[.*\]\((.*)\)', line)[1]
+                if path == '/images/guaba_ink_juicing.png':
+                    blocks.extend([dict(type='item', id='pinkkicore:guaba'),
+                                   dict(type='item', id='pinkkicore:guaba_ink_juicer'),
+                                   dict(type='item', id='minecraft:ink_sac')])
+                    continue
                 if path == '/images/thunder_guaba_conversion.svg':
                     blocks.extend([dict(type='item', id='pinkkicore:guaba'),
                                    dict(type='text', text='掉在地上的瓜巴遭受雷击 → 等量雷霆瓜巴'),
@@ -203,6 +208,7 @@ def player_chapters(pages):
         part('guaba-workbench', '六面输入输出', heading=True))
     add('guaba-charging-station', '瓜巴充电桩', part('work-blocks', 'guaba-charging-station'),
         recipe('guaba-charging-station'), recipe('guaba-charging'))
+    add('guaba-ink-juicer', '瓜巴墨囊榨汁机', part('work-blocks', 'guaba-ink-juicer'), recipe('guaba-ink-juicer'))
     add('sword-in-stone', '石中剑', part('galgame', 'sword-in-stone'))
     add('galgame-arcade', '旮旯游戏机', part('galgame', 'galgame-arcade'))
     add('niumo-table', '牛魔台', part('niumo', 'niumo-table'))
@@ -238,6 +244,7 @@ def player_chapters(pages):
     add('niumo', '牛魔效果', part('niumo', 'niumo'))
 
     chapter('creatures', '生物')
+    add('ink-pasta', '墨汁噫麵', part('bosses', 'ink-pasta'))
     add('zhang', '张小弟与张哥', part('galgame', 'zhang'))
     add('bullman', '牛人', part('niumo', 'bullman'))
     add('lao-cai', '又菜又爱玩', part('niumo', 'lao-cai'))

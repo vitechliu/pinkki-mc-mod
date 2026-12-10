@@ -19,3 +19,13 @@
 <!-- guide-mod: irons_spellbooks -->
 安装铁魔法后还可加工[雷电瓶和雷霆符文](./recipes.md#irons-charging)。
 <!-- /guide-mod -->
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴墨囊榨汁机 {#guaba-ink-juicer}
+
+在工作台[合成榨汁机](./recipes.md#guaba-ink-juicer)，放下时章鱼嘴朝向你。手持瓜巴右键，每次放入一个，最多存 64 个。每 3 秒，嘴里会伴着墨粒和轻响吐出一个可拾取的墨囊。拆掉机器可以取回剩下的瓜巴。
+
+![瓜巴经榨汁机加工成墨囊](/images/guaba_ink_juicing.png)
+
+在 JEI 中对瓜巴按 **U** 查用途，或对墨囊按 **R** 查来源，都能找到榨汁机。
+<!-- /guide-version -->

@@ -137,6 +137,7 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 
 | 刷怪蛋 | 注册 ID |
 | --- | --- |
+| [墨汁噫麵](./bosses.md#ink-pasta)刷怪蛋 | `pinkkicore:ink_pasta_spawn_egg` |
 | 默感刷怪蛋 | `pinkkicore:silence_mo_gan_spawn_egg` |
 | 浇愁猫刷怪蛋 | `pinkkicore:jiaochou_cat_spawn_egg` |
 | 牢寒刷怪蛋 | `pinkkicore:yue_tian_han_spawn_egg` |
