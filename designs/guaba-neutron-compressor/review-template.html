@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瓜巴中子态素压缩机 · 模型审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e9;color:#392e29;font-family:"PingFang SC",system-ui,sans-serif}main{max-width:920px;margin:5vh auto;padding:24px}h1{font-family:serif;font-size:clamp(25px,5vw,44px);margin:0 0 20px}section{background:#e8dfcf;border-radius:12px;text-align:center;padding-bottom:16px}canvas{width:100%;height:clamp(260px,46vh,460px);touch-action:none;cursor:grab}button{font:inherit;color:inherit;background:#faf7f0;border:1px solid #b8a691;padding:5px 13px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#534131;color:white}nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin-top:14px}.recipe{display:flex;align-items:center;justify-content:space-around;border-bottom:1px solid #cbbdab;padding:12px 0;font-size:15px}.recipe img{width:36px;height:36px;image-rendering:pixelated}.recipe span{display:flex;align-items:center;gap:4px}small{display:block;margin:8px;color:#665748}
+</style>
+<main>
+<h1>瓜巴中子态素压缩机</h1>
+<section><canvas aria-label="拖动旋转模型，滚轮缩放"></canvas>
+<nav aria-label="模型视角"><button data-view="iso">立体</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button><button data-view="top">俯视</button></nav>
+<small>拖动旋转 · 滚轮缩放</small></section>
+<div class="recipes">
+<div class="recipe"><span><img alt="" src="{{guaba}}">瓜巴 ×1000</span>→<span><img alt="" src="{{guaba_soul}}">瓜巴之魂 ×1</span></div>
+<div class="recipe"><span><img alt="" src="{{pink_ingot}}">粉红锭 ×1000</span>→<span><img alt="" src="{{pink_singularity}}">粉红奇点 ×1</span></div></div>
+</main>
+<script>
+const model={{model}};
+const textureURI='{{texture}}';
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl',{alpha:true,antialias:true});
+if (!gl) {
+  canvas.replaceWith(Object.assign(document.createElement('p'),{textContent:'当前浏览器无法使用 WebGL，可用 Blockbench 打开随附模型。'}));
+} else {
+  const positions=[], uvs=[], light=[];
+  const brightness={north:.94,south:.85,east:.81,west:.78,up:1,down:.58};
+  for (const part of model.elements) {
+    const [x,y,z]=part.from,[X,Y,Z]=part.to;
+    const corners={
+      north:[[X,Y,z],[x,Y,z],[x,y,z],[X,y,z]],south:[[x,Y,Z],[X,Y,Z],[X,y,Z],[x,y,Z]],
+      east:[[X,Y,Z],[X,Y,z],[X,y,z],[X,y,Z]],west:[[x,Y,z],[x,Y,Z],[x,y,Z],[x,y,z]],
+      up:[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],down:[[x,y,Z],[X,y,Z],[X,y,z],[x,y,z]]};
+    for(const [side,face] of Object.entries(part.faces)){
+      const [u,v,U,V]=face.uv.map(n=>n/16), tex=[[u,v],[U,v],[U,V],[u,V]];
+      for(const i of [0,1,2,0,2,3]){
+        positions.push(...corners[side][i]);uvs.push(...tex[i]);light.push(brightness[side]);
+      }
+    }
+  }
+  function shader(type,source){
+    const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 pos;attribute vec2 uv;attribute float shade;
+    uniform vec2 angles,scale;varying vec2 tex;varying float shadeOut;
+    void main(){vec3 p=pos-8.;float a=angles.x,b=angles.y;
+      float d=p.x*sin(a)-p.z*cos(a);float h=p.y*cos(b)-d*sin(b);
+      gl_Position=vec4((-p.x*cos(a)-p.z*sin(a))*scale.x,h*scale.y,-(p.y*sin(b)+d*cos(b))/32.,1.);
+      tex=uv;shadeOut=shade;}`));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D skin;
+    varying vec2 tex;varying float shadeOut;void main(){gl_FragColor=texture2D(skin,tex)*vec4(vec3(shadeOut),1.);}`));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  for(const [name,values,count] of [['pos',positions,3],['uv',uvs,2],['shade',light,1]]){
+    const loc=gl.getAttribLocation(program,name);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,count,gl.FLOAT,false,0,0);
+  }
+  const view={iso:[.49,.28],front:[0,0],side:[Math.PI/2,0],back:[Math.PI,0],top:[0,Math.PI/2]};
+  let [yaw,pitch]=view.iso, zoom=1, drag=null, loaded=false;
+  const angles=gl.getUniformLocation(program,'angles'),scale=gl.getUniformLocation(program,'scale');
+  function draw(){
+    if(!loaded)return;
+    const ratio=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);
+    gl.viewport(0,0,canvas.width,canvas.height);gl.enable(gl.DEPTH_TEST);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const s=zoom*Math.min(canvas.width,canvas.height)/27;
+    gl.uniform2f(angles,yaw,pitch);gl.uniform2f(scale,2*s/canvas.width,2*s/canvas.height);
+    gl.drawArrays(gl.TRIANGLES,0,light.length);
+    canvas.dataset.view=[yaw,pitch,zoom].map(n=>n.toFixed(3)).join(',');
+  }
+  const image=new Image();
+  image.onload=()=>{
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+    for(const field of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,field,gl.NEAREST);
+    loaded=true;draw();
+  };
+  image.src=textureURI;
+  const buttons=[...document.querySelectorAll('[data-view]')];
+  function select(name){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));}
+  buttons.forEach(b=>b.onclick=()=>{[yaw,pitch]=view[b.dataset.view];select(b.dataset.view);draw();});
+  select('iso');
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-drag[1])*.012));
+    drag=[e.clientX,e.clientY];select('');draw();
+  };
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
+  new ResizeObserver(draw).observe(canvas);
+}
+</script>
+</html>

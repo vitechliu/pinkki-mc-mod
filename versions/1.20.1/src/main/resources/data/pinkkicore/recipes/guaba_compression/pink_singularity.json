@@ -1,0 +1,11 @@
+{
+  "type": "pinkkicore:guaba_compression",
+  "ingredient": {
+    "item": "pinkkicore:pink_ingot"
+  },
+  "input_count": 1000,
+  "result": {
+    "item": "pinkkicore:pink_singularity",
+    "count": 1
+  }
+}

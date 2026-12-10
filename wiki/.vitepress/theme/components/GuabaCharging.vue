@@ -7,18 +7,20 @@ const props = defineProps<{
   items: Record<string, Visual>
 }>()
 const niumo = props.recipe.type === 'pinkkicore:niumo_table'
-if (!niumo && props.recipe.type !== 'pinkkicore:guaba_charging') throw new Error('不支持的单输入加工配方')
+const compressor = props.recipe.type === 'pinkkicore:guaba_compression'
+if (!compressor && !niumo && props.recipe.type !== 'pinkkicore:guaba_charging') throw new Error('不支持的单输入加工配方')
 const input = props.items[ingredientKey(props.recipe.ingredient)]
 const output = props.items[props.recipe.result.item]
 if (!input || !output) throw new Error('加工配方缺少图标')
 </script>
 <template>
   <figure class="charging">
-    <figcaption>{{ niumo ? "牛魔台" : "瓜巴充电桩 · 1 秒" }}</figcaption>
+    <figcaption>{{ compressor ? "瓜巴中子态素压缩机" : niumo ? "牛魔台" : "瓜巴充电桩 · 1 秒" }}</figcaption>
     <div class="charging-row">
       <div class="charging-slot"><img :src="withBase(input.image)" :alt="input.name" :style="input.sprite ? { objectFit: 'cover', objectPosition: 'top' } : {}" /><span>{{ recipe.input_count ?? 1 }}</span></div>
       <strong class="charging-arrow">
         <img v-if="niumo" :src="withBase('/images/pinkki_nm.png')" alt="点击牛头" />
+        <img v-else-if="compressor" :src="withBase('/images/guaba_neutron_compressor.png')" alt="压缩" />
         <span v-else>⚡</span> →
       </strong>
       <div class="charging-slot"><img :src="withBase(output.image)" :alt="output.name" :style="output.sprite ? { objectFit: 'cover', objectPosition: 'top' } : {}" /><span>{{ recipe.result.count }}</span></div>

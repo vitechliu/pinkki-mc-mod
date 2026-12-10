@@ -22,6 +22,7 @@ public final class ClientEvents {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.MENU.get(), NiumoTableScreen::new);
+            MenuScreens.register(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.MENU.get(), CompressorScreen::new);
             MenuScreens.register(WorkbenchContent.MENU.get(), GuabaWorkbenchScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.charging.ChargingContent.MENU.get(), GuabaChargingScreen::new);
             ItemProperties.register(ModItems.GUABA_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) ->

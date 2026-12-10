@@ -36,4 +36,4 @@ const items = {
 
 ![瓜巴之魂](/images/guaba_soul.png)
 
-击败白圣帝君掉落 5–11 个瓜巴之魂。
+击败白圣帝君掉落 5–11 个瓜巴之魂，也可用[瓜巴中子态素压缩机](./work-blocks.md#guaba-neutron-compressor)将 1000 个瓜巴压成 1 个。

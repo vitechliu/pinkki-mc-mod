@@ -22,7 +22,7 @@ class GuideContentTest(unittest.TestCase):
         self.assertIn('pinkkicore:shattered_rain', recipe_ids(entries['weapons']))
         self.assertIn('pinkkicore:zhaoba', recipe_ids(entries['tools']))
         work_blocks = entries['work-blocks']['blocks']
-        self.assertEqual([b['toc'] for b in work_blocks if 'toc' in b], ['瓜巴工作台', '瓜巴充电桩', '瓜巴墨囊榨汁机', '石中剑', '旮旯游戏机', '牛魔台', '圣天树仪式'])
+        self.assertEqual([b['toc'] for b in work_blocks if 'toc' in b], ['瓜巴工作台', '瓜巴充电桩', '瓜巴中子态素压缩机', '瓜巴墨囊榨汁机', '石中剑', '旮旯游戏机', '牛魔台', '圣天树仪式'])
         for name in ('guaba_charging_station', 'guaba_ink_juicer', 'galgame_arcade', 'niumo_table'):
             self.assertEqual([b['type'] for b in work_blocks if b.get('id') == f'pinkkicore:{name}'],
                              ['item', 'recipe'])

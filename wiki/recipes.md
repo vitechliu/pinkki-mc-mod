@@ -1,4 +1,7 @@
 <script setup>
+import compressor from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_neutron_compressor.json'
+import compressSoul from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_compression/guaba_soul.json'
+import compressPink from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_compression/pink_singularity.json'
 import workbenchRecipe from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_workbench.json'
 import guabaHood from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_hood.json'
 import pinkBlessing from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/pink_blessing.json'
@@ -41,6 +44,11 @@ import netherDragonEgg from '../versions/1.20.1/src/main/resources/data/pinkkico
 import netherDragonEggGuaba from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/nether_guaba_dragon_egg_from_guaba_nether_dream.json'
 
 const items = {
+  'minecraft:obsidian': { name: '黑曜石', image: '/images/minecraft/obsidian.png' },
+  'minecraft:redstone': { name: '红石粉', image: '/images/minecraft/redstone.png' },
+  'pinkkicore:guaba_neutron_compressor': { name: '瓜巴中子态素压缩机', image: '/images/guaba_neutron_compressor.png' },
+  'pinkkicore:guaba_soul': { name: '瓜巴之魂', image: '/images/guaba_soul.png' },
+  'pinkkicore:pink_singularity': { name: '粉红奇点', image: '/images/pink_singularity.png' },
   'minecraft:egg': { name: '鸡蛋', image: '/images/minecraft/egg.png' },
   'pinkkicore:guaba_dragon_egg': { name: '瓜巴龙蛋', image: '/images/guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
   'pinkkicore:pink_guaba_dragon_egg': { name: '粉红瓜巴龙蛋', image: '/images/pink_guaba_dragon_egg.png', link: '/tools#guaba-dragon-eggs' },
@@ -262,4 +270,14 @@ const items = {
 <CraftingRecipe :recipe="inkJuicer" :items="items" />
 
 查看[投料方法与出料方向](./work-blocks.md#guaba-ink-juicer)。
+<!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴中子态素压缩机 {#guaba-neutron-compressor}
+
+<CraftingRecipe :recipe="compressor" :items="items" />
+
+<GuabaCharging :recipe="compressSoul" :items="items" />
+
+<GuabaCharging :recipe="compressPink" :items="items" />
 <!-- /guide-version -->

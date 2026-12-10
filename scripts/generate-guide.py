@@ -210,6 +210,8 @@ def player_chapters(pages):
         part('guaba-workbench', '六面输入输出', heading=True))
     add('guaba-charging-station', '瓜巴充电桩', part('work-blocks', 'guaba-charging-station'),
         recipe('guaba-charging-station'), recipe('guaba-charging'))
+    add('guaba-neutron-compressor', '瓜巴中子态素压缩机', part('work-blocks', 'guaba-neutron-compressor'),
+        recipe('guaba-neutron-compressor'))
     add('guaba-ink-juicer', '瓜巴墨囊榨汁机', part('work-blocks', 'guaba-ink-juicer'), recipe('guaba-ink-juicer'))
     add('sword-in-stone', '石中剑', part('galgame', 'sword-in-stone'))
     add('galgame-arcade', '旮旯游戏机', part('galgame', 'galgame-arcade'))

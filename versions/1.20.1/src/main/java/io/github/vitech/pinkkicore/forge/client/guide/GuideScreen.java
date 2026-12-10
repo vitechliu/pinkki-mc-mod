@@ -332,6 +332,11 @@ public final class GuideScreen extends Screen {
             slot(g, input, x, y+40); g.drawString(font, "→", x+37, y+45, 0x594B38, false);
             slot(g, conversion.getResultItem(minecraft.level.registryAccess()), x+62, y+40);
             label(g, Component.translatable(conversion.guabaCost()==0 ? "guide.pinkkicore.catalyst" : "guide.pinkkicore.cost", conversion.guabaCost()), x, y+68);
+        } else if (recipe instanceof io.github.vitech.pinkkicore.forge.compressor.CompressionRecipe compression) {
+            label(g, Component.translatable("block.pinkkicore.guaba_neutron_compressor"), x, y);
+            slot(g, sample(compression.getIngredients().get(0)), x, y+24);
+            g.drawString(font, "×" + compression.inputCount() + " →", x+24, y+29, 0x594B38, false);
+            slot(g, compression.getResultItem(minecraft.level.registryAccess()), x+85, y+24);
         } else if (recipe instanceof io.github.vitech.pinkkicore.forge.charging.GuabaChargingRecipe charging) {
             label(g, Component.translatable("block.pinkkicore.guaba_charging_station"), x, y);
             slot(g, sample(charging.getIngredients().get(0)), x, y+40);

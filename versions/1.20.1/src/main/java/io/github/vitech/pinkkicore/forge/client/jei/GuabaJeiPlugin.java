@@ -41,6 +41,7 @@ public final class GuabaJeiPlugin implements IModPlugin {
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation(ModInfo.ID, "guaba_workbench"); }
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(
+            new CompressionCategory(registration.getJeiHelpers().getGuiHelper()),
             new InkJuicerCategory(registration.getJeiHelpers().getGuiHelper()),
             new NiumoTableCategory(registration.getJeiHelpers().getGuiHelper()),
             new SunavalonCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -57,6 +58,8 @@ public final class GuabaJeiPlugin implements IModPlugin {
         registration.addRecipes(GuabaLightningCategory.TYPE, List.of(GuabaLightningCategory.Conversion.INSTANCE));
         var level = Minecraft.getInstance().level;
         if (level == null) return;
+        registration.addRecipes(CompressionCategory.TYPE, level.getRecipeManager().getAllRecipesFor(
+            io.github.vitech.pinkkicore.forge.compressor.CompressorContent.RECIPE.get()));
         registration.addRecipes(NiumoTableCategory.TYPE, level.getRecipeManager().getAllRecipesFor(NiumoTable.RECIPE.get()));
         registration.addRecipes(SunavalonCategory.TYPE, level.getRecipeManager().getAllRecipesFor(Sunseed.RITUAL.get()));
         registration.addRecipes(SunleafCategory.TYPE, List.of(
@@ -71,6 +74,7 @@ public final class GuabaJeiPlugin implements IModPlugin {
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(io.github.vitech.pinkkicore.forge.juicer.InkJuicer.ITEM.get()), InkJuicerCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.ITEM.get()), CompressionCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(NiumoTable.ITEM.get()), NiumoTableCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(Sunseed.SHRINE.get()), SunavalonCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(WorkbenchContent.ITEM.get()), GuabaConversionCategory.TYPE);

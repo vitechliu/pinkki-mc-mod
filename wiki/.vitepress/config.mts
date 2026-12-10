@@ -43,6 +43,7 @@ export default defineConfig({
       { text: '工作方块', link: '/work-blocks', items: [
         { text: '瓜巴工作台', link: '/guaba-workbench' },
         { text: '瓜巴充电桩', link: '/work-blocks#guaba-charging-station' },
+        { text: '瓜巴中子态素压缩机', link: '/work-blocks#guaba-neutron-compressor' },
         { text: '瓜巴墨囊榨汁机', link: '/work-blocks#guaba-ink-juicer' },
         { text: '旮旯游戏机', link: '/galgame#galgame-arcade' },
         { text: '牛魔台', link: '/niumo#niumo-table' }
