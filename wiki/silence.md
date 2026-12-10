@@ -21,6 +21,8 @@ items['minecraft:diamond_sword'] = {name: '钻石剑', image: '/images/minecraft
 
 ## 无声之刃 {#silent-blade}
 
+在绝对无声的环境里才能发挥出真正的效果...
+
 <CraftingRecipe :recipe="blade" :items="items" />
 
 这把黑色短刀拥有 666 点耐久，攻速与钻石剑相同。满蓄力的基础伤害为 25 颗心。持刀时，周围 8 格内能被幽匿感测体感知的振动会使伤害降为 1 颗心。命中的第一刀按当前伤害结算，它产生的振动会影响下一刀。
