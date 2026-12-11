@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Launch a prepared, isolated PinkkiCore single-player client on macOS."""
+import argparse
+import fcntl
+import json
+import os
+import re
+from pathlib import Path
+from time import monotonic, time_ns
+from client_qa_log import compare_round
+import subprocess
+import sys
+from datetime import datetime
+
+
+def verify_pack(log, game):
+    output = log.read_text(errors="replace")
+    required = ("PKQA_WORKBENCH GuabaWorkbenchScreen", "PKQA_OUTPUT minecraft:mud 1",
+                "PKQA_JEI RecipesGui", "PKQA_GUIDE GuideScreen", "PKQA_END world",
+                "ThreadedAnvilChunkStorage (PKQA): All chunks are saved")
+    missing = [marker for marker in required if marker not in output]
+    shots = dict(re.findall(r"PKQA_FRAME ([\w-]+) [^\n]*?(pkqa-[\w-]+\.png)", output))
+    for scene in ("stage", "workbench", "jei", "boss-360", "boss-480", "boss-600", "guide"):
+        if scene not in shots or not (game / "screenshots" / shots[scene]).is_file():
+            missing.append("截图 " + scene)
+    if "PKQA_STEP_ERROR" in output or missing:
+        print("后台测试未完整通过", *missing, sep="\n", file=sys.stderr)
+        return 1
+    print("后台测试完成，已核对工作台产物、界面、截图和存档记录", flush=True)
+    return 0
+
+
+def run_profile(profile, check, request_stop, baseline=None):
+    local = Path(__file__).resolve().parents[1] / ".local"
+    base = (local / "client-qa" / profile).resolve(strict=True)
+    if not base.is_relative_to(local) or base.is_relative_to(local / "hmcl"):
+        sys.exit("需要项目 .local 下的独立测试副本")
+    game = base / "game"
+    world = game / "saves" / "PKQA"
+    name = "PinkkiQA" + profile.title()
+    app = base / (name + ".app") / "Contents"
+    binary = app / "MacOS" / name
+    config = (app / "app" / (name + ".cfg")).read_text()
+    required = ["arguments=--gameDir\narguments=" + str(game) + "\n",
+                "arguments=--disableMultiplayer\n", "arguments=--quickPlaySingleplayer\narguments=PKQA\n"]
+    if not (world / "level.dat").is_file() or not os.access(binary, os.X_OK) or not all(s in config for s in required):
+        sys.exit("测试存档、客户端或启动参数不完整")
+    stop = base / "client-qa.stop"
+    with (base / "client-qa.lock").open("a") as guard:
+        try:
+            fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            if request_stop:
+                stop.touch()
+                print("已通知当前测试启动器结束客户端")
+                return 0
+            sys.exit("测试启动器已在运行")
+        if request_stop:
+            sys.exit("没有通过此入口运行的测试进程")
+        try:
+            session = world / "session.lock"
+            if session.exists():
+                with session.open("r+b") as lock:
+                    fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit("测试客户端已在运行")
+        print(f"{profile}: {world}", flush=True)
+        if check:
+            return 0
+        log = base / ("client-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".log")
+        print(f"客户端日志 {log}", flush=True)
+        stop.unlink(missing_ok=True)
+        automated = (game / "kubejs/client_scripts/pinkkiqa.js").is_file()
+        deadline = monotonic() + 600 if automated else None
+        started = time_ns()
+        with log.open("x") as stream:
+            with subprocess.Popen([binary], cwd=game, stdin=subprocess.DEVNULL,
+                                  stdout=stream, stderr=subprocess.STDOUT) as client:
+                while True:
+                    try:
+                        code = client.wait(timeout=2)
+                        break
+                    except subprocess.TimeoutExpired:
+                        expired = deadline is not None and monotonic() >= deadline
+                        if expired or stop.exists():
+                            print("单轮后台用例超时" if expired else "收到停止请求", flush=True)
+                            stop.unlink(missing_ok=True)
+                            client.terminate()
+                            try:
+                                client.wait(timeout=60)
+                            except subprocess.TimeoutExpired:
+                                client.kill()
+                                client.wait()
+                            code = 1
+                            break
+        if code == 0 and automated:
+            code = verify_pack(log, game)
+        if baseline is not None:
+            return compare_round(log, game, started, baseline, code == 0)
+        return code
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", choices=("compat", "duanzao", "both"))
+    parser.add_argument("--rounds", type=int, default=1, help="number of complete launch cycles")
+    parser.add_argument("--compare", action="store_true", help="stop on new pack diagnostics against the frozen baseline")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--stop", action="store_true", help="request shutdown of this managed QA process")
+    modes.add_argument("--check", action="store_true", help="inspect the prepared copy without launching")
+    args = parser.parse_args()
+    if args.rounds < 1 or (args.rounds != 1 and (args.check or args.stop)):
+        parser.error("--rounds 仅在启动时使用，且必须为正整数")
+    if args.stop and args.profile == "both":
+        parser.error("--stop 需要指定正在运行的单个副本")
+    profiles = ("compat", "duanzao") if args.profile == "both" else (args.profile,)
+    baseline = None
+    if args.compare:
+        if args.profile != "duanzao" or args.stop or args.check:
+            parser.error("--compare 适用于 duanzao 的真机批次")
+        root = Path(__file__).resolve().parents[1] / ".local/client-qa/duanzao"
+        baseline = json.loads((root / "compatibility-baseline.json").read_text())
+        evidence = root / ("batch-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+        evidence.mkdir()
+        (evidence / "baseline.json").write_text(json.dumps(baseline, ensure_ascii=False))
+        baseline["evidence"] = str(evidence)
+        (evidence / "mods.json").write_bytes((root / "mods.json").read_bytes())
+    for index in range(args.rounds):
+        if args.rounds > 1:
+            print(f"第 {index + 1}/{args.rounds} 轮", flush=True)
+        for profile in profiles:
+            result = run_profile(profile, args.check, args.stop, baseline)
+            if result:
+                return result
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
