@@ -163,6 +163,19 @@ def main():
             assert archive.read('assets/pinkkicore/textures/item/niumato.png') == (ROOT / 'wiki/public/images/niumato.png').read_bytes()
             sound_manifest = 'assets/pinkkicore/sounds.json'
             assert archive.read(sound_manifest) == (resources / sound_manifest).read_bytes()
+            song = archive.read('assets/pinkkicore/sounds/zone/huapai.ogg')
+            assert len(song) <= 3_000_000 and song.startswith(b'OggS') and b'\x01vorbis' in song[:64]
+            lyrics = json.loads(archive.read('assets/pinkkicore/karaoke/huapai.json'))
+            assert len(lyrics['lines']) == 15 and sum(len(line['units']) for line in lyrics['lines']) == 168
+            last = 0
+            for line in lyrics['lines']:
+                assert last <= line['start_ms'] < line['end_ms'] <= lyrics['duration_ms']
+                end = line['start_ms']
+                for unit in line['units']:
+                    assert line['text'][unit['char_index']] == unit['text']
+                    assert end <= unit['start_ms'] < unit['end_ms'] <= line['end_ms']
+                    end = unit['end_ms']
+                last = line['end_ms']
             sound_names = json.loads(archive.read(sound_manifest))['niumo_random']['sounds']
             source_names = sorted(path.stem for path in (ROOT / 'designs/niumo/sounds').glob('*.wav'))
             assert sound_names == [f'pinkkicore:niumo/{stem}' for stem in source_names], 'Generate the sound bank before building'

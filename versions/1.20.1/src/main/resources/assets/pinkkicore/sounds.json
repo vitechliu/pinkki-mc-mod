@@ -1,4 +1,9 @@
 {
+  "zone.huapai": {
+    "sounds": [
+      { "name": "pinkkicore:zone/huapai", "stream": true, "attenuation_distance": 16 }
+    ]
+  },
   "niumo_random": {
     "sounds": [
       "pinkkicore:niumo/niumo_001",
