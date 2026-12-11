@@ -52,6 +52,14 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 9 个粉红粒可合成 1 个粉红锭；9 个粉红锭可合成 1 个粉红块；9 个粗粉红锭可合成 1 个粗粉红块。均可反向拆分，见[压缩与拆分](./recipes.md#pink-storage)。以上物品与方块物品每组最多 64 个。
 
 <!-- guide-version: 1.20.1 -->
+## 蛇蛇皮 {#snake-skin}
+
+![蛇蛇皮](/images/snake_skin.png)
+
+[槌子蛇](./bosses.md#hammer-snake)死亡时有 50% 概率掉落 1 张蛇蛇皮。
+<!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
 ## 杂鱼与熟杂鱼 {#za-fish}
 
 ![杂鱼](/images/za_fish.png)
@@ -137,6 +145,7 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 
 | 刷怪蛋 | 注册 ID |
 | --- | --- |
+| [槌子蛇](./bosses.md#hammer-snake)刷怪蛋 | `pinkkicore:hammer_snake_spawn_egg` |
 | [墨汁噫麵](./bosses.md#ink-pasta)刷怪蛋 | `pinkkicore:ink_pasta_spawn_egg` |
 | 默感刷怪蛋 | `pinkkicore:silence_mo_gan_spawn_egg` |
 | 浇愁猫刷怪蛋 | `pinkkicore:jiaochou_cat_spawn_egg` |

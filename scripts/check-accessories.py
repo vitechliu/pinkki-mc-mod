@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--geckolib', type=Path, required=True)
     parser.add_argument('--extra-mod', type=Path, action='append', default=[], help='Optional local mod JAR for isolated coexistence checks')
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--hammer-snake', action='store_true', help='Check the Hammer Snake encounter')
     modes.add_argument('--white-saint', action='store_true', help='Check the Little White and White Saint Emperor encounter')
     modes.add_argument('--rain-and-claw', action='store_true', help='Only check Shattered Rain and Zhaoba')
     modes.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
@@ -49,6 +50,8 @@ def main():
     phase = 'prepare' if args.check_restart else 'single'
     if args.white_saint:
         phase = 'white-saint'
+    elif args.hammer_snake:
+        phase = 'hammer-snake'
     elif args.rain_and_claw:
         phase = 'rain-and-claw'
     boot(run, artifact, gecko, args.extra_mod, phase)

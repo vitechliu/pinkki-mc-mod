@@ -31,6 +31,7 @@ public final class ModItems {
     public static final RegistryObject<Item> GUABA_SWORD = ITEMS.register("guaba_sword", GuabaSwordItem::new);
     public static final RegistryObject<Item> GLASS_SHARDS = ITEMS.register("glass_shards", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> RAINWATER = ITEMS.register("rainwater", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SNAKE_SKIN = ITEMS.register("snake_skin", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CHICKEN_CLAW = ITEMS.register("chicken_claw", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ZHAOBA = ITEMS.register("zhaoba", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SHATTERED_RAIN = ITEMS.register("shattered_rain", () -> new AccessoryItem("shattered_rain"));
@@ -58,6 +59,7 @@ public final class ModItems {
 
     public static final RegistryObject<Item> PINKKI_SPAWN_EGG = spawnEgg(ModEntities.PINKKI, 0xF4BFD0, 0xCFF4EB);
 
+    public static final RegistryObject<Item> HAMMER_SNAKE_SPAWN_EGG = spawnEgg(ModEntities.HAMMER_SNAKE, 0xE7A5AE, 0xAD708E);
     public static final RegistryObject<Item> INK_PASTA_SPAWN_EGG = spawnEgg(ModEntities.INK_PASTA, 0x242027, 0xD69ED5);
     public static final RegistryObject<Item> GUABA_YINGRONG_SPAWN_EGG = spawnEgg(ModEntities.GUABA_YINGRONG, 0x302C21, 0xCBA45A);
 
@@ -134,6 +136,7 @@ public final class ModItems {
             event.accept(SILENCE_GUABA_DRAGON_EGG);
             event.accept(CHARGED_CREEPER_EGG);
             event.accept(PINKKI_SPAWN_EGG);
+            event.accept(HAMMER_SNAKE_SPAWN_EGG);
             event.accept(INK_PASTA_SPAWN_EGG);
             event.accept(GUABA_YINGRONG_SPAWN_EGG);
             event.accept(SILENCE_MO_GAN_SPAWN_EGG);
@@ -156,6 +159,7 @@ public final class ModItems {
             event.accept(PINK_SINGULARITY);
             event.accept(GLASS_SHARDS);
             event.accept(RAINWATER);
+            event.accept(SNAKE_SKIN);
             event.accept(CHICKEN_CLAW);
             event.accept(ZHAOBA);
             event.accept(CHUAN_ZI);

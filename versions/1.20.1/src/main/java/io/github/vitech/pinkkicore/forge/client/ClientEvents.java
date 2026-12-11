@@ -12,6 +12,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid = ModInfo.ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientEvents {
@@ -35,6 +37,8 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.LITTLE_WHITE_RAT.get(), ctx -> new WhiteSeriesRenderer<>(ctx, "little_white_rat"));
         event.registerEntityRenderer(ModEntities.WHITE_SAINT_EMPEROR.get(), ctx -> new WhiteSeriesRenderer<>(ctx, "white_saint_emperor"));
         event.registerEntityRenderer(ModEntities.WHITE_CANNONBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.75F, true));
+        event.registerEntityRenderer(ModEntities.HAMMER_SNAKE.get(), ctx -> new GeoEntityRenderer<>(ctx,
+            new DefaultedEntityGeoModel<>(ModEntities.HAMMER_SNAKE.getId())));
         event.registerEntityRenderer(ModEntities.INK_PASTA.get(), ctx -> new HumanoidNpcRenderer<>(ctx, "ink_pasta"));
         event.registerEntityRenderer(ModEntities.GUABA_YINGRONG.get(), GuabaYingrongRenderer::new);
         event.registerEntityRenderer(ModEntities.YUE_TIAN_HAN.get(), YueTianHanRenderer::new);

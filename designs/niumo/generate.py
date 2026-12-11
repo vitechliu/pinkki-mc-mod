@@ -160,7 +160,7 @@ def lao_parts():
     ]
 
 
-def mob(name, image, parts, height):
+def mob(name, image, parts, height, *, animations=None, project_dir=HERE, asset_folder="", rest_rotations=None):
     elements, groups, bones, roots = [], {}, [], []
     for part, parent, pivot, pieces in parts:
         group = dict(name=part, uuid=uid(f'{name}/{part}'), origin=[-pivot[0], *pivot[1:]],
@@ -168,6 +168,10 @@ def mob(name, image, parts, height):
         groups[part] = group
         (groups[parent]['children'] if parent else roots).append(group)
         bone = dict(name=part, pivot=pivot, cubes=[], **({'parent':parent} if parent else {}))
+        if rest_rotations and part in rest_rotations:
+            rx, ry, rz = rest_rotations[part]
+            bone['rotation'] = [rx, ry, rz]
+            group['rotation'] = [-rx, -ry, rz]
         bones.append(bone)
         for label, origin, size, colors in pieces:
             faces = {}
@@ -186,7 +190,8 @@ def mob(name, image, parts, height):
     shape = dict(description=dict(identifier='geometry.'+name, texture_width=128, texture_height=128,
                                  visible_bounds_width=2, visible_bounds_height=2.6,
                                  visible_bounds_offset=[0,1,0]), bones=bones)
-    animations = motions(name == 'bullman')
+    if animations is None:
+        animations = motions(name == 'bullman')
     editor_animations = []
     for full_name, motion in animations.items():
         animators = {}
@@ -199,9 +204,9 @@ def mob(name, image, parts, height):
         editor_animations.append(dict(name=full_name, uuid=uid(name+'/'+full_name), loop='loop' if motion['loop'] else 'once',
                                      snapping=20, length=motion['animation_length'], animators=animators))
     image.save(ASSETS/f'textures/entity/{name}.png')
-    write(ASSETS/f'geo/{name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[shape]})
-    write(ASSETS/f'animations/{name}.animation.json', dict(format_version='1.8.0', animations=animations))
-    write(HERE/f'{name}.bbmodel', dict(meta=dict(format_version='4.10',model_format='geckolib_model',box_uv=False),
+    write(ASSETS/'geo'/asset_folder/f'{name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[shape]})
+    write(ASSETS/'animations'/asset_folder/f'{name}.animation.json', dict(format_version='1.8.0', animations=animations))
+    write(project_dir/f'{name}.bbmodel', dict(meta=dict(format_version='4.10',model_format='geckolib_model',box_uv=False),
                                        name=name,model_identifier=name,geckolib_model_type='Entity',geckolib_modid='pinkkicore',
                                        visible_box=[2,2.6,1],resolution=dict(width=128,height=128),elements=elements,
                                        outliner=roots,animations=editor_animations,textures=[texture(name,image)]))

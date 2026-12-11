@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -194,6 +194,7 @@ def player_chapters(pages):
     add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
     add('guaba-source', '瓜巴之源', part('white-saint', 'guaba-source'))
     add('guaba-soul', '瓜巴之魂', part('white-saint', 'guaba-soul'))
+    add('snake-skin', '蛇蛇皮', part('tools', 'snake-skin'))
     add('chuan-zi', '串子', part('yue-tian-han', 'chuan-zi'))
 
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
@@ -263,6 +264,7 @@ def player_chapters(pages):
     add('white-saint-emperor', '白圣帝君', part('white-saint', 'white-saint-emperor'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
+    add('hammer-snake', '槌子蛇', part('bosses', 'hammer-snake'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))
     add('specter', 'Specter 交易', part('sunseed', 'specter'))
 

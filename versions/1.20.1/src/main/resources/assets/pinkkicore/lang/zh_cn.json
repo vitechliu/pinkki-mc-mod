@@ -1,4 +1,10 @@
 {
+  "entity.pinkkicore.hammer_snake": "槌子蛇",
+  "item.pinkkicore.hammer_snake_spawn_egg": "槌子蛇刷怪蛋",
+  "item.pinkkicore.snake_skin": "蛇蛇皮",
+  "advancements.pinkkicore.hammer_snake.title": "危险!?槌子蛇?",
+  "advancements.pinkkicore.hammer_snake.description": "击杀一只槌子蛇。",
+  "jei.pinkkicore.source.snake_skin": "槌子蛇死亡时有 50% 概率掉落 1 张蛇蛇皮。",
   "subtitles.pinkkicore.white_saint.lock": "小白：生命锁定",
   "subtitles.pinkkicore.white_saint.transform": "小白：碎裂变身",
   "subtitles.pinkkicore.white_saint.pulse": "白圣帝君：震波扩散",

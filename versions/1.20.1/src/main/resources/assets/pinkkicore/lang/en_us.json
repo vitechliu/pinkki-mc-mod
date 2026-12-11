@@ -1,4 +1,10 @@
 {
+  "entity.pinkkicore.hammer_snake": "Hammer Snake",
+  "item.pinkkicore.hammer_snake_spawn_egg": "Hammer Snake Spawn Egg",
+  "item.pinkkicore.snake_skin": "Snake Skin",
+  "advancements.pinkkicore.hammer_snake.title": "Danger!? Hammer Snake?",
+  "advancements.pinkkicore.hammer_snake.description": "Kill a Hammer Snake.",
+  "jei.pinkkicore.source.snake_skin": "A Hammer Snake has a 50% chance to drop one Snake Skin when it dies.",
   "subtitles.pinkkicore.white_saint.lock": "Little White locks its health",
   "subtitles.pinkkicore.white_saint.transform": "Little White shatters and transforms",
   "subtitles.pinkkicore.white_saint.pulse": "White Saint Emperor releases a shockwave",

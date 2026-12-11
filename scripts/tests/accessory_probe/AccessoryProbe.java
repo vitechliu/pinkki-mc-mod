@@ -39,6 +39,11 @@ public final class AccessoryProbe {
                 System.out.println("ACCESSORY_PROBE PASS");
                 return;
             }
+            if ("hammer-snake".equals(System.getProperty("pinkki.catProbe"))) {
+                HammerSnakeChecks.run(level);
+                System.out.println("ACCESSORY_PROBE PASS");
+                return;
+            }
             RainAndClawChecks.run(level);
             if (ModList.get().isLoaded("curios")) RainAndClawChecks.checkReaction(level);
             if ("rain-and-claw".equals(System.getProperty("pinkki.catProbe"))) {
@@ -64,6 +69,7 @@ public final class AccessoryProbe {
             YueTianHanChecks.run(level);
             AdvancementChecks.run(level);
             CatPursuitChecks.run(level);
+            HammerSnakeChecks.run(level);
             check(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get()).getMaxStackSize() == 1, "ring stack size");
             if (ModList.get().isLoaded("curios")) {
                 CuriosChecks.run(player);

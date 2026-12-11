@@ -15,6 +15,10 @@ public final class ModEntities {
         EntityType.Builder.of(BingwaEntity::new, MobCategory.CREATURE)
             .sized(1.35F, 1.05F).clientTrackingRange(8).build(ModInfo.ID + ":bingwa"));
 
+    public static final RegistryObject<EntityType<HammerSnake>> HAMMER_SNAKE = ENTITIES.register("hammer_snake", () ->
+        EntityType.Builder.of(HammerSnake::new, MobCategory.MONSTER)
+            .sized(0.75F, 0.5F).clientTrackingRange(8).build(ModInfo.ID + ":hammer_snake"));
+
     public static final RegistryObject<EntityType<InkPasta>> INK_PASTA = ENTITIES.register("ink_pasta", () ->
         EntityType.Builder.of(InkPasta::new, MobCategory.CREATURE)
             .sized(0.6F, 1.8F).clientTrackingRange(10).build(ModInfo.ID + ":ink_pasta"));
@@ -105,6 +109,7 @@ public final class ModEntities {
         event.put(SILENCE_MO_GAN.get(), SilenceMoGan.attributes().build());
         event.put(LITTLE_WHITE_RAT.get(), LittleWhiteRat.attributes().build());
         event.put(WHITE_SAINT_EMPEROR.get(), WhiteSaintEmperor.attributes().build());
+        event.put(HAMMER_SNAKE.get(), HammerSnake.attributes().build());
         event.put(INK_PASTA.get(), HumanoidNpcEntity.createAttributes().build());
         event.put(PINKKI.get(), PinkkiEntity.createAttributes().build());
         event.put(GUABA_DRAGON.get(), GuabaDragonEntity.createAttributes().build());
