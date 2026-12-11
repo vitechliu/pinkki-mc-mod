@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul', 'zone_soul', 'forgotten_fragment', 'annual_svip7', 'admin_badge', 'owner_badge')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures')
+        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures', 'zone')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -179,6 +179,7 @@ def player_chapters(pages):
     add('dream-materials', '梦系材料联动', part('compatibility', 'dream-materials'), required_mods=equipment_mods)
     add('galgame-soul', '旮旯之魂', part('galgame', 'galgame-soul'))
     add('demon-soul', '魔人之魂', part('niumo', 'demon-soul'))
+    add('zone-materials', '忘我锭与忘我之魂', part('zone', 'materials'))
     add('sunavalon-soul', '圣天之魂', part('sunseed', 'sunavalon-soul'))
 
     chapter('tools', '道具')
@@ -197,6 +198,7 @@ def player_chapters(pages):
     add('sorrow-tear', '愁神之泪', part('jiaochou-cat', 'sorrow-tear'))
     add('guaba-source', '瓜巴之源', part('white-saint', 'guaba-source'))
     add('guaba-soul', '瓜巴之魂', part('white-saint', 'guaba-soul'))
+    add('zone-travel', '进画与回程', part('zone', 'travel'))
     add('snake-skin', '蛇蛇皮', part('tools', 'snake-skin'))
     add('chuan-zi', '串子', part('yue-tian-han', 'chuan-zi'))
 
@@ -240,6 +242,7 @@ def player_chapters(pages):
     add('niumo-whiskers', '牛魔绸鬓', part('niumo', 'niumo-whiskers'))
 
     add('cat-lover', '爱猫之人', part('jiaochou-cat', 'cat-lover'))
+    add('zone-accessories', '忘我系列粉饰', part('zone', 'accessories'))
     add('counter-bracelet', '反串手镯', part('yue-tian-han', 'counter-bracelet'))
     add('greaves', '圣天之胫', part('sunseed', 'greaves'))
 
@@ -267,6 +270,7 @@ def player_chapters(pages):
     add('white-saint-emperor', '白圣帝君', part('white-saint', 'white-saint-emperor'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))
     add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
+    add('zone-boss', '衔尾蛇与太空酱', part('zone', 'boss'))
     add('hammer-snake', '槌子蛇', part('bosses', 'hammer-snake'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))
     add('specter', 'Specter 交易', part('sunseed', 'specter'))

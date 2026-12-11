@@ -28,6 +28,7 @@ public final class DreamEquipment {
     static final int GALGAME = 4;
     static final int DEMON = 8;
     static final int SUN = 16;
+    static final int ZONE = 32;
     private static final UUID SUN_SPEED = UUID.fromString("15e6f9f5-5614-491b-bc1f-cb610c58aeb1");
     private static final UUID GALGAME_SPEED = UUID.fromString("79596ebc-bc0f-49ad-8c2e-5a064f039c61");
     private static final UUID GALGAME_HEALTH = UUID.fromString("0e2b8b25-5b60-46e0-8e56-db09ca307d56");
@@ -148,6 +149,18 @@ public final class DreamEquipment {
         return false;
     }
 
+    public static boolean zoneWeapon(ItemStack stack) {
+        return isWeapon(stack) && (effects(stack) & ZONE) != 0;
+    }
+
+    public static boolean zoneArmor(net.minecraft.world.entity.LivingEntity wearer) {
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            var stack = wearer.getItemBySlot(slot);
+            if (contributes(stack, slot, Attributes.ARMOR) && (effects(stack) & ZONE) != 0) return true;
+        }
+        return false;
+    }
+
     private static boolean isWeapon(ItemStack stack) {
         return stack.getItem() instanceof ProjectileWeaponItem
             || contributes(stack, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
@@ -200,6 +213,7 @@ public final class DreamEquipment {
             case "nether_dream", "guaba_nether_dream" -> NETHER;
             case "galgame_soul" -> GALGAME;
             case "demon_soul" -> DEMON;
+            case "zone_soul" -> ZONE;
             case "sunavalon_soul" -> SUN;
             default -> 0;
         };

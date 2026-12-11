@@ -15,6 +15,7 @@ public final class PinkkiTriggers {
     public static final PlayerTrigger RING_DESTROYED = action("ring_destroyed");
     public static final PlayerTrigger PLAYED_ARCADE = action("played_arcade");
     public static final PlayerTrigger SUMMONED_BIG_ZHANG = action("summoned_big_zhang");
+    public static final PlayerTrigger SUMMONED_ZONE_OUROBOROS = action("summoned_zone_ouroboros");
     public static final PlayerTrigger HATCHED_DRAGON = action("hatched_dragon");
     public static final PlayerTrigger YUE_TIAN_HAN = action("yue_tian_han");
     public static final PlayerTrigger JIAOCHOU_CAT = action("jiaochou_cat");
@@ -32,6 +33,7 @@ public final class PinkkiTriggers {
         CriteriaTriggers.register(RING_DESTROYED);
         CriteriaTriggers.register(PLAYED_ARCADE);
         CriteriaTriggers.register(SUMMONED_BIG_ZHANG);
+        CriteriaTriggers.register(SUMMONED_ZONE_OUROBOROS);
         CriteriaTriggers.register(HATCHED_DRAGON);
         CriteriaTriggers.register(YUE_TIAN_HAN);
         CriteriaTriggers.register(JIAOCHOU_CAT);

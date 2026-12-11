@@ -81,7 +81,10 @@ public class GuabaDragonEntity extends Monster implements GeoEntity {
             @Override boolean canHit(LivingEntity victim, LivingEntity target) {
                 return !(victim instanceof GuabaDragonEntity) && validVictim(victim);
             }
-            @Override void damage(LivingEntity victim) { victim.hurt(damageSources().inFire(), 2); }
+            @Override void damage(LivingEntity victim) {
+                var fire = new net.minecraft.world.damagesource.DamageSource(damageSources().inFire().typeHolder(), GuabaDragonEntity.this);
+                victim.hurt(fire, getPersistentData().hasUUID("ZoneSummoner") ? 20 : 2);
+            }
         };
         goalSelector.addGoal(1, breath);
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, false) {
@@ -119,6 +122,8 @@ public class GuabaDragonEntity extends Monster implements GeoEntity {
                                    MobSpawnType reason, BlockPos pos, RandomSource random) {
         if (level.getDifficulty() == Difficulty.PEACEFUL) return false;
         if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) return true;
+        if (level.getLevel().dimension() == io.github.vitech.pinkkicore.forge.zone.Zone.LEVEL)
+            return io.github.vitech.pinkkicore.forge.zone.Zone.plainSpawn(type, level, reason, pos, random);
         boolean nether = level.getLevel().dimension() == Level.NETHER && level.getBiome(pos).is(BiomeTags.IS_NETHER);
         boolean badlands = level.getLevel().dimension() == Level.OVERWORLD && level.getBiome(pos).is(BiomeTags.IS_BADLANDS);
         return (nether || badlands) && (nether || Monster.isDarkEnoughToSpawn(level, pos, random))

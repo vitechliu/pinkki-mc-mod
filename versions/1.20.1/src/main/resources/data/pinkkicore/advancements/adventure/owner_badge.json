@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/entered_zone",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:owner_badge"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.owner_badge.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.owner_badge.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:owner_badge"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

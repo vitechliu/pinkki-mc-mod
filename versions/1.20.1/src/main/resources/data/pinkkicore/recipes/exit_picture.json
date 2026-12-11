@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "pinkkicore:snake_skin"
+    }
+  ],
+  "result": {
+    "item": "pinkkicore:exit_picture",
+    "count": 1
+  }
+}

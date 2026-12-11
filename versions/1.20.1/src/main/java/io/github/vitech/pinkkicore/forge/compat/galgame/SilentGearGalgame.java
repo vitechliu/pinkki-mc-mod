@@ -31,7 +31,8 @@ public final class SilentGearGalgame {
             data.remove(PENDING_MATERIALS);
             if (event.getCharge() >= 3 && (event.hasAmmo() || player.getAbilities().instabuild)) {
                 int materials = (DreamEquipment.containsGalgameSoul(event.getBow()) ? 1 : 0)
-                    | (DreamEquipment.containsDemonSoul(event.getBow()) ? 2 : 0);
+                    | (DreamEquipment.containsDemonSoul(event.getBow()) ? 2 : 0)
+                    | (DreamEquipment.zoneWeapon(event.getBow()) ? 4 : 0);
                 if (materials != 0) {
                     data.putLong(PENDING_BOW_SHOT, event.getLevel().getGameTime());
                     data.putByte(PENDING_MATERIALS, (byte) materials);
@@ -57,6 +58,7 @@ public final class SilentGearGalgame {
             data.remove(PENDING_BOW_SHOT);
             int materials = data.getByte(PENDING_MATERIALS);
             data.remove(PENDING_MATERIALS);
+            if ((materials & 4) != 0) io.github.vitech.pinkkicore.forge.zone.ZoneCombat.recordShot(arrow,owner);
             if ((materials & 1) != 0) GalgameProjectiles.record(arrow, owner);
             NiumoCombat.recordWeaponLaunch(arrow, owner, (materials & 2) != 0);
         }

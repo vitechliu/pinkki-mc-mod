@@ -93,6 +93,12 @@ final class CompressorChecks {
         tick(machine);
         check(menu.count() == 0 && bottom.getStackInSlot(0).getCount() == 64, "refill exactly once");
         bottom.extractItem(0, 64, false);
+        var zoneIngot = io.github.vitech.pinkkicore.forge.zone.Zone.INGOT.get();
+        feed(machine, top, zoneIngot, 999);
+        check(menu.count() == 999 && bottom.getStackInSlot(0).isEmpty(), "incomplete Zone Soul");
+        feed(machine, top, zoneIngot, 1);
+        var soul = bottom.extractItem(0, 64, false);
+        check(soul.is(io.github.vitech.pinkkicore.forge.zone.Zone.SOUL.get()) && soul.getCount() == 1, "1000 Zone Ingots yield one Zone Soul");
         feed(machine, top, guaba, 127);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         int dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1)).stream()

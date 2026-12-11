@@ -101,7 +101,8 @@ public final class JiaochouCat extends NamedPathfinderMob {
             }
             hunts.moved(this);
             Entity target = level.getEntity(quarry);
-            if (target instanceof LivingEntity living && living.isAlive() && !living.isRemoved()) {
+            if (target instanceof LivingEntity living && living.isAlive() && !living.isRemoved()
+                    && !io.github.vitech.pinkkicore.forge.zone.ZoneCombat.protectedFromTargeting(living)) {
                 if (!isSprinting()) setSprinting(true);
                 if (getTarget() != living) setTarget(living);
                 if (level.getGameTime() >= nextDistanceCheck) {

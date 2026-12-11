@@ -1,0 +1,11 @@
+{
+  "type": "pinkkicore:guaba_compression",
+  "ingredient": {
+    "item": "pinkkicore:zone_ingot"
+  },
+  "input_count": 1000,
+  "result": {
+    "item": "pinkkicore:zone_soul",
+    "count": 1
+  }
+}

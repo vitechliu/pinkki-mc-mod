@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SIS",
+    "SS "
+  ],
+  "key": {
+    "S": {
+      "item": "pinkkicore:snake_skin"
+    },
+    "I": {
+      "item": "pinkkicore:zone_ingot"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:mysterious_call"
+  }
+}

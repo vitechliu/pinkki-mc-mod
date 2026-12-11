@@ -69,5 +69,23 @@
     "sounds": [
       "pinkkicore:white_saint/frenzy"
     ]
+  },
+  "zone.coil": {
+    "subtitle": "subtitles.pinkkicore.zone.coil",
+    "sounds": [
+      "pinkkicore:zone/coil"
+    ]
+  },
+  "zone.shift": {
+    "subtitle": "subtitles.pinkkicore.zone.shift",
+    "sounds": [
+      "pinkkicore:zone/shift"
+    ]
+  },
+  "zone.howl": {
+    "subtitle": "subtitles.pinkkicore.zone.howl",
+    "sounds": [
+      "pinkkicore:zone/howl"
+    ]
   }
 }

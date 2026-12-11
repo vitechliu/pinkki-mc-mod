@@ -74,7 +74,7 @@ public final class WhiteSaintEmperor extends NamedPathfinderMob implements GeoEn
         double best = 32 * 32;
         for (var mob : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(32), WhiteSaintEmperor::isVictim)) {
             double distance = distanceToSqr(mob);
-            if (mob != this && distance <= best) {
+            if (mob != this && distance <= best && !io.github.vitech.pinkkicore.forge.zone.ZoneCombat.protectedFromTargeting(mob)) {
                 best = distance;
                 nearest = mob;
             }
@@ -163,7 +163,7 @@ public final class WhiteSaintEmperor extends NamedPathfinderMob implements GeoEn
             }
         }
         if (curseTarget != null && phase >= 120 && phase <= 150 && phase % 10 == 0) {
-            if (server.getEntity(curseTarget) instanceof LivingEntity victim && isVictim(victim)) {
+            if (server.getEntity(curseTarget) instanceof LivingEntity victim && isVictim(victim) && !io.github.vitech.pinkkicore.forge.zone.ZoneCombat.protectedFromTargeting(victim)) {
                 int step = (phase - 120) / 10;
                 victim.addEffect(new MobEffectInstance(CURSES[step], 600, 1), this);
                 WhiteSaintSounds.play(this, victim.position(), WhiteSaintSounds.CURSE, 0.82F, 1.16F - step * 0.12F);

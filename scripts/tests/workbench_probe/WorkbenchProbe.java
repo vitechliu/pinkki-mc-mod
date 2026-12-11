@@ -308,6 +308,7 @@ public final class WorkbenchProbe {
             MalissTb11Checks.run(level, player);
             NewEggFoodChecks.run(level, player);
             CompressorChecks.run(level,player);
+            ZoneChecks.run(level);
             ChargingChecks.run(level,player);
             System.out.println("WORKBENCH_PROBE PASS");
         } catch(Throwable error) { error.printStackTrace();System.out.println("WORKBENCH_PROBE FAIL "+error); }

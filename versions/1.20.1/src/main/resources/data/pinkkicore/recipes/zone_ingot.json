@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "SPG",
+    " H "
+  ],
+  "key": {
+    "D": {
+      "item": "pinkkicore:demon_soul"
+    },
+    "S": {
+      "item": "pinkkicore:sunavalon_soul"
+    },
+    "P": {
+      "item": "pinkkicore:pink_singularity"
+    },
+    "G": {
+      "item": "pinkkicore:guaba_soul"
+    },
+    "H": {
+      "item": "pinkkicore:galgame_soul"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:zone_ingot"
+  }
+}

@@ -28,6 +28,8 @@ public final class NiumoSpawns {
 
     public static boolean bullman(EntityType<NiumoMob> type, ServerLevelAccessor level,
                                   MobSpawnType reason, BlockPos pos, RandomSource random) {
+        if (level.getLevel().dimension() == io.github.vitech.pinkkicore.forge.zone.Zone.LEVEL)
+            return io.github.vitech.pinkkicore.forge.zone.Zone.plainSpawn(type, level, reason, pos, random);
         if (reason != MobSpawnType.NATURAL) return reason != MobSpawnType.CHUNK_GENERATION;
         return level.getLevel().isNight() && outdoors(level, pos)
             && net.minecraft.world.entity.monster.Monster.isDarkEnoughToSpawn(level, pos, random)

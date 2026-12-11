@@ -1,0 +1,36 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.6,
+  "downfall": 0,
+  "effects": {
+    "fog_color": 13685980,
+    "sky_color": 14672364,
+    "water_color": 7107998,
+    "water_fog_color": 4409949
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "pinkkicore:hammer_snake",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "pinkkicore:guaba_dragon",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "pinkkicore:bullman",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": []
+}

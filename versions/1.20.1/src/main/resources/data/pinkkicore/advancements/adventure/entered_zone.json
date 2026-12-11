@@ -1,0 +1,22 @@
+{
+  "parent": "pinkkicore:adventure/demon_soul",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:ecole_de_zone"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.entered_zone.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.entered_zone.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "pinkkicore:zone"
+      }
+    }
+  }
+}

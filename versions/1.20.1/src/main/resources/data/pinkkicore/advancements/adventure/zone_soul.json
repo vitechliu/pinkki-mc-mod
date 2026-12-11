@@ -1,0 +1,28 @@
+{
+  "parent": "pinkkicore:adventure/demon_soul",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:zone_soul"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.zone_soul.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.zone_soul.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pinkkicore:zone_soul"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

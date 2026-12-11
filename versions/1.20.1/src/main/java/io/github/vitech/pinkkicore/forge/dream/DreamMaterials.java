@@ -64,6 +64,7 @@ final class DreamMaterials {
         private static final ItemEffect NETHER = ItemEffect.get("pinkkicore_nether_dream");
         private static final ItemEffect GALGAME = ItemEffect.get("pinkkicore_galgame_soul");
 
+        private static final ItemEffect ZONE = ItemEffect.get("pinkkicore_zone_soul");
         private static final ItemEffect DEMON = ItemEffect.get("pinkkicore_demon_soul");
 
         static int effects(ItemStack stack) {
@@ -75,7 +76,7 @@ final class DreamMaterials {
             int galgame = item.getEffectLevel(stack, GALGAME) > 0 ? DreamEquipment.GALGAME : 0;
             int demon = item.getEffectLevel(stack, DEMON) > 0 ? DreamEquipment.DEMON : 0;
             int sun = item.getEffectLevel(stack, SUN) > 0 ? DreamEquipment.SUN : 0;
-            return cloud | nether | galgame | demon | sun;
+            return cloud | nether | galgame | demon | sun | (item.getEffectLevel(stack, ZONE) > 0 ? DreamEquipment.ZONE : 0);
         }
     }
 }

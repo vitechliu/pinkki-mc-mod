@@ -1,0 +1,85 @@
+{
+  "type": "silentgear:standard",
+  "simple": true,
+  "harvest_tier": "minecraft:netherite",
+  "availability": {
+    "tier": 5,
+    "categories": [
+      "metal"
+    ],
+    "visible": true,
+    "gear_blacklist": [],
+    "can_salvage": true
+  },
+  "crafting_items": {
+    "main": {
+      "item": "pinkkicore:zone_soul"
+    }
+  },
+  "name": {
+    "translate": "material.pinkkicore.zone_soul"
+  },
+  "stats": {
+    "main": {
+      "durability": 3600,
+      "armor_durability": 78,
+      "enchantment_value": 15,
+      "rarity": 94,
+      "charging_value": 1,
+      "repair_value": 0.25,
+      "harvest_speed": 24,
+      "melee_damage": 11.0,
+      "attack_speed": 1.1,
+      "ranged_damage": 6,
+      "ranged_speed": 0.2,
+      "projectile_speed": 2.2,
+      "projectile_accuracy": 2.2,
+      "armor": 40,
+      "armor/helmet": 6,
+      "armor/chestplate": 16,
+      "armor/leggings": 12,
+      "armor/boots": 6,
+      "armor_toughness": 20
+    },
+    "rod": {
+      "durability": {
+        "mul2": 0.1
+      },
+      "harvest_speed": {
+        "mul2": 0.3
+      },
+      "attack_speed": {
+        "add": 0.6
+      }
+    }
+  },
+  "model": {
+    "main/all": [
+      {
+        "texture": "silentgear:main_generic_lc",
+        "color": "#BECAFF"
+      }
+    ],
+    "main/fragment": [
+      {
+        "texture": "silentgear:main_generic_lc",
+        "color": "#BECAFF"
+      }
+    ],
+    "rod/all": [
+      {
+        "texture": "silentgear:rod_generic_lc",
+        "color": "#BECAFF"
+      }
+    ],
+    "rod/part": [
+      {
+        "texture": "silentgear:rod",
+        "color": "#BECAFF"
+      }
+    ]
+  },
+  "name_prefix": {
+    "translate": "material.pinkkicore.zone_soul"
+  }
+}

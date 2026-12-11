@@ -66,6 +66,12 @@ export default defineConfig({
         { text: '旮旯', link: '/galgame#galgame' },
         { text: '牛魔', link: '/niumo#niumo' }
       ] },
+      { text: '忘我界', link: '/zone', items: [
+        { text: '进画与回程', link: '/zone#travel' },
+        { text: '衔尾蛇与太空酱', link: '/zone#boss' },
+        { text: '忘我锭与忘我之魂', link: '/zone#materials' },
+        { text: '三种粉饰', link: '/zone#accessories' }
+      ] },
       { text: '生物', items: [
         { text: '墨汁噫麵', link: '/bosses#ink-pasta' },
         { text: '默感瓜巴龙', link: '/silence#silence-dragon' },

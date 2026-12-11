@@ -25,6 +25,7 @@ public final class PinkkiCore {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.register(bus);
+        io.github.vitech.pinkkicore.forge.zone.Zone.register(bus);
         io.github.vitech.pinkkicore.forge.structure.ReviewedStructure.register(bus);
         io.github.vitech.pinkkicore.forge.sunseed.Sunseed.register(bus);
         io.github.vitech.pinkkicore.forge.item.ZaFishLootModifier.register(bus);

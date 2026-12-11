@@ -42,6 +42,9 @@ public final class CuriosIntegration {
             }
         });
         FiveCursesRing.register();
+        registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.ADMIN.get());
+        registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.OWNER.get());
+        registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.VIP.get());
         registerPinkki(io.github.vitech.pinkkicore.forge.sunseed.Sunseed.GREAVES.get());
         registerPinkki(ModItems.FAVORITE_PERSON.get());
         registerPinkki(ModItems.SHATTERED_RAIN.get());

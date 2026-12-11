@@ -1,0 +1,19 @@
+{
+  "parent": "pinkkicore:special/hammer_snake",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:mysterious_call"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.summoned_zone_ouroboros.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.summoned_zone_ouroboros.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:summoned_zone_ouroboros"
+    }
+  }
+}

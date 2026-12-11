@@ -20,16 +20,19 @@ public final class TinkersGalgame {
 
     public static void register(IEventBus bus) {
         var modifiers = ModifierDeferredRegister.create(ModInfo.ID);
-        modifiers.register("galgame_shot", () -> new MaterialShot(false));
-        modifiers.register("demon_shot", () -> new MaterialShot(true));
+        modifiers.register("galgame_shot", () -> new MaterialShot(Kind.GALGAME));
+        modifiers.register("demon_shot", () -> new MaterialShot(Kind.DEMON));
+        modifiers.register("zone_shot", () -> new MaterialShot(Kind.ZONE));
         modifiers.register(bus);
     }
 
-    private static final class MaterialShot extends Modifier implements ProjectileLaunchModifierHook {
-        private final boolean demonSoul;
+    private enum Kind { GALGAME, DEMON, ZONE }
 
-        MaterialShot(boolean demonSoul) {
-            this.demonSoul = demonSoul;
+    private static final class MaterialShot extends Modifier implements ProjectileLaunchModifierHook {
+        private final Kind kind;
+
+        MaterialShot(Kind kind) {
+            this.kind = kind;
         }
 
         @Override
@@ -41,8 +44,9 @@ public final class TinkersGalgame {
         public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                        Projectile projectile, AbstractArrow arrow, ModDataNBT data, boolean primary) {
             if (shooter == null) return;
-            if (!demonSoul) GalgameProjectiles.record(projectile, shooter);
-            NiumoCombat.recordWeaponLaunch(projectile, shooter, demonSoul);
+            if (kind == Kind.ZONE) io.github.vitech.pinkkicore.forge.zone.ZoneCombat.recordShot(projectile,shooter);
+            if (kind == Kind.GALGAME) GalgameProjectiles.record(projectile, shooter);
+            NiumoCombat.recordWeaponLaunch(projectile, shooter, kind == Kind.DEMON);
         }
     }
 }

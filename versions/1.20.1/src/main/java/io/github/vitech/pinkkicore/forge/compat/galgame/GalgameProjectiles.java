@@ -15,6 +15,7 @@ public final class GalgameProjectiles {
 
     public static void record(Projectile projectile, LivingEntity shooter, ItemStack launcher) {
         if (projectile.level().isClientSide) return;
+        if (DreamEquipment.zoneWeapon(launcher)) io.github.vitech.pinkkicore.forge.zone.ZoneCombat.recordShot(projectile,shooter);
         if (DreamEquipment.containsGalgameSoul(launcher)) record(projectile, shooter);
         NiumoCombat.recordWeaponLaunch(projectile, shooter, DreamEquipment.containsDemonSoul(launcher));
     }

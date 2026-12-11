@@ -1,5 +1,5 @@
 {
-  "parent": "pinkkicore:adventure/root",
+  "parent": "pinkkicore:adventure/demon_soul",
   "display": {
     "icon": {
       "item": "pinkkicore:snake_skin"

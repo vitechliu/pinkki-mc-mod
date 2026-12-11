@@ -33,6 +33,7 @@ import static io.github.vitech.pinkkicore.test.GalgameProbe.require;
 
 final class GalgameGearChecks {
     private static final String SOUL = "pinkkicore:galgame_soul";
+    private static final String ZONE = "pinkkicore:zone_soul";
     private static final String SUN = "pinkkicore:sunavalon_soul";
     private static final String DEMON = "pinkkicore:demon_soul";
 
@@ -62,6 +63,7 @@ final class GalgameGearChecks {
             var demonMaterial = net.silentchaos512.gear.gear.material.MaterialManager.get(new ResourceLocation(DEMON));
             require(demonMaterial != null && demonMaterial.getIngredient().test(new ItemStack(ModItems.DEMON_SOUL.get())),
                 "Silent Gear Demon Soul ingredient");
+            zoneEquipment(level, "Silent Gear", gear(ZONE, "sword", types[0], true), gear(ZONE, "chestplate", types[1], false));
             demonMelee(level, "Silent Gear", gear(DEMON, "sword", types[0], true));
             demonArmor(level, "Silent Gear", gear(DEMON, "chestplate", types[1], false));
             String[] ranged = {"bow", "crossbow", "slingshot", "trident"};
@@ -109,6 +111,7 @@ final class GalgameGearChecks {
                 new ItemStack(ModItems.DEMON_SOUL.get()));
             require(demonRecipe != null && demonRecipe.getMaterial().getId().equals(demonId), "Tinkers Demon Soul ingredient");
             plating(level, DEMON, ModItems.DEMON_SOUL.get());
+            zoneEquipment(level, "Tinkers", gear(ZONE, "sword", 3), gear(ZONE, "plate_chestplate", 2));
             demonMelee(level, "Tinkers", gear(DEMON, "sword", 3));
             demonArmor(level, "Tinkers", gear(DEMON, "plate_chestplate", 2));
             shoot(level, "Tinkers longbow", gear(DEMON, "longbow", 3), false, true);
@@ -184,6 +187,11 @@ final class GalgameGearChecks {
             apply(sword, "sword/basic_blade", "basic_blade/pinkkicore_demon_soul");
             apply(sword, "sword/basic_hilt", "basic_hilt/pinkkicore_demon_soul");
             assemble(sword, level);
+            var zoneSword = new ItemStack(item("tetra:modular_sword"));
+            apply(zoneSword, "sword/basic_blade", "basic_blade/pinkkicore_zone_soul");
+            apply(zoneSword, "sword/basic_hilt", "basic_hilt/iron");
+            assemble(zoneSword, level);
+            zoneEquipment(level, "Tetra", zoneSword, ItemStack.EMPTY);
             demonMelee(level, "Tetra", sword);
             bow = new ItemStack(item("tetra:modular_bow"));
             apply(bow, "bow/straight_stave", "straight_stave/pinkkicore_demon_soul");
@@ -253,6 +261,24 @@ final class GalgameGearChecks {
             player.doTick();
         }
         require(!player.hasEffect(effect), host + " removed armor renewed Galgame");
+    }
+
+    private static void zoneEquipment(ServerLevel level, String host, ItemStack weapon, ItemStack armor) {
+        require(DreamEquipment.zoneWeapon(weapon), host + " native Zone Soul weapon");
+        var player = GalgameProbe.player(level);
+        var victim = target(level,true);
+        var trance = io.github.vitech.pinkkicore.forge.zone.Zone.TRANCE.get();
+        player.setItemSlot(EquipmentSlot.MAINHAND, weapon);
+        GalgameProbe.tick(player);
+        player.attack(victim);
+        require(victim.hasEffect(trance) && victim.getEffect(trance).getDuration() == 200, host + " Zone weapon hit");
+        if (!armor.isEmpty()) {
+            var zombie = EntityType.ZOMBIE.create(level);
+            victim.setItemSlot(EquipmentSlot.CHEST, armor);
+            victim.invulnerableTime = 0;
+            require(victim.hurt(level.damageSources().mobAttack(zombie),3) && zombie.hasEffect(trance), host + " Zone armor retaliation");
+        }
+        System.out.println("ZONE_GEAR PASS " + host);
     }
 
     private static void demonMelee(ServerLevel level, String host, ItemStack weapon) {

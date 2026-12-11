@@ -335,6 +335,26 @@ public final class GalgameProbe {
             }
             require(loaded.getEffect(effect) != null && loaded.getEffect(effect).getAmplifier() == 1,
                 "hidden Galgame effect lost its heart level");
+            player = player(level);
+            var zoneSlots = CuriosApi.getCuriosInventory(player).resolve().orElseThrow()
+                .getStacksHandler("pinkki").orElseThrow().getStacks();
+            var vip = new ItemStack(io.github.vitech.pinkkicore.forge.zone.Zone.VIP.get());
+            zoneSlots.setStackInSlot(0,vip);
+            zoneSlots.setStackInSlot(1,vip.copy());
+            zoneSlots.setStackInSlot(2,new ItemStack(io.github.vitech.pinkkicore.forge.zone.Zone.OWNER.get()));
+            zoneSlots.setStackInSlot(3,new ItemStack(io.github.vitech.pinkkicore.forge.zone.Zone.ADMIN.get()));
+            tick(player);
+            near(player.getMaxHealth(),30,"duplicate VIP");
+            near(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),1.2,"administrator");
+            var dragon=ModEntities.GUABA_DRAGON.get().create(level);
+            dragon.hurt(level.damageSources().playerAttack(player), 1);
+            dragon.setTarget(player);
+            require(dragon.getTarget()==null,"owner badge suppresses retaliation target");
+            for (int tick=0; tick<65; tick++) player.tick();
+            float hp=player.getHealth();
+            player.hurt(level.damageSources().mobAttack(dragon),4);
+            near(player.getHealth(),hp-2,"VIP mitigates incidental damage from a mod mob");
+            System.out.println("ZONE_CURIOS PASS duplicate, attributes, retaliation and incidental damage");
             System.out.println("GALGAME_PROBE Curios four slots, immunity, dynamic level, duplicate and save/load");
         }
     }

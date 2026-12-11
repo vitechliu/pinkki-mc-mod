@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "io.github.vitech.pinkkicore.forge.zone.mixin",
+  "mixins": [
+    "ZoneClockMixin",
+    "ZoneLookMixin"
+  ]
+}

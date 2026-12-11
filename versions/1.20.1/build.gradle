@@ -269,7 +269,7 @@ if (project.hasProperty('factionProbe')) {
 }
 
 tasks.named('jar', Jar).configure {
-    manifest.attributes('MixinConfigs': 'pinkkicore.galgame.mixins.json')
+    manifest.attributes('MixinConfigs': 'pinkkicore.galgame.mixins.json,pinkkicore.zone.mixins.json')
 }
 
 

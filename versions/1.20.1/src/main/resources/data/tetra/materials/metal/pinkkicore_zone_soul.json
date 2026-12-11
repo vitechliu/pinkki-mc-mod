@@ -1,0 +1,39 @@
+{
+  "primary": 17.0,
+  "secondary": 5.0,
+  "tertiary": 8.5,
+  "durability": 3600,
+  "integrityCost": 2,
+  "integrityGain": 9,
+  "magicCapacity": 100,
+  "toolLevel": "minecraft:netherite",
+  "toolEfficiency": 24,
+  "requiredTools": {
+    "hammer_dig": "minecraft:diamond"
+  },
+  "key": "pinkkicore_zone_soul",
+  "category": "pinkkicore_zone_soul",
+  "tints": {
+    "glyph": "BECAFF",
+    "texture": "BECAFF"
+  },
+  "textures": [
+    "metal",
+    "default"
+  ],
+  "material": {
+    "items": [
+      "pinkkicore:zone_soul"
+    ],
+    "count": 1
+  },
+  "effects": {
+    "pinkkicore_zone_soul": 1
+  },
+  "features": [
+    "pinkkicore_zone_soul"
+  ],
+  "attributes": {
+    "generic.attack_speed": 0.3
+  }
+}

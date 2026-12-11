@@ -99,6 +99,11 @@ public final class ModEntities {
         bus.addListener(ModEntities::attributes);
         bus.addListener(NiumoSpawns::register);
         bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) ->
+            event.register(HAMMER_SNAKE.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                io.github.vitech.pinkkicore.forge.zone.Zone::plainSpawn,
+                net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));
+        bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) ->
             event.register(YUE_TIAN_HAN.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 net.minecraft.world.entity.monster.Monster::checkMonsterSpawnRules,

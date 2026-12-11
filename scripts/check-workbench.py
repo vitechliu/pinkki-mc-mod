@@ -54,6 +54,7 @@ def main():
         lines.put(None)
     threading.Thread(target=read, daemon=True).start()
     ready = passed = stopped = sent = errors = False
+    auth_key_unavailable = False
     deadline = time.monotonic() + 240
     try:
         with (run / 'console.log').open('w') as log:
@@ -69,7 +70,11 @@ def main():
                 ready |= 'Done (' in line
                 passed |= 'WORKBENCH_PROBE PASS' in line
                 stopped |= 'Stopping server' in line
-                errors |= '/ERROR]' in line or 'WORKBENCH_PROBE FAIL' in line
+                auth_failure = ('Yggdrasil Key Fetcher/ERROR]' in line
+                                and '[mojang/YggdrasilServicesKeyInfo]' in line
+                                and 'Failed to request yggdrasil public key' in line)
+                auth_key_unavailable |= auth_failure
+                errors |= ('/ERROR]' in line and not auth_failure) or 'WORKBENCH_PROBE FAIL' in line
                 if 'WORKBENCH' in line:
                     print(line.strip(), flush=True)
                 if (passed or 'WORKBENCH_PROBE FAIL' in line) and not sent:
@@ -80,7 +85,7 @@ def main():
                 raise TimeoutError(f'测试超时，日志：{run / "console.log"}')
         code = process.wait(timeout=30)
         result = dict(passed=code == 0 and ready and passed and stopped and not errors,
-            exit_code=code, ready=ready, probe_pass=passed, stopped=stopped, errors=errors,
+            exit_code=code, ready=ready, probe_pass=passed, stopped=stopped, errors=errors, auth_key_unavailable=auth_key_unavailable,
             geckolib=gecko.name, extra_mods=[path.name for path in args.extra_mod], artifact_sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())
         (run / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps(result), run.relative_to(ROOT))
