@@ -19,4 +19,15 @@
 
 使用安装 GeckoLib 插件的 Blockbench 打开[衔尾蛇](zone_ouroboros.bbmodel)或[太空酱](space_chan.bbmodel)。正面朝负 Z，16 个模型单位为一格。太空酱有待机、逃跑和转阶段三个动作。
 
-运行 `python3 designs/zone-series/generate.py` 重新生成工程、几何、动画、贴图和离线审阅页，需要 Pillow。蛇体造型与动作参数在 [serpent.py](serpent.py)。十个战斗音效的源采样和授权见[声音素材](sound-sources/README.md)。安装 NumPy 和 SoundFile 0.13+，执行 `python3 designs/zone-series/generate-sounds.py` 重建。
+运行 `python3 designs/zone-series/generate.py` 重新生成工程、几何、动画、贴图和离线审阅页，需要 Pillow。蛇体造型与动作参数在 [serpent.py](serpent.py)。
+
+战斗音效使用 FFmpeg、NumPy 和 SoundFile 0.13+ 导入。执行 `python3 designs/zone-series/generate-sounds.py` 并附下列参数，可以单独更换某一组声音。
+
+| 参数 | 原始音频 | 用途 |
+| --- | --- | --- |
+| `--transition` | Banks4_785.mp3 | 蜕甲与落地 |
+| `--rush` | Banks4_743.mp3 | 蓄势与突进 |
+| `--howl` | Banks4_735.mp3 | 长啸 |
+| `--blades` | Banks4_290.mp3 | 六刃旋转与召龙 |
+| `--bolt` | Banks4_238.mp3 | 发射与命中，按第二次重音在 2.29 秒切分。三发各自播放。 |
+| `--mend` | Banks4_21.mp3 | 治愈生效时播放整段 |
