@@ -87,5 +87,47 @@
     "sounds": [
       "pinkkicore:zone/howl"
     ]
+  },
+  "zone.lunge": {
+    "subtitle": "subtitles.pinkkicore.zone.lunge",
+    "sounds": [
+      "pinkkicore:zone/lunge"
+    ]
+  },
+  "zone.shatter": {
+    "subtitle": "subtitles.pinkkicore.zone.shatter",
+    "sounds": [
+      "pinkkicore:zone/shatter"
+    ]
+  },
+  "zone.whirl": {
+    "subtitle": "subtitles.pinkkicore.zone.whirl",
+    "sounds": [
+      "pinkkicore:zone/whirl"
+    ]
+  },
+  "zone.cast": {
+    "subtitle": "subtitles.pinkkicore.zone.cast",
+    "sounds": [
+      "pinkkicore:zone/cast"
+    ]
+  },
+  "zone.mend": {
+    "subtitle": "subtitles.pinkkicore.zone.mend",
+    "sounds": [
+      "pinkkicore:zone/mend"
+    ]
+  },
+  "zone.bolt": {
+    "subtitle": "subtitles.pinkkicore.zone.bolt",
+    "sounds": [
+      "pinkkicore:zone/bolt"
+    ]
+  },
+  "zone.impact": {
+    "subtitle": "subtitles.pinkkicore.zone.impact",
+    "sounds": [
+      "pinkkicore:zone/impact"
+    ]
   }
 }

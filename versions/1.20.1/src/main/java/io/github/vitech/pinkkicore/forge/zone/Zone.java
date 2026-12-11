@@ -31,8 +31,9 @@ public final class Zone {
         DeferredRegister.create(Registries.PAINTING_VARIANT, ModInfo.ID);
     private static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS =
         DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ModInfo.ID);
-    static final RegistryObject<net.minecraft.sounds.SoundEvent> COIL = sound("coil"), SHIFT = sound("shift"),
-                                                                 HOWL = sound("howl");
+    static final RegistryObject<net.minecraft.sounds.SoundEvent> COIL = sound("coil"), LUNGE = sound("lunge"),
+        SHIFT = sound("shift"), SHATTER = sound("shatter"), WHIRL = sound("whirl"), CAST = sound("cast"),
+        MEND = sound("mend"), HOWL = sound("howl"), BOLT_LAUNCH = sound("bolt"), BOLT_IMPACT = sound("impact");
 
     private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
         String path = "zone." + name;

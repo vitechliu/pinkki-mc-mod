@@ -26,7 +26,7 @@ public final class ZoneBolt extends Entity {
         bolt.setPos(boss.getEyePosition().add(boss.getLookAngle().multiply(3, 0, 3)));
         bolt.setDeltaMovement(player.getEyePosition().subtract(bolt.position()).normalize().scale(1.15));
         level.addFreshEntity(bolt);
-        level.playSound(null, boss.blockPosition(), SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE, 2, 0.8f);
+        level.playSound(null, boss.blockPosition(), Zone.BOLT_LAUNCH.get(), SoundSource.HOSTILE, 2, 1);
     }
     @Override
     public void tick() {
@@ -65,7 +65,7 @@ public final class ZoneBolt extends Entity {
             new DustParticleOptions(new Vector3f(1, 0.13f, 0.62f), 2), getX(), getY(), getZ(), 12, 0.15, 0.15, 0.15, 0);
         if (impact != null || wall.getType() != HitResult.Type.MISS) {
             level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 5, 1, 1, 1, 0);
-            level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.6f);
+            level.playSound(null, blockPosition(), Zone.BOLT_IMPACT.get(), SoundSource.HOSTILE, 1.2f, 1);
             for (var p : level.players())
                 if (p.isAlive() && !p.isSpectator() && !p.isCreative() && distanceToSqr(p) <= 16) {
                     var attacker = level.getEntity(shooter);

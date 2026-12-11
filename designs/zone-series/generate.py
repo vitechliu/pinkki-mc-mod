@@ -131,6 +131,22 @@ def export(name, bones, animations):
     return dict(geometry=geometry, animations=animations, texture=source)
 
 
+def forgotten_fragment():
+    # A periodic mineral grain lets adjacent faces meet without a dark tile border.
+    grain = random.Random(859)
+    tile = Image.new('RGB', (16, 16))
+    palette = ['#d8e7e0', '#e2eee4', '#eaf1e5', '#f3f4e8', '#faf7e9']
+    for y in range(16):
+        for x in range(16):
+            band = math.sin(math.tau * (x + 2*y) / 16 + 1.1 * math.sin(math.tau * y / 16))
+            index = round(2 + 1.35 * band + grain.uniform(-0.65, 0.65))
+            tile.putpixel((x, y), tuple(bytes.fromhex(palette[index][1:])))
+    draw = ImageDraw.Draw(tile)
+    draw.line([(2, 11), (4, 10), (5, 10), (7, 8)], fill='#cbddd2')
+    draw.line([(3, 11), (5, 11), (7, 9)], fill='#fdfbeb')
+    return tile
+
+
 def icons():
     target=ART/'textures'
     tile=Image.new('RGBA',(16,16))
@@ -155,12 +171,7 @@ def icons():
             sheet.paste(frame,(0,16*k))
         sheet.save(target/(path+'.png'));write(target/(path+'.png.mcmeta'),{'animation':{'frames':[{'index':0,'time':86},1,2,1,0,2],'frametime':2}})
         base.save(WIKI/(path.split('/')[-1]+'.png'))
-    fragment=Image.new('RGB',(16,16));draw=ImageDraw.Draw(fragment)
-    for y in range(16):
-        for x in range(16):
-            edge=min(x,y,15-x,15-y);c=[95,150,115,177][min(edge,3)]+rng.randint(-12,14)
-            draw.point((x,y),fill=(c,c,c))
-    draw.line([(2,11),(5,9),(4,7),(8,5),(10,2)],fill='#818181')
+    fragment = forgotten_fragment()
     fragment.save(target/'block/forgotten_fragment.png');fragment.save(WIKI/'forgotten_fragment.png')
     picture_source = REF / '忘我画派卡图.png'
     if not picture_source.is_file():

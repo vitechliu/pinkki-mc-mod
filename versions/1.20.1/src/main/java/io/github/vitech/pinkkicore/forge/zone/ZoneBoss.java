@@ -115,7 +115,7 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
             pose("shift");
             getNavigation().stop();
             setDeltaMovement(Vec3.ZERO);
-            pulse(level, ParticleTypes.REVERSE_PORTAL, 100, SoundEvents.BEACON_DEACTIVATE, 0.55f);
+            pulse(level, ParticleTypes.REVERSE_PORTAL, 100, Zone.SHIFT.get(), 1);
             return true;
         }
         entityData.set(PHASE, phase() + 1);
@@ -127,7 +127,7 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
         setDeltaMovement(Vec3.ZERO);
         updateHealth();
         ZoneFight.get(level).track(this);
-        pulse(level, ParticleTypes.REVERSE_PORTAL, 160, Zone.SHIFT.get(), 0.7f);
+        pulse(level, ParticleTypes.REVERSE_PORTAL, 160, Zone.SHIFT.get(), 1);
         return true;
     }
     private void revealSpaceChan(ServerLevel level) {
@@ -147,7 +147,7 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
             locked = 1;
             return;
         }
-        pulse(level, ParticleTypes.EXPLOSION_EMITTER, 3, SoundEvents.ENDER_DRAGON_DEATH, 1);
+        pulse(level, ParticleTypes.EXPLOSION_EMITTER, 3, Zone.SHATTER.get(), 1);
         ZoneFight.get(level).track(next);
         discard();
     }
@@ -241,9 +241,9 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
             return;
         }
         if (elapsed == 0)
-            playSound(Zone.COIL.get(), 1.7f, 0.55f);
+            playSound(Zone.COIL.get(), 1.7f, 1);
         if (elapsed == 25)
-            playSound(SoundEvents.ENDER_DRAGON_FLAP, 2.6f, 0.65f);
+            playSound(Zone.LUNGE.get(), 2.0f, 1);
         if (elapsed < 25) {
             pose("coil");
             aim = target.position().subtract(position()).multiply(1, 0, 1).normalize();
@@ -272,8 +272,10 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
     private void summonCycle(ServerLevel level) {
         elapsed++;
         pose(elapsed < 200 ? "cast" : "release");
+        if (elapsed == 178)
+            playSound(Zone.WHIRL.get(), 1.8f, 1);
         if (elapsed == 200) {
-            pulse(level, ParticleTypes.PORTAL, 90, SoundEvents.EVOKER_CAST_SPELL, 0.65f);
+            pulse(level, ParticleTypes.PORTAL, 90, Zone.CAST.get(), 1);
             for (int i = 0; i < 3 * Math.max(1, attackers.size()); i++) {
                 var dragon = ModEntities.GUABA_DRAGON.get().create(level);
                 if (dragon == null)
@@ -300,7 +302,7 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
         if (++elapsed >= 40) {
             pool += (maxPool() - pool) * 0.1f;
             updateHealth();
-            pulse(level, ParticleTypes.HAPPY_VILLAGER, 30, SoundEvents.BEACON_ACTIVATE, 0.65f);
+            pulse(level, ParticleTypes.HAPPY_VILLAGER, 30, Zone.MEND.get(), 1);
             action = elapsed = 0;
         }
     }
@@ -314,7 +316,7 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
         } else if (action == 1) {
             pose("howl");
             if (elapsed++ == 20) {
-                pulse(level, ParticleTypes.SONIC_BOOM, 8, Zone.HOWL.get(), 0.8f);
+                pulse(level, ParticleTypes.SONIC_BOOM, 8, Zone.HOWL.get(), 1);
                 for (var p : level.players())
                     if (!p.isCreative() && !p.isSpectator() && distanceToSqr(p) <= 225) {
                         p.hurt(damageSources().mobAttack(this), 40);
