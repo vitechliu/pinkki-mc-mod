@@ -455,5 +455,16 @@
   "modifier.pinkkicore.zone_shot.description": "Inflicts Trance on a damaging hit.",
   "subtitles.pinkkicore.zone.coil": "Ouroboros coils",
   "subtitles.pinkkicore.zone.shift": "Ouroboros transforms",
-  "subtitles.pinkkicore.zone.howl": "Ouroboros howls"
+  "subtitles.pinkkicore.zone.howl": "Ouroboros howls",
+  "item.pinkkicore.garrison_terminal": "Garrison Terminal",
+  "item.pinkkicore.precision_covenant": "Precision Covenant",
+  "item.pinkkicore.swiftness_covenant": "Swiftness Covenant",
+  "item.pinkkicore.arcane_covenant": "Arcane Covenant",
+  "item.pinkkicore.dexterity_covenant": "Dexterity Covenant",
+  "item.pinkkicore.foresight_covenant": "Foresight Covenant",
+  "item.pinkkicore.miracle_covenant": "Miracle Covenant",
+  "item.pinkkicore.fortitude_covenant": "Fortitude Covenant",
+  "item.pinkkicore.convergence_covenant": "Convergence Covenant",
+  "key.pinkkicore.garrison_terminal": "Open Garrison Terminal",
+  "message.pinkkicore.terminal_missing": "Equip a Garrison Terminal first"
 }

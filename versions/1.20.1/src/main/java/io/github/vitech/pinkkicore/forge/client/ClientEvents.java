@@ -21,8 +21,12 @@ public final class ClientEvents {
     @SubscribeEvent public static void onSoundLoad(net.minecraftforge.client.event.sound.SoundEngineLoadEvent event) {
         SilenceFieldAudio.onEngineLoad(event.getEngine());
     }
+    @SubscribeEvent public static void registerKeys(net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
+        event.register(TerminalKey.OPEN);
+    }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            MenuScreens.register(io.github.vitech.pinkkicore.forge.garrison.GarrisonContent.MENU.get(), TerminalScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.MENU.get(), NiumoTableScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.MENU.get(), CompressorScreen::new);
             MenuScreens.register(WorkbenchContent.MENU.get(), GuabaWorkbenchScreen::new);

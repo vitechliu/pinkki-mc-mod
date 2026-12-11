@@ -24,6 +24,7 @@ def main():
     modes.add_argument('--white-saint', action='store_true', help='Check the Little White and White Saint Emperor encounter')
     modes.add_argument('--rain-and-claw', action='store_true', help='Only check Shattered Rain and Zhaoba')
     modes.add_argument('--check-restart', action='store_true', help='Save a wounded pursuit cat and verify it on a second server boot')
+    modes.add_argument('--garrison', action='store_true', help='Check garrison terminals and reload their saved stacks')
     args = parser.parse_args()
     library_root = ROOT / '.local/package-test/1.20.1'
     eula = library_root / 'eula.txt'
@@ -54,13 +55,17 @@ def main():
         phase = 'hammer-snake'
     elif args.rain_and_claw:
         phase = 'rain-and-claw'
+    if args.garrison:
+        phase = 'garrison'
     boot(run, artifact, gecko, args.extra_mod, phase)
+    if args.garrison:
+        boot(run, artifact, gecko, args.extra_mod, 'garrison-restore')
     if args.check_restart:
         boot(run, artifact, gecko, args.extra_mod, 'restore')
 
 
 def boot(run, artifact, gecko, extra_mods, phase):
-    log_path = run / ('restart-console.log' if phase == 'restore' else 'console.log')
+    log_path = run / ('restart-console.log' if phase.endswith('restore') else 'console.log')
     java = ROOT / '.local/jdk-17/Contents/Home/bin/java'
     forge_args = run / 'libraries/net/minecraftforge/forge/1.20.1-47.4.28/unix_args.txt'
     process = subprocess.Popen([str(java), '-Xms256M', '-Xmx1536M', '-Djava.awt.headless=true',
@@ -102,7 +107,7 @@ def boot(run, artifact, gecko, extra_mods, phase):
         result = dict(passed=code == 0 and ready and passed and stopped and not errors,
             exit_code=code, ready=ready, probe_pass=passed, stopped=stopped, errors=errors,
             geckolib=gecko.name, extra_mods=[path.name for path in extra_mods], artifact_sha256=hashlib.sha256((run / "mods" / artifact.name).read_bytes()).hexdigest())
-        (run / ('restart-result.json' if phase == 'restore' else 'result.json')).write_text(json.dumps(result, indent=2) + '\n')
+        (run / ('restart-result.json' if phase.endswith('restore') else 'result.json')).write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps(result), run.relative_to(ROOT))
         if not result['passed']:
             raise SystemExit(1)

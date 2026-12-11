@@ -9,6 +9,8 @@ import io.github.vitech.pinkkicore.forge.galgame.GalgameEffect;
 import io.github.vitech.pinkkicore.forge.entity.ThrownGlassShard;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import io.github.vitech.pinkkicore.forge.garrison.Covenant;
+import io.github.vitech.pinkkicore.forge.garrison.GarrisonContent;
 import java.util.ArrayList;
 import java.util.UUID;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,6 +40,22 @@ public final class CuriosIntegration {
                 Multimap<Attribute, AttributeModifier> modifiers = HashMultimap.create();
                 modifiers.put(Attributes.ARMOR, new AttributeModifier(uuid, "Pink blessing armor", 2, AttributeModifier.Operation.ADDITION));
                 modifiers.put(Attributes.MAX_HEALTH, new AttributeModifier(uuid, "Pink blessing health", 2, AttributeModifier.Operation.ADDITION));
+                return modifiers;
+            }
+        });
+        CuriosApi.registerCurio(GarrisonContent.TERMINAL.get(), new ICurioItem() {
+            @Override public boolean canEquip(SlotContext context, ItemStack stack) {
+                return GalgameAccessories.SLOT.equals(context.identifier()) && !context.cosmetic()
+                    && equippedTerminal(context.entity()).isEmpty();
+            }
+
+            @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext context, UUID uuid, ItemStack stack) {
+                Multimap<Attribute, AttributeModifier> modifiers = HashMultimap.create();
+                if (GalgameAccessories.SLOT.equals(context.identifier()) && !context.cosmetic()) {
+                    terminalModifier(modifiers, Attributes.MOVEMENT_SPEED, uuid, Covenant.SWIFTNESS, stack, 1000, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                    terminalModifier(modifiers, Attributes.ATTACK_SPEED, uuid, Covenant.DEXTERITY, stack, 1000, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                    terminalModifier(modifiers, Attributes.ARMOR, uuid, Covenant.FORTITUDE, stack, 30, AttributeModifier.Operation.ADDITION);
+                }
                 return modifiers;
             }
         });
@@ -91,6 +109,24 @@ public final class CuriosIntegration {
             double angle = player.getRandom().nextDouble() * 2 * Math.PI;
             player.serverLevel().addFreshEntity(new ThrownGlassShard(player.level(), player, angle));
         }
+    }
+
+    private static void terminalModifier(Multimap<Attribute, AttributeModifier> modifiers, Attribute attribute,
+                                         UUID uuid, Covenant covenant, ItemStack stack, int divisor, AttributeModifier.Operation operation) {
+        int layers = covenant.layers(stack);
+        if (layers > 0) modifiers.put(attribute, new AttributeModifier(uuid, "Garrison " + covenant.id, (double) layers / divisor, operation));
+    }
+
+    public static ItemStack equippedTerminal(LivingEntity entity) {
+        var inventory = CuriosApi.getCuriosInventory(entity).resolve();
+        var slot = inventory.flatMap(handler -> handler.getStacksHandler(GalgameAccessories.SLOT));
+        if (slot.isEmpty()) return ItemStack.EMPTY;
+        var stacks = slot.get().getStacks();
+        for (int i = 0; i < stacks.getSlots(); i++) {
+            var stack = stacks.getStackInSlot(i);
+            if (stack.is(GarrisonContent.TERMINAL.get())) return stack;
+        }
+        return ItemStack.EMPTY;
     }
 
     public static boolean wearingPinkki(LivingEntity entity, Item item) {

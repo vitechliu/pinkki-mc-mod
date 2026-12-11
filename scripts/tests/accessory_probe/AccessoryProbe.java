@@ -30,6 +30,13 @@ public final class AccessoryProbe {
     private void started(ServerStartedEvent event) {
         try {
             var level = event.getServer().overworld();
+            String phase = System.getProperty("pinkki.catProbe", "");
+            if (phase.equals("garrison") || phase.equals("garrison-restore")) {
+                if (phase.equals("garrison")) GarrisonChecks.run(level);
+                else GarrisonChecks.restore(level);
+                System.out.println("ACCESSORY_PROBE PASS");
+                return;
+            }
             if ("restore".equals(System.getProperty("pinkki.catProbe"))) {
                 CatPursuitChecks.verifyRestart(level);
                 return;

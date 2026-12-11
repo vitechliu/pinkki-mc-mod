@@ -455,5 +455,16 @@
   "modifier.pinkkicore.zone_shot.description": "实际命中后使目标陷入忘我。",
   "subtitles.pinkkicore.zone.coil": "衔尾蛇收紧鳞环",
   "subtitles.pinkkicore.zone.shift": "衔尾蛇蜕变",
-  "subtitles.pinkkicore.zone.howl": "衔尾蛇长啸"
+  "subtitles.pinkkicore.zone.howl": "衔尾蛇长啸",
+  "item.pinkkicore.garrison_terminal": "卫戍终端",
+  "item.pinkkicore.precision_covenant": "精准盟约",
+  "item.pinkkicore.swiftness_covenant": "迅捷盟约",
+  "item.pinkkicore.arcane_covenant": "奥术盟约",
+  "item.pinkkicore.dexterity_covenant": "灵巧盟约",
+  "item.pinkkicore.foresight_covenant": "远见盟约",
+  "item.pinkkicore.miracle_covenant": "奇迹盟约",
+  "item.pinkkicore.fortitude_covenant": "坚守盟约",
+  "item.pinkkicore.convergence_covenant": "聚合盟约",
+  "key.pinkkicore.garrison_terminal": "打开卫戍终端",
+  "message.pinkkicore.terminal_missing": "请装备卫戍终端后使用"
 }

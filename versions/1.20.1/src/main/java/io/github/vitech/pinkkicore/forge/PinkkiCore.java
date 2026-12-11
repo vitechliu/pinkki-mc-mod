@@ -33,6 +33,7 @@ public final class PinkkiCore {
         io.github.vitech.pinkkicore.forge.compressor.CompressorContent.register(bus);
         io.github.vitech.pinkkicore.forge.juicer.InkJuicer.register(bus);
         ModItems.register(bus);
+        io.github.vitech.pinkkicore.forge.garrison.GarrisonContent.register(bus);
         GuabaBedBlock.register(bus);
         GalgameBlocks.register(bus);
         io.github.vitech.pinkkicore.forge.ore.PinkOreContent.register(bus);

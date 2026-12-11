@@ -29,7 +29,7 @@ def read_pages(root, minecraft_version, primary):
     pages = {}
     sources = (*LEGACY_PAGES, *ITEM_DETAIL_PAGES)
     if primary:
-        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures', 'zone')
+        sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures', 'zone', 'garrison-terminal')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
@@ -243,6 +243,7 @@ def player_chapters(pages):
 
     add('cat-lover', '爱猫之人', part('jiaochou-cat', 'cat-lover'))
     add('zone-accessories', '忘我系列粉饰', part('zone', 'accessories'))
+    add('garrison-terminal', '卫戍终端与盟约', part('garrison-terminal', 'garrison-terminal'))
     add('counter-bracelet', '反串手镯', part('yue-tian-han', 'counter-bracelet'))
     add('greaves', '圣天之胫', part('sunseed', 'greaves'))
 

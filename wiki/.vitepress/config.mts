@@ -56,6 +56,7 @@ export default defineConfig({
         { text: '饰品', link: '/equipment#guaba-hood' },
         { text: '伍咒之戒', link: '/equipment#ring-of-five-curses' },
         { text: '爱猫之人', link: '/jiaochou-cat#cat-lover' },
+        { text: '卫戍终端与盟约', link: '/garrison-terminal' },
         { text: '反串手镯', link: '/yue-tian-han#counter-bracelet' },
         { text: '粉饰', link: '/galgame#favorite-person' },
         { text: '牛魔饰品', link: '/niumo#niumo-helmet' }

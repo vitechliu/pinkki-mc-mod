@@ -27,7 +27,7 @@ class GuideContentTest(unittest.TestCase):
             self.assertEqual([b['type'] for b in work_blocks if b.get('id') == f'pinkkicore:{name}'],
                              ['item', 'recipe'])
         self.assertEqual([b['toc'] for b in entries['creatures']['blocks'] if 'toc' in b][:6], ['墨汁噫麵', '张小弟与张哥', '牛人', '又菜又爱玩', '瓜巴龙与变种', '粉红妹'])
-        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '饰品', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '反串手镯', '圣天之胫'])
+        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '饰品', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '卫戍终端与盟约', '反串手镯', '圣天之胫'])
         self.assertEqual(
             {id for id in recipe_ids(entries['work-blocks']) if id.startswith('pinkkicore:niumo_table/')},
             {f'pinkkicore:niumo_table/{name}' for name in ('splash_potion', 'niumo', 'raw_beef', 'steak', 'enchanted_apple', 'demon_soul')})
