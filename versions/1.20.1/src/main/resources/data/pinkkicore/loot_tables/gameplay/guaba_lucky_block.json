@@ -1,4 +1,14 @@
 {
   "type": "minecraft:chest",
-  "pools": []
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "pinkki_core:rewards/pinkki_loot_1"
+        }
+      ]
+    }
+  ]
 }

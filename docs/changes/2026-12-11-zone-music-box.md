@@ -25,6 +25,10 @@
 - `./scripts/mod.sh 1.20.1 build workbenchProbeJar -PworkbenchProbe --offline` 与 `python3 scripts/verify-artifact.py 1.20.1` 均通过。开发服务端以回环地址和 `--nogui` 启动、就绪并正常停服，见 `.local/ktv-check/smoke.log`。
 - 完整部署回执 `.local/hmcl/deployments/20261211-191431-489467/receipt.json` 为 `installed`。clean、compat 安装件与发行 JAR 的 SHA256 同为 `815298e72f53c1e25d660c087228f4dae2b8a03f6746e3772c32e83598c7b8cd`。热同步覆盖两个实例及四个测试世界，见 `.local/hmcl/hot-sync/20261211-191412-828373/`。已核对两个覆盖包的歌曲和歌词均与安装件一致，以及玩家 Wiki 和发行手册均未披露彩蛋。
 
+## 创造栏检索修复
+
+补上“功能方块”分页的物品注册，使音符盒可在该分页和创造栏搜索中找到。玩家手册与 Wiki 继续省略彩蛋。回归探针使用当前世界特性重建创造栏，检查两个入口的实际物品列表。1.20.1 构建、发行校验与独立服务端探针均通过，见 `.local/workbench-tests/1796988381246282000/result.json`。
+
 ## 按需移植
 
 | 目标 | 状态 | 适配注意 |

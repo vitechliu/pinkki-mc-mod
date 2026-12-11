@@ -9,11 +9,13 @@ import io.github.vitech.pinkkicore.forge.zone.Zone;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -36,6 +38,11 @@ final class MusicBoxChecks {
     }
 
     static void run(ServerLevel level, Player player) {
+        CreativeModeTabs.tryRebuildTabContents(level.enabledFeatures(), false, level.registryAccess());
+        var functional = BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(CreativeModeTabs.FUNCTIONAL_BLOCKS);
+        var search = BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(CreativeModeTabs.SEARCH);
+        check(functional.getDisplayItems().stream().anyMatch(s -> s.is(MusicBoxBlock.ITEM.get())), "music box in functional blocks");
+        check(search.getDisplayItems().stream().anyMatch(s -> s.is(MusicBoxBlock.ITEM.get())), "music box in creative search");
         var grid = new TransientCraftingContainer(new CraftingMenu(0, player.getInventory()), 3, 3);
         for (int i = 0; i < 9; i++) grid.setItem(i, new ItemStack(i == 4 ? Items.NOTE_BLOCK : Zone.INGOT.get()));
         var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();

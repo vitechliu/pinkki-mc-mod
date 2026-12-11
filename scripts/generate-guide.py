@@ -282,6 +282,7 @@ def player_chapters(pages):
     add('plains', '平原与草甸', part('structures', 'plains'))
     add('shore', '山林与水岸', part('structures', 'shore'))
     add('cave', '地下洞穴', part('structures', 'cave'))
+    add('rewards', '探索奖励', part('structures', 'rewards'))
 
     for entry in entries:
         for block in entry['blocks']:

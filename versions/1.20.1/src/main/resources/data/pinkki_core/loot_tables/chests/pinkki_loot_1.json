@@ -1,4 +1,18 @@
 {
   "type": "minecraft:chest",
-  "pools": []
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 7
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "pinkki_core:rewards/pinkki_loot_1"
+        }
+      ]
+    }
+  ]
 }
