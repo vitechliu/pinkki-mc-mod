@@ -1,0 +1,36 @@
+package io.github.vitech.pinkkicore.forge.item;
+
+import io.github.vitech.pinkkicore.forge.entity.ThrownMalissTb11;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+public final class MalissTb11Item extends Item {
+    public MalissTb11Item() {
+        super(new Properties().stacksTo(16));
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player instanceof ServerPlayer thrower) {
+            var card = new ThrownMalissTb11(level, thrower);
+            card.setItem(stack);
+            card.shootFromRotation(thrower, thrower.getXRot(), thrower.getYRot(), 0F, 1.5F, 1F);
+            if (!level.addFreshEntity(card)) return InteractionResultHolder.fail(stack);
+
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW,
+                SoundSource.PLAYERS, 0.5F, 0.4F / (level.random.nextFloat() * 0.4F + 0.8F));
+            player.awardStat(Stats.ITEM_USED.get(this));
+            if (!player.getAbilities().instabuild) stack.shrink(1);
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+}

@@ -305,6 +305,8 @@ public final class WorkbenchProbe {
                 && machine.inventory.getStackInSlot(0).isEmpty() && machine.inventory.getStackInSlot(1).isEmpty(),
                 "Guaba fish batch or costs");
             ZaFishChecks.run(level);
+            MalissTb11Checks.run(level, player);
+            NewEggFoodChecks.run(level, player);
             CompressorChecks.run(level,player);
             ChargingChecks.run(level,player);
             System.out.println("WORKBENCH_PROBE PASS");

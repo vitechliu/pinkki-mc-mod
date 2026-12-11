@@ -50,6 +50,8 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.LITTLE_ZHANG.get(), ZhangRenderer::new);
         event.registerEntityRenderer(ModEntities.BIG_ZHANG.get(), ZhangRenderer::new);
         event.registerEntityRenderer(ModEntities.GLASS_SHARD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.NEW_EGG.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.MALISS_TB_11.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.GUABA_ZA_FISH.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.BINGWA.get(), BingwaRenderer::new);
         event.registerEntityRenderer(ModEntities.GUABA_DRAGON.get(), GuabaDragonRenderer::new);

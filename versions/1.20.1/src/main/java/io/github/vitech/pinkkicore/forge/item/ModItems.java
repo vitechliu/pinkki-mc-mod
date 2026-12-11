@@ -40,6 +40,12 @@ public final class ModItems {
     public static final RegistryObject<Item> COOKED_ZA_FISH = ITEMS.register("cooked_za_fish", () ->
         new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(4).saturationMod(0.8F).build())));
+    public static final RegistryObject<Item> NEW_EGG = ITEMS.register("new_egg", NewEggItem::new);
+    public static final RegistryObject<Item> XINGKE_SAUCE = ITEMS.register("xingke_sauce", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> XINGKE_SAUCE_BREAD = ITEMS.register("xingke_sauce_bread", () ->
+        new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
+            .nutrition(4).saturationMod(1.0F).build())));
+    public static final RegistryObject<Item> MALISS_TB_11 = ITEMS.register("maliss_tb_11", MalissTb11Item::new);
     public static final RegistryObject<Item> GUABA_ZA_FISH = ITEMS.register("guaba_za_fish", GuabaZaFishItem::new);
     public static final RegistryObject<Item> GUABA = ITEMS.register("guaba", GuabaItem::new);
     public static final RegistryObject<Item> THUNDER_GUABA = ITEMS.register("thunder_guaba",
@@ -149,6 +155,7 @@ public final class ModItems {
             event.accept(PET_GUABA_DRAGON_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(XINGKE_SAUCE_BREAD);
             event.accept(ZA_FISH);
             event.accept(COOKED_ZA_FISH);
         }
@@ -157,6 +164,8 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(GUABA_SOUL);
             event.accept(PINK_SINGULARITY);
+            event.accept(NEW_EGG);
+            event.accept(XINGKE_SAUCE);
             event.accept(GLASS_SHARDS);
             event.accept(RAINWATER);
             event.accept(SNAKE_SKIN);
@@ -178,6 +187,7 @@ public final class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(SHATTERED_RAIN);
+            event.accept(MALISS_TB_11);
             event.accept(GUABA_ZA_FISH);
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(FAVORITE_PERSON);

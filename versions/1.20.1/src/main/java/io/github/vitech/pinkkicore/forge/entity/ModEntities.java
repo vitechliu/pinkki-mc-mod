@@ -65,6 +65,14 @@ public final class ModEntities {
         EntityType.Builder.of(SilenceMoGan::new, MobCategory.CREATURE)
             .sized(0.6F, 1.8F).clientTrackingRange(8).build(ModInfo.ID + ":silence_mo_gan"));
 
+    public static final RegistryObject<EntityType<ThrownNewEgg>> NEW_EGG = ENTITIES.register("new_egg", () ->
+        EntityType.Builder.<ThrownNewEgg>of(ThrownNewEgg::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ModInfo.ID + ":new_egg"));
+
+    public static final RegistryObject<EntityType<ThrownMalissTb11>> MALISS_TB_11 = ENTITIES.register("maliss_tb_11", () ->
+        EntityType.Builder.<ThrownMalissTb11>of(ThrownMalissTb11::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ModInfo.ID + ":maliss_tb_11"));
+
     public static final RegistryObject<EntityType<ThrownGuabaZaFish>> GUABA_ZA_FISH = ENTITIES.register("guaba_za_fish", () ->
         EntityType.Builder.<ThrownGuabaZaFish>of(ThrownGuabaZaFish::new, MobCategory.MISC)
             .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ModInfo.ID + ":guaba_za_fish"));

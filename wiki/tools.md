@@ -1,4 +1,10 @@
 <script setup>
+import sauceBread from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/xingke_sauce_bread.json'
+const sauceItems = {
+  'pinkkicore:xingke_sauce': {name: '星可酱', image: '/images/xingke_sauce.png'},
+  'minecraft:bread': {name: '面包', image: '/images/minecraft/bread.png'},
+  'pinkkicore:xingke_sauce_bread': {name: '星可酱面包', image: '/images/xingke_sauce_bread.png'},
+}
 import zhaoba from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/zhaoba.json'
 const clawItems = {
   'pinkkicore:chicken_claw': {name: '爪子', image: '/images/chicken_claw.png'},
@@ -67,6 +73,24 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 各类水域都能钓到杂鱼，普通鱼竿每次成功收竿约有两成机会。生吃恢复 2 点饥饿值。用熔炉、烟熏炉或营火烤成熟杂鱼，食用恢复 4 点。
 
 <SmeltingRecipe :recipe="cookedFish" :items="fishItems" />
+
+## 新蛋 {#new-egg}
+
+![新蛋](/images/new_egg.png)
+
+右键投掷，也可以用发射器发射。新蛋撞到方块或生物时会碎开，掉落 3～5 个瓜巴，并有与普通鸡蛋相同的机会孵出小鸡。
+
+## 星可酱与星可酱面包 {#xingke-sauce-bread}
+
+将星可酱和面包放进合成栏即可制成星可酱面包。吃一个恢复 4 点饥饿值（两格鸡腿），并补充 8 点饱和度。
+
+<CraftingRecipe :recipe="sauceBread" :items="sauceItems" />
+
+## 码丽丝&lt;代码&gt;TB-11 {#maliss-tb-11}
+
+![TB-11 陷阱卡](/images/maliss_tb_11.png)
+
+手持卡牌右键投掷，每次消耗一张。命中造成 2 颗心的基础投掷伤害；命中张哥或张小弟时直接将其击杀。
 
 ## 瓜巴杂鱼 {#guaba-za-fish}
 

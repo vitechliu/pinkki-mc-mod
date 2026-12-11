@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
+    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -186,6 +186,9 @@ def player_chapters(pages):
     add('rain-materials', '碎玻璃与雨水', part('tools', 'rain-materials'))
     add('zhaoba', '爪子与爪巴', part('tools', 'zhaoba'))
     add('za-fish', '杂鱼与熟杂鱼', part('tools', 'za-fish'))
+    add('new-egg', '新蛋', part('tools', 'new-egg'))
+    add('xingke-sauce-bread', '星可酱与星可酱面包', part('tools', 'xingke-sauce-bread'))
+    add('maliss-tb-11', '码丽丝<代码>TB-11', part('tools', 'maliss-tb-11'))
     add('guaba-za-fish', '瓜巴杂鱼', part('tools', 'guaba-za-fish'))
     add('guaba-bed', '瓜巴床', part('tools', 'guaba-bed'), recipe('guaba-bed'))
     add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))

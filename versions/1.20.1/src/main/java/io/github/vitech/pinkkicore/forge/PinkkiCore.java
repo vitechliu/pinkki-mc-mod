@@ -49,6 +49,7 @@ public final class PinkkiCore {
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(PinkkiTriggers::register);
         event.enqueueWork(GuabaPotions::registerBrewing);
+        event.enqueueWork(io.github.vitech.pinkkicore.forge.item.NewEggItem::registerDispenser);
         event.enqueueWork(io.github.vitech.pinkkicore.forge.item.ChargedCreeperEggItem::registerDispenser);
         if (ModList.get().isLoaded("curios")) {
             event.enqueueWork(io.github.vitech.pinkkicore.forge.compat.curios.CuriosIntegration::register);

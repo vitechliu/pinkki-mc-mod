@@ -1,4 +1,10 @@
 {
+  "item.pinkkicore.new_egg": "新蛋",
+  "item.pinkkicore.xingke_sauce": "星可酱",
+  "item.pinkkicore.xingke_sauce_bread": "星可酱面包",
+  "entity.pinkkicore.new_egg": "新蛋",
+  "item.pinkkicore.maliss_tb_11": "码丽丝<代码>TB-11",
+  "entity.pinkkicore.maliss_tb_11": "码丽丝<代码>TB-11",
   "entity.pinkkicore.hammer_snake": "槌子蛇",
   "item.pinkkicore.hammer_snake_spawn_egg": "槌子蛇刷怪蛋",
   "item.pinkkicore.snake_skin": "蛇蛇皮",
