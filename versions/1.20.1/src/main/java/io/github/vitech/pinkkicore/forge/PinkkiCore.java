@@ -32,6 +32,7 @@ public final class PinkkiCore {
         io.github.vitech.pinkkicore.forge.item.GlassShardsLootModifier.register(bus);
         io.github.vitech.pinkkicore.forge.compressor.CompressorContent.register(bus);
         io.github.vitech.pinkkicore.forge.juicer.InkJuicer.register(bus);
+        io.github.vitech.pinkkicore.forge.lucky.GuabaLuckyBlock.register(bus);
         ModItems.register(bus);
         io.github.vitech.pinkkicore.forge.garrison.GarrisonContent.register(bus);
         GuabaBedBlock.register(bus);

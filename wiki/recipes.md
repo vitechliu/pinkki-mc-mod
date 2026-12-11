@@ -1,4 +1,5 @@
 <script setup>
+import luckyBlock from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_lucky_block.json'
 import compressor from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_neutron_compressor.json'
 import compressSoul from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_compression/guaba_soul.json'
 import compressPink from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/guaba_compression/pink_singularity.json'
@@ -44,6 +45,8 @@ import netherDragonEgg from '../versions/1.20.1/src/main/resources/data/pinkkico
 import netherDragonEggGuaba from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/nether_guaba_dragon_egg_from_guaba_nether_dream.json'
 
 const items = {
+  'minecraft:diamond': { name: '钻石', image: '/images/minecraft/diamond.png' },
+  'pinkkicore:guaba_lucky_block': { name: '瓜巴幸运方块', image: '/images/guaba_lucky_block.png' },
   'minecraft:obsidian': { name: '黑曜石', image: '/images/minecraft/obsidian.png' },
   'minecraft:redstone': { name: '红石粉', image: '/images/minecraft/redstone.png' },
   'pinkkicore:guaba_neutron_compressor': { name: '瓜巴中子态素压缩机', image: '/images/guaba_neutron_compressor.png' },
@@ -280,4 +283,11 @@ const items = {
 <GuabaCharging :recipe="compressSoul" :items="items" />
 
 <GuabaCharging :recipe="compressPink" :items="items" />
+<!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴幸运方块 {#guaba-lucky-block}
+
+<CraftingRecipe :recipe="luckyBlock" :items="items" />
+
 <!-- /guide-version -->

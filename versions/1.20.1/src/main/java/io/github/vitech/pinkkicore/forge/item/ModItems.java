@@ -200,6 +200,7 @@ public final class ModItems {
             event.accept(GALGAME_HEART);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(io.github.vitech.pinkkicore.forge.lucky.GuabaLuckyBlock.ITEM);
             event.accept(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.ITEM);
             event.accept(SWORD_IN_STONE);
             event.accept(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.ITEM);

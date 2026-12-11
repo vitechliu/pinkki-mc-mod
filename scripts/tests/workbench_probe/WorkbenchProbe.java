@@ -310,7 +310,7 @@ public final class WorkbenchProbe {
             CompressorChecks.run(level,player);
             ZoneChecks.run(level);
             ChargingChecks.run(level,player);
-            System.out.println("WORKBENCH_PROBE PASS");
+            LuckyBlockChecks.start(level);
         } catch(Throwable error) { error.printStackTrace();System.out.println("WORKBENCH_PROBE FAIL "+error); }
     }
 }

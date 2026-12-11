@@ -38,6 +38,8 @@ def main():
     shutil.copy2(eula, run / 'eula.txt')
     for path in (artifact, probe, gecko, *(path.resolve(strict=True) for path in args.extra_mod)):
         shutil.copy2(path, mods / path.name)
+    shutil.copytree(ROOT / 'scripts/tests/workbench_probe/lucky-test-pack',
+                    run / 'workbench-test-world/datapacks/lucky-test-pack')
     (run / 'server.properties').write_text(
         'server-ip=127.0.0.1\nserver-port=25581\nlevel-name=workbench-test-world\n'
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'

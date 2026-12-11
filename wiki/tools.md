@@ -204,3 +204,23 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 
 <CraftingRecipe :recipe="zhaoba" :items="clawItems" />
 <!-- /guide-version -->
+
+<!-- guide-version: 1.20.1 -->
+## 瓜巴幸运方块 {#guaba-lucky-block}
+
+![瓜巴幸运方块](/images/guaba_lucky_block.png)
+
+在工作台[合成瓜巴幸运方块](./recipes.md#guaba-lucky-block)，也可以在主世界的露天陆地偶尔找到一个。挖开后只触发一种结果。想换个地方开，用精准采集把它带走。
+
+| 概率 | 结果 |
+| --- | --- |
+| 50% | 从幸运方块奖励表抽取一次。奖励表为空时不会掉落物品。 |
+| 16% | 瓜巴上头。挖开者获得 15 秒瓜巴 I，移速和护甲每秒波动。 |
+| 12% | 杂鱼礼花。彩色鱼影跃起，在空中散成礼花。 |
+| 10% | 冤家碰头。饼蛙和瓜巴影融出现，照常追逐、反击和掉落材料。 |
+| 8% | 瓜巴起飞。挖开者被弹上半空，再缓慢落下。 |
+| 3% | 瓜巴爆了。原位冒烟并发出嘶嘶声，3 秒后爆炸，能炸出小坑。 |
+| 1% | 雷霆点名。原位闪光，2 秒后落雷，可能引燃周围的方块。 |
+
+想保住木屋和附近的宠物，可以带到空地再开。
+<!-- /guide-version -->

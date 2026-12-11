@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul', 'zone_soul', 'forgotten_fragment', 'annual_svip7', 'admin_badge', 'owner_badge')
+    for name in ('guaba_lucky_block', 'guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul', 'zone_soul', 'forgotten_fragment', 'annual_svip7', 'admin_badge', 'owner_badge')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -191,6 +191,7 @@ def player_chapters(pages):
     add('xingke-sauce-bread', '星可酱与星可酱面包', part('tools', 'xingke-sauce-bread'))
     add('maliss-tb-11', '码丽丝<代码>TB-11', part('tools', 'maliss-tb-11'))
     add('guaba-za-fish', '瓜巴杂鱼', part('tools', 'guaba-za-fish'))
+    add('guaba-lucky-block', '瓜巴幸运方块', part('tools', 'guaba-lucky-block'), recipe('guaba-lucky-block'))
     add('guaba-bed', '瓜巴床', part('tools', 'guaba-bed'), recipe('guaba-bed'))
     add('zhang-fav', '张哥之爱', part('galgame', 'zhang-fav'))
     add('pinkki-nm', '牛魔材料', part('niumo', 'pinkki-nm'))

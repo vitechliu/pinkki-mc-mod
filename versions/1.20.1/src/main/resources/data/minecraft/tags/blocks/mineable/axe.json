@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "pinkkicore:guaba_workbench"
+    "pinkkicore:guaba_workbench",
+    "pinkkicore:guaba_lucky_block"
   ]
 }
