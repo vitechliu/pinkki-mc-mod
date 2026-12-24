@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-24 · 百科与瓜巴手册
+
+[粉饰](./equipment.md#accessories)可按用途查找，默感瓜巴龙归入[瓜巴龙与变种](./bosses.md#guaba-dragons)。从[小白](./white-saint.md#little-white-rat)、[白圣帝君](./white-saint.md#white-saint-emperor)和[张小弟与张哥](./galgame.md#zhang)等生物条目可直接查看召唤条件和所需道具。
+
 ## 2026-12-11 · 探索奖励
 
 部分自家建筑的箱子会抽取 3～7 项[探索奖励](./structures.md#rewards)。瓜巴幸运方块的物品奖励和部分原版结构箱也可抽到同一批物品。
@@ -257,7 +261,7 @@
 
 ## 2026-10-25 · 瓜巴之触
 
-- 寂静装备、匠魂和 Tetra 中的瓜巴材料装备新增[瓜巴之触](./compatibility.md#瓜巴之触)：近战命中使目标获得持续 10 秒的瓜巴 I。
+- 寂静装备、匠魂和 Tetra 中的瓜巴材料装备新增[瓜巴之触](./compatibility.md#guaba-touch)：近战命中使目标获得持续 10 秒的瓜巴 I。
 - 重复命中刷新时间，多个瓜巴部件不提高效果等级。
 
 ## 2026-10-25 · 瓜巴药水配方查询

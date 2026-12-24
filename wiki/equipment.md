@@ -27,6 +27,18 @@ const rainItems = {
 
 箭矢每次命中在原版伤害上随机 −3～+3 点，最低为 0，并赋予目标 5 秒瓜巴 I；再次命中刷新时间，不降低已有更强效果。蓄力、箭种、耐久及力量、冲击、火矢、无限等附魔沿用原版弓。放箭后切换武器不影响已射出箭矢的瓜巴效果。
 
+<!-- guide-version: 1.20.1 -->
+## 粉饰 {#accessories}
+
+安装 Curios 后，打开饰品栏，找到默认的 4 个粉饰槽。[伍咒之戒](#ring-of-five-curses)会自动占用一格，无法手动取下。
+
+- 想安全接近张家角色，戴上[最爱之人](./galgame.md#favorite-person)。要增强旮旯效果，选[旮旯之心](./galgame.md#galgame-heart)。
+- 用[牛魔头盔](./niumo.md#niumo-helmet)免疫牛魔，或用[反串手镯](./yue-tian-han.md#counter-bracelet)防住牢寒的偷窃和缴械。它们也能分别戴在头饰槽和手镯槽。
+- [爱猫之人](./jiaochou-cat.md#cat-lover)能提速并避免引来浇愁猫，[碎雨相](#shattered-rain)会在受伤时射出碎玻璃。
+- [圣天之胫](./sunseed.md#greaves)让圣天之佑不受地面限制。[卫戍终端](./garrison-terminal.md#garrison-terminal)可佩戴多种盟约。
+- 击败太空酱可获得[年 SVIP7、管理员之证和群主之证](./zone.md#accessories)，分别用于增强生存、提高伤害和避免被锁定。
+<!-- /guide-version -->
+
 ## 瓜巴头套 {#guaba-hood}
 
 ![瓜巴头套](/images/guaba_hood.png)

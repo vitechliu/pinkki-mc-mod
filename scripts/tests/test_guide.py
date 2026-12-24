@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import re
 import shutil
@@ -27,7 +28,7 @@ class GuideContentTest(unittest.TestCase):
             self.assertEqual([b['type'] for b in work_blocks if b.get('id') == f'pinkkicore:{name}'],
                              ['item', 'recipe'])
         self.assertEqual([b['toc'] for b in entries['creatures']['blocks'] if 'toc' in b][:6], ['墨汁噫麵', '张小弟与张哥', '牛人', '又菜又爱玩', '瓜巴龙与变种', '粉红妹'])
-        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '饰品', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '卫戍终端与盟约', '反串手镯', '圣天之胫'])
+        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '粉饰', '瓜巴头套', '粉红之祝', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '卫戍终端与盟约', '反串手镯', '圣天之胫'])
         self.assertEqual(
             {id for id in recipe_ids(entries['work-blocks']) if id.startswith('pinkkicore:niumo_table/')},
             {f'pinkkicore:niumo_table/{name}' for name in ('splash_potion', 'niumo', 'raw_beef', 'steak', 'enchanted_apple', 'demon_soul')})
@@ -36,6 +37,69 @@ class GuideContentTest(unittest.TestCase):
         for block_type in ('brewing', 'potion_stats'):
             self.assertEqual({b['id'] for b in entries['guaba-potions']['blocks'] if b['type'] == block_type}, {'guaba', 'thunder_guaba'})
         self.assertIn('雷击强度和间隔不随等级变化', str(entries['guaba-potions']))
+
+    def test_sidebar_entries_match_guide_and_wiki_headings(self):
+        wiki = ROOT / 'wiki'
+        config = (wiki / '.vitepress/config.mts').read_text()
+        for chapter in guide.compile_book()['entries']:
+            if chapter['id'] not in ('weapons', 'creatures', 'work-blocks', 'guaba-potions'):
+                continue
+            title = chapter['title']
+            group = re.search(r"\{ text: '" + title + r"', [^\n]*items: \[(.*?)\] \}", config, re.S)
+            self.assertIsNotNone(group, title)
+            links = re.findall(r"text: '([^']+)', link: '/([\w-]+)(?:#([\w-]+))?'", group[1])
+            self.assertEqual([label for label, _, _ in links],
+                             [b['toc'] for b in chapter['blocks'] if 'toc' in b], title)
+            for label, page, anchor in links:
+                source = (wiki / f'{page}.md').read_text()
+                heading = r'^#{2,3} (.+?) \{#' + anchor + r'\}$' if anchor else r'^# (.+)$'
+                target = re.search(heading, source, re.M)
+                self.assertIsNotNone(target, f'{page}#{anchor}')
+                self.assertEqual(label, target[1], f'{page}#{anchor}')
+
+    def test_pink_accessory_index_links_every_item_in_the_slot_tag(self):
+        resources = ROOT / 'versions/1.20.1/src/main/resources'
+        tag = json.loads((resources / 'data/curios/tags/items/pinkki.json').read_text())
+        names = json.loads((resources / 'assets/pinkkicore/lang/zh_cn.json').read_text())
+        weapons = next(e for e in guide.compile_book()['entries'] if e['id'] == 'weapons')
+        labels = []
+        in_index = False
+        for block in weapons['blocks']:
+            if 'anchor' in block:
+                in_index = block['anchor'] == 'accessories'
+            elif in_index:
+                labels.extend(re.findall(r'\[([^]]+)\]\(\./weapons\.md#[^)]+\)', block.get('text', '')))
+        linked = ''.join(labels).replace(' ', '')
+        for item in tag['values']:
+            self.assertIn(names['item.' + item.replace(':', '.')].replace(' ', ''), linked, item)
+
+    def test_dragon_family_keeps_variants_and_recipe_under_one_entry(self):
+        creatures = next(e for e in guide.compile_book()['entries'] if e['id'] == 'creatures')
+        blocks = creatures['blocks']
+        start = next(i for i, b in enumerate(blocks) if b.get('toc') == '瓜巴龙与变种')
+        end = next(i for i in range(start + 1, len(blocks)) if 'toc' in blocks[i])
+        self.assertEqual([b['anchor'] for b in blocks[start + 1:end] if 'anchor' in b],
+                         ['guaba-dragon', 'pet-guaba-dragons', 'silence-dragon'])
+        self.assertIn('pinkkicore:silence_guaba_dragon_egg', [b.get('id') for b in blocks[start:end]])
+        self.assertIn('](./creatures.md#silence-dragon)', str(blocks[start:end]))
+
+    def test_creature_sections_link_to_summoning_items(self):
+        creatures = next(e for e in guide.compile_book()['entries'] if e['id'] == 'creatures')
+        sections = {}
+        section = []
+        for block in creatures['blocks']:
+            if 'anchor' in block:
+                section = sections[block['anchor']] = []
+            elif block['type'] == 'text':
+                section.append(block['text'])
+        for anchor, terms in {
+            'little-white-rat': ('./tools.md#guaba-source', '右键', '顶面'),
+            'white-saint-emperor': ('./creatures.md#little-white-rat', '锁血'),
+            'zhang': ('./work-blocks.md#sword-in-stone', '主手', '右键', '5%', './tools.md#mob-spawn-eggs'),
+            'hammer-snake': ('./tools.md#zone-travel', './tools.md#mob-spawn-eggs'),
+        }.items():
+            for term in terms:
+                self.assertIn(term, ' '.join(sections[anchor]), anchor)
 
     def test_basic_material_chapter_matches_all_three_equipment_hosts(self):
         data = ROOT / 'versions/1.20.1/src/main/resources/data'

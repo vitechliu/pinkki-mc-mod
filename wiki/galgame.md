@@ -29,9 +29,13 @@ const items = Object.fromEntries([
 
 <CraftingRecipe :recipe="swordInStone" :items="items" />
 
-将石中剑放在地面，用空的主手右键。它会碎裂并召出[张小弟或张哥](#zhang)。有 5% 的概率抽到张哥，空间太小时改为召唤张小弟。和平难度或空间不足时石中剑会保留。
+放在地面后，主手留空，右键石中剑，可召唤[张小弟或张哥](#zhang)。召唤成功后石中剑碎裂。
 
 ## 张小弟与张哥 {#zhang}
+
+在非和平难度下，把[石中剑](#sword-in-stone)放在开阔地，主手留空，右键石中剑。每次有 **5%** 的概率召出张哥，其余情况召出张小弟。给张哥留出 3×3 格、至少 4 格高的空地。若张哥站不下，会改召张小弟。连张小弟也站不下时，石中剑会保留。
+
+创造模式下，可用[张哥或张小弟刷怪蛋](./tools.md#mob-spawn-eggs)直接召唤指定角色。
 
 张小弟和张哥会追逐 48 格内的生物，包括其他张家角色。张小弟有 20 颗心，接触伤害为 7 颗心。张哥体型翻倍，生命、攻击力和移速均为张小弟的 4 倍。穿戴[最爱之人](#favorite-person)可安全接近他们。
 
@@ -57,7 +61,7 @@ const items = Object.fromEntries([
 
 <CraftingRecipe :recipe="person" :items="items" />
 
-安装 Curios 后，你开局就有 4 个粉饰槽。把最爱之人戴在任意一格，张小弟与张哥就不会攻击你，即使你先攻击。
+安装 Curios 后，把最爱之人戴入[粉饰槽](./equipment.md#accessories)，张小弟与张哥就不会攻击你，即使你先攻击。
 
 ## 旮旯之魂 {#galgame-soul}
 

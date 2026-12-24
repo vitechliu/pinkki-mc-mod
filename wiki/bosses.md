@@ -1,5 +1,9 @@
 # 生物
 
+<!-- wiki-only -->
+寻找召唤方式时，可直接查看[张小弟与张哥](./galgame.md#zhang)、[小白](./white-saint.md#little-white-rat)、[白圣帝君](./white-saint.md#white-saint-emperor)、[衔尾蛇与太空酱](./zone.md#boss)或[瓜巴龙与变种](#guaba-dragons)。创造模式可查阅[刷怪蛋](./tools.md#spawn-eggs)。
+<!-- /wiki-only -->
+
 <!-- guide-version: 1.20.1 -->
 ## 浇愁猫 {#jiaochou-cat}
 
@@ -14,7 +18,13 @@
 击杀浇愁猫会掉落 1 个[愁神之泪](./jiaochou-cat.md#sorrow-tear)。它会向全服喊出「苦也！」，爆炸特效不会伤害周围生物或方块。
 <!-- /guide-version -->
 
-## 朱罗纪瓜巴龙 {#guaba-dragon}
+<!-- guide-version: 1.20.1 -->
+## 瓜巴龙与变种 {#guaba-dragons}
+
+野外遇到的[朱罗纪瓜巴龙](#guaba-dragon)会主动攻击玩家。想养一只跟随你的龙，请用[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)召唤[宠物瓜巴龙](#pet-guaba-dragons)。六种宠物中，只有[默感瓜巴龙](./silence.md#silence-dragon)会展开沉默领域。
+<!-- /guide-version -->
+
+### 朱罗纪瓜巴龙 {#guaba-dragon}
 
 适用：Minecraft 1.20.1 Forge。
 
@@ -31,11 +41,13 @@
 ```
 
 <!-- guide-version: 1.20.1 -->
-击杀后会掉落 1–2 枚[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)。
+在[忘我界](./zone.md#travel)的常昼平原也能遇到朱罗纪瓜巴龙。击杀后会掉落 1–2 枚[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)。
 
-## 宠物瓜巴龙 {#pet-guaba-dragons}
+### 宠物瓜巴龙 {#pet-guaba-dragons}
 
-手持[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)右键地面召唤。瓜巴龙会跟随你，除默感变种外，你攻击生物或被生物攻击时，它会协助战斗。它能咬击，也能在近距离停下蓄力喷吐。侧移可以躲开喷吐，墙壁也能挡住。喷吐只伤害瞄准的生物，你的宠物和队友都不会被它的攻击伤到。
+手持对应的[瓜巴龙蛋](./tools.md#guaba-dragon-eggs)，右键坚固方块的顶面。建议在上方留出 3×3×3 格空间，避开水、熔岩和其他生物。用龙蛋召出的宠物会跟随你，用[刷怪蛋](./tools.md#mob-spawn-eggs)召出的普通瓜巴龙没有主人。
+
+除默感变种外，你攻击生物或被生物攻击时，宠物会协助战斗。它能咬击，也能在近距离停下蓄力喷吐。侧移可以躲开喷吐，墙壁也能挡住。喷吐只伤害瞄准的生物，你的宠物和队友都不会被它的攻击伤到。
 
 | 变体 | 能力 |
 | --- | --- |
@@ -51,7 +63,7 @@
 
 粉红妹是中立的人形 NPC，平时四处游荡、看向附近玩家，受到攻击后会近战反击。生命值为 20（10 颗心）。
 
-可使用[粉红妹刷怪蛋](./tools.md#pinkki-spawn-egg)，或输入：
+在主世界的[露天草地](#wildlife)偶尔能遇见她。可使用[粉红妹刷怪蛋](./tools.md#pinkki-spawn-egg)，或输入：
 
 ```mcfunction
 /summon pinkkicore:pinkki ~ ~ ~
@@ -65,7 +77,7 @@
 
 瓜巴影融是中立的人形 NPC，生命值为 20（10 颗心）。平时四处游荡、观察附近玩家，受击后会近战反击。
 
-使用[瓜巴影融刷怪蛋](./tools.md#guaba-yingrong-spawn-egg)，或输入：
+在主世界的[露天草地](#wildlife)偶尔能遇见他。使用[瓜巴影融刷怪蛋](./tools.md#guaba-yingrong-spawn-egg)，或输入：
 
 ```mcfunction
 /summon pinkkicore:guaba_yingrong ~ ~ ~
@@ -92,7 +104,7 @@
 | 生命值 | 20（10 颗心） |
 | 基础攻击伤害 | 3（1.5 颗心） |
 | 活动方式 | 陆地行走、跳跃，水中游泳，可在水下呼吸。 |
-| 出现方式 | 使用[饼蛙刷怪蛋](./tools.md#bingwa-spawn-egg)或召唤指令，也会在主世界野外低概率出现。 |
+| 出现方式 | 使用[饼蛙刷怪蛋](./tools.md#bingwa-spawn-egg)或召唤指令，也会在主世界的[露天草地](#wildlife)低概率出现。 |
 
 召唤指令：
 
@@ -131,11 +143,13 @@
 <!-- guide-version: 1.20.1 -->
 ## 槌子蛇 {#hammer-snake}
 
-槌子蛇会贴地快速追赶玩家。看到它缩颈抬头时，及时拉开距离。咬中会造成 8 秒中毒 I。可用[槌子蛇刷怪蛋](./tools.md#mob-spawn-eggs)召唤。
+槌子蛇会在[忘我界](./zone.md#travel)的常昼平原自然出现，也可用[槌子蛇刷怪蛋](./tools.md#mob-spawn-eggs)召唤。
+
+槌子蛇会贴地快速追赶玩家。看到它缩颈抬头时，及时拉开距离。咬中会造成 8 秒中毒 I。击败它有机会获得[蛇蛇皮](./tools.md#snake-skin)。
 
 ## 墨汁噫麵 {#ink-pasta}
 
-墨汁噫麵独自在主世界的沙滩、石岸或海洋群系露出水面的陆地上出现。它平时在岸边走走停停，很少主动靠近玩家。
+墨汁噫麵独自在主世界的沙滩、石岸或海洋群系露出水面的陆地上出现，也可用[墨汁噫麵刷怪蛋](./tools.md#mob-spawn-eggs)召唤。它平时在岸边走走停停，很少主动靠近玩家。
 
 在它能看见的 8 格内和平相处，平均每 3～5 分钟会收到一份礼物。它朝你抛来一个墨囊或一个瓜巴，两者机会相同，落地即可拾取。先攻击它会使它暂停赠礼并近战反击。和粉红妹一样，它看到瓜巴影融时会优先追击。
 

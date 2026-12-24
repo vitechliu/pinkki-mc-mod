@@ -20,8 +20,8 @@ features:
     link: /tools
   - title: 工作方块
     details: 用瓜巴工作台和瓜巴充电桩加工材料。
-    link: /guaba-workbench
+    link: /work-blocks
   - title: 生物
     details: 了解瓜巴龙、宠物变种、粉红妹、瓜巴影融和饼蛙。
-    link: /bosses#guaba-dragon
+    link: /bosses
 ---

@@ -205,10 +205,11 @@ def player_chapters(pages):
 
     add('guaba-dragon-eggs', '瓜巴龙蛋', part('tools', 'guaba-dragon-eggs'), part('recipes', 'guaba-dragon-eggs'))
     add('planting', '瓜巴种植与树木', part('sunseed', 'planting'), part('sunseed', 'mother', heading=True))
+    add('spawn-eggs', '刷怪蛋', part('tools', 'spawn-eggs'))
     for anchor, title in (('charged-creeper-spawn-egg', '闪电苦力怕刷怪蛋'), ('guaba-dragon-spawn-egg', '朱罗纪瓜巴龙刷怪蛋'),
                           ('pinkki-spawn-egg', '粉红妹刷怪蛋'), ('guaba-yingrong-spawn-egg', '瓜巴影融刷怪蛋'),
                           ('bingwa-spawn-egg', '饼蛙刷怪蛋'), ('mob-spawn-eggs', '其他生物刷怪蛋')):
-        add(anchor, title, part('tools', anchor))
+        add(anchor, title, part('tools', anchor), toc=False)
 
     chapter('work-blocks', '工作方块')
     add('guaba-workbench', '瓜巴工作台', part('guaba-workbench', children=False),
@@ -231,9 +232,9 @@ def player_chapters(pages):
     add('guaba-bow', '瓜巴弓', part('equipment', 'guaba-bow'), recipe('guaba-bow'))
     add('silent-blade', '无声之刃', part('silence', 'silent-blade'))
     add('niumato', '牛魔刀', part('niumo', 'niumato'))
-    add('accessories', '饰品')
-    add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'), toc=False)
-    add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'), toc=False)
+    add('accessories', '粉饰', part('equipment', 'accessories'))
+    add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'))
+    add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'))
 
     add('shattered-rain', '碎雨相', part('equipment', 'shattered-rain'))
     add('ring-of-five-curses', '伍咒之戒', part('equipment', 'ring-of-five-curses'))
@@ -261,8 +262,8 @@ def player_chapters(pages):
     add('zhang', '张小弟与张哥', part('galgame', 'zhang'))
     add('bullman', '牛人', part('niumo', 'bullman'))
     add('lao-cai', '又菜又爱玩', part('niumo', 'lao-cai'))
-    add('guaba-dragon', '朱罗纪瓜巴龙', part('bosses', 'guaba-dragon'),
-        part('bosses', 'pet-guaba-dragons', heading=True), toc='瓜巴龙与变种')
+    add('guaba-dragons', '瓜巴龙与变种', part('bosses', 'guaba-dragons'),
+        part('silence', 'silence-dragon', heading=True))
     for anchor, title in (('pinkki', '粉红妹'), ('guaba-yingrong', '瓜巴影融'), ('bingwa', '饼蛙')):
         add(anchor, title, part('bosses', anchor))
     add('factions', '阵营与特殊敌对', part('bosses', 'factions'))
@@ -271,7 +272,6 @@ def player_chapters(pages):
     add('little-white-rat', '小白', part('white-saint', 'little-white-rat'))
     add('white-saint-emperor', '白圣帝君', part('white-saint', 'white-saint-emperor'))
     add('mo-gan', '默感', part('silence', 'mo-gan'))
-    add('silence-dragon', '默感瓜巴龙', part('silence', 'silence-dragon'))
     add('zone-boss', '衔尾蛇与太空酱', part('zone', 'boss'))
     add('hammer-snake', '槌子蛇', part('bosses', 'hammer-snake'))
     add('wildlife', '野外遇见与掉落', part('bosses', 'wildlife'))

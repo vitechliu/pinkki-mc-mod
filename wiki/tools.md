@@ -138,6 +138,15 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 击杀[朱罗纪瓜巴龙](./bosses.md#guaba-dragon)可获得 1–2 枚普通龙蛋，也可用瓜巴与鸡蛋制作。普通龙蛋可进一步[合成或加工为其他龙蛋](./recipes.md#guaba-dragon-eggs)。也可用沉默之核制作[默感瓜巴龙蛋](./silence.md#silence-dragon)。云梦和冥梦配方各需八份同一种材料。
 <!-- /guide-version -->
 
+<!-- guide-version: 1.20.1 -->
+## 刷怪蛋 {#spawn-eggs}
+
+在创造模式的「刷怪蛋」分类中选择对应的蛋，对方块使用即可召唤。
+
+- [闪电苦力怕](#charged-creeper-spawn-egg)、[朱罗纪瓜巴龙](#guaba-dragon-spawn-egg)、[粉红妹](#pinkki-spawn-egg)、[瓜巴影融](#guaba-yingrong-spawn-egg)、[饼蛙](#bingwa-spawn-egg)
+- [其他生物刷怪蛋](#mob-spawn-eggs)包括张小弟、张哥、牛人、又菜又爱玩、槌子蛇、墨汁噫麵、默感、浇愁猫、牢寒和无主的瓜巴龙。
+<!-- /guide-version -->
+
 ## 闪电苦力怕刷怪蛋 {#charged-creeper-spawn-egg}
 
 ![闪电苦力怕刷怪蛋](/images/charged_creeper_spawn_egg.png)
@@ -165,20 +174,18 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 <!-- guide-version: 1.20.1 -->
 ## 其他生物刷怪蛋 {#mob-spawn-eggs}
 
-在创造模式的「刷怪蛋」分类中，手持对应的蛋，对方块使用即可召唤生物。
-
 | 刷怪蛋 | 注册 ID |
 | --- | --- |
 | [槌子蛇](./bosses.md#hammer-snake)刷怪蛋 | `pinkkicore:hammer_snake_spawn_egg` |
 | [墨汁噫麵](./bosses.md#ink-pasta)刷怪蛋 | `pinkkicore:ink_pasta_spawn_egg` |
-| 默感刷怪蛋 | `pinkkicore:silence_mo_gan_spawn_egg` |
-| 浇愁猫刷怪蛋 | `pinkkicore:jiaochou_cat_spawn_egg` |
-| 牢寒刷怪蛋 | `pinkkicore:yue_tian_han_spawn_egg` |
-| 张小弟刷怪蛋 | `pinkkicore:little_zhang_spawn_egg` |
-| 张哥刷怪蛋 | `pinkkicore:big_zhang_spawn_egg` |
-| 牛人刷怪蛋 | `pinkkicore:bullman_spawn_egg` |
-| 又菜又爱玩刷怪蛋 | `pinkkicore:lao_cai_spawn_egg` |
-| 瓜巴龙刷怪蛋 | `pinkkicore:pet_guaba_dragon_spawn_egg` |
+| [默感](./silence.md#mo-gan)刷怪蛋 | `pinkkicore:silence_mo_gan_spawn_egg` |
+| [浇愁猫](./bosses.md#jiaochou-cat)刷怪蛋 | `pinkkicore:jiaochou_cat_spawn_egg` |
+| [牢寒](./yue-tian-han.md#yue-tian-han)刷怪蛋 | `pinkkicore:yue_tian_han_spawn_egg` |
+| [张小弟](./galgame.md#zhang)刷怪蛋 | `pinkkicore:little_zhang_spawn_egg` |
+| [张哥](./galgame.md#zhang)刷怪蛋 | `pinkkicore:big_zhang_spawn_egg` |
+| [牛人](./niumo.md#bullman)刷怪蛋 | `pinkkicore:bullman_spawn_egg` |
+| [又菜又爱玩](./niumo.md#lao-cai)刷怪蛋 | `pinkkicore:lao_cai_spawn_egg` |
+| [瓜巴龙](./bosses.md#pet-guaba-dragons)刷怪蛋 | `pinkkicore:pet_guaba_dragon_spawn_egg` |
 
 刷怪蛋召唤的[浇愁猫](./bosses.md#jiaochou-cat)没有仇恨目标，受到攻击也不会还手。
 
