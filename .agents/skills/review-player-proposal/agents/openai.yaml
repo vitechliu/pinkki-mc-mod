@@ -1,0 +1,4 @@
+interface:
+  display_name: "PinkkiCore 玩家需求审阅"
+  short_description: "核对现有玩法，一次列齐需求缺口，生成可直接转发给设计者的问题清单"
+  default_prompt: "使用 $review-player-proposal 审阅这份 PinkkiCore 玩家提案，一次整理所有待确认问题，给我一份可直接转发给设计者的清单，不要逐题追问。"
