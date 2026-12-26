@@ -33,7 +33,7 @@ def read_pages(root, minecraft_version, primary):
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
-                        lambda match: match[2] if minecraft_version == match[1] else '', source, flags=re.S)
+                        lambda match: match[2] if minecraft_version == match[1] or (primary and match[1] == "1.20.1") else '', source, flags=re.S)
         source = re.sub(r'<!-- wiki-only -->\n.*?<!-- /wiki-only -->\n?', '', source, flags=re.S)
         imports = dict(re.findall(r"import (\w+) from '([^']+\.json)'", source))
         source = re.sub(r'<script setup>.*?</script>', '', source, flags=re.S)
@@ -307,7 +307,7 @@ def player_chapters(pages):
 
 
 def compile_book(root=ROOT, minecraft_version='1.20.1'):
-    primary = minecraft_version == '1.20.1'
+    primary = minecraft_version in ('1.20.1', '1.21.1')
     pages = read_pages(root, minecraft_version, primary)
     entries = player_chapters(pages) if primary else list(pages.values())
     ids = {e['id'] for e in entries}

@@ -51,6 +51,10 @@ def main():
 
     for source in inputs:
         shutil.copy2(source, mods / source.name)
+    # Fresh disposable worlds never need live config reloads. The old FML watcher
+    # can keep a non-daemon executor running even after all worlds have closed.
+    (run / 'config').mkdir()
+    (run / 'config/fml.toml').write_text('disableConfigWatcher = true\n')
     (run / 'server.properties').write_text(
         'server-ip=127.0.0.1\nserver-port=25589\nlevel-name=probe-world\nlevel-seed=12345\n'
         'view-distance=2\nsimulation-distance=2\nmax-players=1\ndifficulty=normal\n'

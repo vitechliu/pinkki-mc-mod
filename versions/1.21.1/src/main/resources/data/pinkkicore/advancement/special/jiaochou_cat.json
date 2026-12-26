@@ -1,0 +1,22 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "id": "pinkkicore:guide_book",
+      "components": {
+        "minecraft:custom_model_data": 3
+      }
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.jiaochou_cat.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.jiaochou_cat.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:jiaochou_cat"
+    }
+  }
+}

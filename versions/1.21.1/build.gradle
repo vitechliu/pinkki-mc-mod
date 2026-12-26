@@ -17,6 +17,7 @@ sourceSets.main.resources {
 }
 
 neoForge {
+    accessTransformers.from("src/main/resources/META-INF/accesstransformer.cfg")
     version = neo_version
     runs {
         client { client() }
@@ -63,7 +64,28 @@ repositories {
     maven { url = 'https://maven.blamejared.com/' }
     maven { url = 'https://maven.theillusivec4.top/' }
 }
+// Pin optional compile hosts to the same verified files used by the server probe.
+def hostManifest = new groovy.json.JsonSlurper().parse(file('../../scripts/tests/port_1_21_1_probe/dependencies.json'))
+def gearFiles = ['silent-gear', 'BQhuHQo4'].collect { key ->
+    def host = hostManifest[key]
+    def output = file("../../.local/porting-1.21.1/downloads/${host.file}")
+    def fetch = tasks.register("prepare" + key.replace('-', '')) {
+        inputs.property('sha512', host.sha512)
+        outputs.file(output)
+        doLast {
+            output.parentFile.mkdirs()
+            def digest = { bytes -> java.security.MessageDigest.getInstance('SHA-512').digest(bytes).encodeHex().toString() }
+            if (!output.exists() || digest(output.bytes) != host.sha512) {
+                def bytes = new URI(host.url).toURL().bytes
+                if (digest(bytes) != host.sha512) throw new GradleException("Checksum mismatch for ${host.file}")
+                output.bytes = bytes
+            }
+        }
+    }
+    files(output).builtBy(fetch)
+}
 dependencies {
+    compileOnly files(gearFiles)
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"
     compileOnly "mezz.jei:jei-1.21.1-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"

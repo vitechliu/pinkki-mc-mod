@@ -1,0 +1,168 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "pinkkicore:block/zone_block",
+    "case": "pinkkicore:block/zone_block",
+    "speaker": "minecraft:block/note_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#case",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#case",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#case",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#case",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#case",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        -0.01
+      ],
+      "to": [
+        14,
+        14,
+        -0.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#speaker",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        16.01,
+        2,
+        2
+      ],
+      "to": [
+        16.01,
+        14,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#speaker",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        16.01
+      ],
+      "to": [
+        14,
+        14,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#speaker",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.01,
+        2,
+        2
+      ],
+      "to": [
+        -0.01,
+        14,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#speaker",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        16.01,
+        2
+      ],
+      "to": [
+        14,
+        16.01,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#speaker",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

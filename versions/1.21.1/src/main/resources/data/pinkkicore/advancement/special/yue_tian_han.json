@@ -1,0 +1,22 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "id": "pinkkicore:guide_book",
+      "components": {
+        "minecraft:custom_model_data": 4
+      }
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.yue_tian_han.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.yue_tian_han.description"
+    }
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "pinkkicore:yue_tian_han"
+    }
+  }
+}

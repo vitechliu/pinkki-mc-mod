@@ -1,5 +1,9 @@
 # 更新记录
 
+## 0.1.3 · Minecraft 1.21.1 NeoForge
+
+1.21.1 加入了瓜巴龙与宠物、梦境材料、牛魔、圣天树、[主世界建筑](./structures.md)、[忘我界](./zone.md)和[卫戍终端](./garrison-terminal.md)。瓜巴手册按新版目录收录玩法和配方。装备材料联动支持寂静装备，匠魂和 Tetra 的说明仅适用于 1.20.1。
+
 ## 2026-12-24 · 百科与瓜巴手册
 
 [粉饰](./equipment.md#accessories)可按用途查找，默感瓜巴龙归入[瓜巴龙与变种](./bosses.md#guaba-dragons)。从[小白](./white-saint.md#little-white-rat)、[白圣帝君](./white-saint.md#white-saint-emperor)和[张小弟与张哥](./galgame.md#zhang)等生物条目可直接查看召唤条件和所需道具。

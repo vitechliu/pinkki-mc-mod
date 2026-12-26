@@ -142,7 +142,7 @@ class GuideContentTest(unittest.TestCase):
                             if anchor:
                                 self.assertTrue(any(b.get('anchor') == anchor for b in entries[page]), f'{page}#{anchor}')
 
-    def test_dragon_recipes_and_variant_icons_only_ship_in_primary_guide(self):
+    def test_dragon_recipes_and_variant_icons_ship_in_updated_guides(self):
         for minecraft in ('1.20.1', '1.19.1', '1.21.1'):
             with self.subTest(minecraft=minecraft):
                 book = guide.compile_book(minecraft_version=minecraft)
@@ -150,15 +150,15 @@ class GuideContentTest(unittest.TestCase):
                 species = [block for block in blocks if block.get('anchor') == 'pet-guaba-dragons']
                 icons = [block for block in blocks if block['type'] == 'item' and block['id'].endswith('guaba_dragon_egg')]
                 recipes = [block for block in blocks if block['type'] == 'recipe' and 'guaba_dragon_egg' in block['id']]
-                self.assertEqual((len(species), len(icons), len(recipes)), (1, 6, 9) if minecraft == '1.20.1' else (0, 0, 0))
+                self.assertEqual((len(species), len(icons), len(recipes)), (1, 6, 9) if minecraft in ('1.20.1', '1.21.1') else (0, 0, 0))
 
-    def test_galgame_recipes_only_ship_in_primary_guide(self):
+    def test_galgame_recipes_ship_in_updated_guides(self):
         expected = {f'pinkkicore:{name}' for name in
                     ('sword_in_stone', 'galgame_arcade', 'galgame_soul', 'favorite_person', 'galgame_heart')}
         for target in ('1.20.1', '1.19.1', '1.21.1'):
             book = guide.compile_book(minecraft_version=target)
             recipes = {recipe for entry in book['entries'] for recipe in recipe_ids(entry)}
-            self.assertEqual(recipes & expected, expected if target == '1.20.1' else set())
+            self.assertEqual(recipes & expected, expected if target in ('1.20.1', '1.21.1') else set())
 
     def temporary_wiki(self):
         temporary = tempfile.TemporaryDirectory()

@@ -1,0 +1,18 @@
+{
+  "type": "pinkkicore:zone",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "pinkkicore:zone_plain",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "height": 50,
+          "block": "pinkkicore:forgotten_fragment"
+        }
+      ]
+    }
+  }
+}

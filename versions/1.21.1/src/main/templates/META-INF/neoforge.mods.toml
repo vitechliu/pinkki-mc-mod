@@ -43,3 +43,12 @@ type="optional"
 versionRange="${jei_version_range}"
 ordering="AFTER"
 side="CLIENT"
+
+[[mixins]]
+config="pinkkicore.zone.mixins.json"
+
+[[mixins]]
+config="pinkkicore.galgame.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"

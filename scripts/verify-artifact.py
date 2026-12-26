@@ -75,12 +75,18 @@ def verify_neoforge(archive, deps):
     main = ROOT / 'versions/1.20.1/src/main/java'
     for path in main.rglob('*.java'):
         relative = path.relative_to(main).with_suffix('.class').as_posix().replace('/forge/', '/neoforge/')
+        # The 1.21.1 integration matrix has no Tetra or Tinkers' Construct host.
+        if relative in {f'io/github/vitech/pinkkicore/neoforge/compat/galgame/{host}Galgame.class'
+                        for host in ('Tetra', 'Tinkers')}:
+            assert relative not in names
+            continue
         assert relative in names, f'Missing ported class: {relative}'
     for name in names:
         if name.endswith('.class'):
             raw = archive.read(name)
             assert struct.unpack('>H', raw[6:8])[0] <= 65, f'Java >21: {name}'
             assert b'net/minecraftforge/' not in raw, f'Forge API leaked: {name}'
+            assert b'slimeknights/' not in raw and b'se/mickelus/' not in raw, name
             if '/client/' not in name:
                 assert b'net/minecraft/client/' not in raw, f'Client API leaked: {name}'
     assert not any(len(n.split('/')) > 2 and n.split('/')[2] in ('recipes', 'loot_tables', 'advancements') for n in names if n.startswith('data/'))

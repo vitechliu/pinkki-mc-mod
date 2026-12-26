@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "pinkkicore:block/sunavalon_mother_log"
+    },
+    "axis=x": {
+      "model": "pinkkicore:block/sunavalon_mother_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "pinkkicore:block/sunavalon_mother_log",
+      "x": 90
+    }
+  }
+}

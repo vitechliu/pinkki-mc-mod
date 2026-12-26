@@ -19,6 +19,8 @@ public final class WildlifeSpawns {
     private WildlifeSpawns() {}
 
     public static void register(RegisterSpawnPlacementsEvent event) {
+        event.register(ModEntities.INK_PASTA.get(), net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, InkPasta::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         for (EntityType<? extends Mob> type : java.util.List.<EntityType<? extends Mob>>of(
                 ModEntities.PINKKI.get(), ModEntities.GUABA_YINGRONG.get(), ModEntities.BINGWA.get())) {
             event.register(type, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

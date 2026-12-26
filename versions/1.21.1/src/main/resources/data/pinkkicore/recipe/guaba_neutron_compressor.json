@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ORO",
+    "RGR",
+    "ORO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "pinkkicore:guaba"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "pinkkicore:guaba_neutron_compressor"
+  }
+}

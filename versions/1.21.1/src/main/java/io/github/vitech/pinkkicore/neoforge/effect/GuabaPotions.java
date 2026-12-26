@@ -31,9 +31,16 @@ public final class GuabaPotions {
     static final JsonObject SPEC = loadSpec();
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, ModInfo.ID);
     private static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Registries.POTION, ModInfo.ID);
-    public static final DeferredHolder<MobEffect, MobEffect> GUABA = EFFECTS.register("guaba", GuabaEffect::new);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<MobEffect, MobEffect> GALGAME = EFFECTS.register("galgame",
+        io.github.vitech.pinkkicore.neoforge.galgame.GalgameEffect::new);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<MobEffect, MobEffect> GUABA = EFFECTS.register("guaba", GuabaEffect::new);
 
-    public static final DeferredHolder<MobEffect, MobEffect> THUNDER_GUABA = EFFECTS.register("thunder_guaba", ThunderGuabaEffect::new);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<MobEffect, MobEffect> THUNDER_GUABA = EFFECTS.register("thunder_guaba", ThunderGuabaEffect::new);
+
+    public static final net.neoforged.neoforge.registries.DeferredHolder<MobEffect, MobEffect> NIUMO = EFFECTS.register("niumo",
+        io.github.vitech.pinkkicore.neoforge.niumo.NiumoEffect::new);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Potion, Potion> NIUMO_SPLASH = POTIONS.register("niumo",
+        () -> new Potion("niumo", new MobEffectInstance(NIUMO, 1)));
 
     private GuabaPotions() {}
 

@@ -7,7 +7,7 @@
 - `designs/zone-series/generate-sounds.py` 从[附授权的分层素材](../../designs/zone-series/sound-sources/README.md)重建十条 48 kHz Vorbis。成品在 `assets/pinkkicore/sounds/zone/`。手册和 Wiki 的忘我界条目补了召龙前的听觉提示。
 - 验收时可连续平铺遗忘碎块，分别在常昼和三阶段夜色看矿纹。依次听蓄势与冲刺、转阶段、六刃旋转与激发、回血、三发光炮及命中、长啸和最终碎甲。游戏内距离衰减、与音乐叠加的响度及昼夜视觉效果留待玩家实机验收。
 - 1.20.1 发行包构建和资源校验通过。逐一比对 JAR 中的地面图、声音清单和十个 OGG，并核对所有字幕。Wiki 构建通过。18.26 秒试听文件从同一批 Vorbis 解码拼接，真峰值为 −2.6 dBTP。
-- 1.21.1 NeoForge、1.19.1 Forge 均待适配与验证。移植时同步声音注册、播放位置、字幕、贴图和模型资源路径。
+- 1.21.1 NeoForge [已移植并完成构建与无头检查](2026-12-27-port-1.21.1.md)。1.19.1 Forge 待适配与验证。移植时同步声音注册、播放位置、字幕、贴图和模型资源路径。
 - 四阶段无头服务端探针通过后正常退出，结果见 `.local/workbench-tests/1796984550709328000/result.json`。clean、compat 安装回执为 `.local/hmcl/deployments/20261211-182302-430994/receipt.json`，实装包 SHA256 与探针所测发行包一致。两个实例及四个测试世界已热同步，见 `.local/hmcl/hot-sync/20261211-182337-286314/receipt.json`。
 
 ## 替换两组转场与冲刺音源

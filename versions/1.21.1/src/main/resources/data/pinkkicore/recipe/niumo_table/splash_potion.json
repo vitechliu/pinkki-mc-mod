@@ -1,0 +1,19 @@
+{
+  "type": "pinkkicore:niumo_table",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": "minecraft:water"
+    },
+    "strict": false
+  },
+  "input_count": 1,
+  "result": {
+    "count": 1,
+    "id": "minecraft:splash_potion",
+    "components": {
+      "minecraft:potion_contents": "pinkkicore:niumo"
+    }
+  }
+}

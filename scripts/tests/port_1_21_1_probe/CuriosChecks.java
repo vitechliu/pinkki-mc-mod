@@ -15,6 +15,17 @@ final class CuriosChecks {
         var head=inv.getStacksHandler("head").orElseThrow().getStacks();
         var charm=inv.getStacksHandler("charm").orElseThrow().getStacks();
         PortProbe.check(head.getSlots()==1&&charm.getSlots()==1,"Curios slots");
+        var pinkki = inv.getStacksHandler("pinkki").orElseThrow().getStacks();
+        PortProbe.check(pinkki.getSlots() == 4, "four pinkki slots");
+        var terminal = new ItemStack(io.github.vitech.pinkkicore.neoforge.garrison.GarrisonContent.TERMINAL.get());
+        io.github.vitech.pinkkicore.neoforge.garrison.Covenant.FORTITUDE.deposit(terminal, 30);
+        double baseArmor = player.getAttributeValue(Attributes.ARMOR);
+        pinkki.setStackInSlot(0, terminal);
+        tick(player);
+        PortProbe.check(player.getAttributeValue(Attributes.ARMOR) == baseArmor + 1, "terminal fortitude");
+        pinkki.setStackInSlot(0, ItemStack.EMPTY);
+        tick(player);
+        PortProbe.check(player.getAttributeValue(Attributes.ARMOR) == baseArmor, "terminal unequip");
         var hood=new ItemStack(ModItems.GUABA_HOOD.get());var blessing=new ItemStack(ModItems.PINK_BLESSING.get());
         PortProbe.check(head.isItemValid(0,hood)&&!head.isItemValid(0,blessing),"head tags");
         player.addEffect(new MobEffectInstance(GuabaPotions.GUABA,200));player.addEffect(new MobEffectInstance(GuabaPotions.THUNDER_GUABA,200));

@@ -56,6 +56,7 @@ public final class PortProbe {
             var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "PortProbe"));
             player.setPos(8, 100, 8);
             registrationAndGuide(level, player);
+            ContentChecks.run(level);
             machines(level);
             brewing(level);
             effects(level);
@@ -82,7 +83,7 @@ public final class PortProbe {
         check(bookStack.getItem().use(level, player, InteractionHand.MAIN_HAND).getResult().consumesAction(), "server guide use");
         try (var reader = new InputStreamReader(Objects.requireNonNull(GuideBook.class.getResourceAsStream("/assets/pinkkicore/guide/zh_cn.json")), StandardCharsets.UTF_8)) {
             var book = GuideBook.read(reader);
-            check(book.entries().size() == 7, "guide chapters");
+            check(book.entries().size() == 8, "guide chapters");
             check(book.entries().stream().anyMatch(e -> e.matches("六面")), "Chinese search");
             for (var entry : book.entries()) for (var block : entry.blocks()) if (block.type().equals("recipe")) {
                 if (level.getRecipeManager().byKey(id(block.id())).isPresent()) continue;

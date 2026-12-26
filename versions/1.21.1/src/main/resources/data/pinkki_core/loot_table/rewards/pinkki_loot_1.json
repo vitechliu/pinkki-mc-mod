@@ -1,0 +1,287 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba",
+          "weight": 100,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 64
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:thunder_guaba",
+          "weight": 30,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:pinkki_nm",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:precision_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:swiftness_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:dexterity_covenant",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:arcane_covenant",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:fortitude_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:convergence_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:foresight_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:miracle_covenant",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:cloud_dream",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:nether_dream",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:snake_skin",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:new_egg",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:xingke_sauce",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:shattered_rain",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:maliss_tb_11",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:niumato",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "pinkkicore:guaba"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "pinkkicore:thunder_guaba"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:galgame_arcade",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:pink_blessing",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:sunseed_loci",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:thunder_guaba_dragon_egg",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:guaba_dragon_egg",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:zhaoba",
+          "weight": 15
+        }
+      ]
+    }
+  ]
+}

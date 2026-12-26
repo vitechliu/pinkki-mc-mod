@@ -1,0 +1,18 @@
+{
+  "type": "pinkkicore:guaba_conversion",
+  "ingredient": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "minecraft:beds"
+    },
+    "subtracted": {
+      "item": "pinkkicore:guaba_bed"
+    }
+  },
+  "input_count": 1,
+  "guaba_cost": 1,
+  "result": {
+    "count": 1,
+    "id": "pinkkicore:guaba_bed"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "targets": {
     "1.21.1": {
-      "source_fingerprint": "e3bffa774dcc5e6eb69e4d32cd9d8a93bc4786ebd39aae297da991b71f00d35a",
-      "target_fingerprint": "d85cae3167525bba80b777c97620ab38b7e7bde7763416c1136a6f431d6352b7",
-      "source_ref": "d6b904154d8c64b1241a1b1f837cd0ec1a9d224b",
-      "evidence": ".local/porting-1.21.1-compatibility-verification.log",
-      "recorded_at": "2026-10-29T00:02:41.529027+08:00"
+      "source_fingerprint": "042f811e9f47595e58f7ed6464826cd0f692fae34f3fc4d68fac078f377f9802",
+      "target_fingerprint": "110ef2ea492450d3c8ce62fb9437e7e90d93148788d086684a61818620a171aa",
+      "source_ref": "918673a64fca4abd669579fd333e3d081345aea0",
+      "evidence": ".local/porting-1.21.1-verification.log",
+      "recorded_at": "2026-12-27T01:14:41.965634+08:00"
     },
     "1.19.1": {
       "source_fingerprint": "e3f7a1922d464080b413ba94f4ba1548987b0207f3fe02531bef457a04608bab",

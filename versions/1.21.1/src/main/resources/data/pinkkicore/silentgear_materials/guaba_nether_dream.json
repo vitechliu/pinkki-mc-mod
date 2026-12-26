@@ -1,0 +1,67 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "item": "pinkkicore:guaba_nether_dream"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFA77840",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.pinkkicore.guaba_nether_dream"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 275,
+      "armor_durability": 16.5,
+      "enchantment_value": 14.0,
+      "harvest_speed": 6.0,
+      "attack_damage": 2.5,
+      "magic_damage": 1.0,
+      "attack_speed": 0.0,
+      "attack_speed/axe": -0.1,
+      "attack_speed/hoe": 0.0,
+      "ranged_damage": 1.0,
+      "draw_speed": 0.1,
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 1.1,
+      "armor": 16,
+      "armor/helmet": 2.0,
+      "armor/chestplate": 7,
+      "armor/leggings": 5.0,
+      "armor/boots": 2.0,
+      "magic_armor": 6.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      },
+      "traits": [
+        {
+          "trait": "pinkkicore:guaba_touch",
+          "level": 1,
+          "conditions": []
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "traits": [
+        {
+          "trait": "pinkkicore:guaba_touch",
+          "level": 1,
+          "conditions": []
+        }
+      ]
+    }
+  }
+}

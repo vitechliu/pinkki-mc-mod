@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:dirt_path",
+    "minecraft:mycelium",
+    "minecraft:crimson_nylium",
+    "minecraft:warped_nylium",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "minecraft:podzol"
+  ]
+}

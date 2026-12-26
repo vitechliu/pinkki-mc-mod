@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "pinkkicore:za_fish"
+  },
+  "result": {
+    "id": "pinkkicore:cooked_za_fish"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

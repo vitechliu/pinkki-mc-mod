@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "pinkkicore:zone_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "pinkkicore:zone_ingot"
+  }
+}
