@@ -58,7 +58,8 @@ export default defineConfig({
         { text: '旮旯游戏机', link: '/galgame#galgame-arcade' },
         { text: '牛魔台', link: '/niumo#niumo-table' },
         { text: '牛魔加工线', link: '/niumo#niumo-line' },
-        { text: '圣天树仪式', link: '/sunseed#ritual' }
+        { text: '圣天树仪式', link: '/sunseed#ritual' },
+        { text: '伍神像', link: '/work-blocks#wu-statue' }
       ] },
       { text: '武器与饰品', link: '/equipment', items: [
         { text: '瓜巴剑', link: '/equipment#guaba-sword' },

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伍神像 · 沉思 · 3D 审阅</title>
+<style>
+  :root{--foreground:#30253d;--border:#b6a6bb;--destructive:#aa264b}
+  body{margin:24px auto;padding:0 18px;max-width:840px;font:15px system-ui,sans-serif;color:var(--foreground);background:#f6eff6}
+  button,select{margin:4px;padding:7px 11px;font:inherit;border:1px solid var(--border);border-radius:5px;background:#fcf8fc;color:inherit}
+  #galgame-canvas{width:100%;height: min(63vh,500px);min-height:300px;display:block;background:#fefaff;touch-action:none;cursor:grab}
+  #galgame-canvas:active{cursor:grabbing}
+  #galgame-time{width:min(380px,100%)}
+</style>
+<main id="galgame-model-review">
+<h1>伍神像 · 沉思</h1>
+<select id="galgame-model" hidden><option value="wu_statue">伍神像</option></select><p>拖动旋转 · 滚轮缩放</p>
+<canvas id="galgame-canvas" aria-label="三维模型，拖动旋转，滚轮缩放"></canvas>
+<p id="galgame-error" role="alert" hidden></p>
+<nav aria-label="相机视角">
+<button data-view="three">斜前方</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button>
+</nav>
+<div id="galgame-motion-controls">
+<label>动作 <select id="galgame-motion"><option value="static">静态</option><option value="idle">待机</option><option value="walk">行走</option></select></label>
+<button id="galgame-play">播放</button>
+<br><label for="galgame-time">时间 <span id="galgame-time-label"></span></label>
+<input id="galgame-time" type="range" min="0" max="0" step="0.01">
+</div>
+</main>
+<script id="galgame-payload" type="application/json">{"wu_statue":{"model":{"credit":"PinkkiCore","textures":{"atlas":"pinkkicore:block/wu_statue","particle":"pinkkicore:block/wu_statue"},"elements":[{"name":"plinth","from":[1,0,1],"to":[15,1,15],"faces":{"north":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"south":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"east":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"west":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"up":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"down":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"}}},{"name":"gilded seam","from":[1.4,1,1.4],"to":[14.6,1.25,14.6],"faces":{"north":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"south":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"east":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"west":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"up":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"down":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"}}},{"name":"upper step","from":[1.75,1.25,1.75],"to":[14.25,2,14.25],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"seal 1","from":[3.55,0.35,0.88],"to":[4.45,1.24,1.05],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}},{"name":"seal 2","from":[5.55,0.35,0.88],"to":[6.45,1.24,1.05],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}},{"name":"seal 3","from":[7.55,0.35,0.88],"to":[8.45,1.24,1.05],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}},{"name":"seal 4","from":[9.55,0.35,0.88],"to":[10.450000000000001,1.24,1.05],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}},{"name":"seal 5","from":[11.55,0.35,0.88],"to":[12.450000000000001,1.24,1.05],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}},{"name":"seat","from":[4,2,8],"to":[12,5.5,13.4],"faces":{"north":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"south":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"east":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"west":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[0.0,0.0,4.0,4.0],"texture":"#atlas"}}},{"name":"seat cap","from":[3.65,5.5,7.6],"to":[12.35,6.2,13.7],"faces":{"north":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"},"south":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"},"east":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"},"west":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"},"up":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"},"down":{"uv":[8.0,4.0,12.0,8.0],"texture":"#atlas"}}},{"name":"folded robe","from":[5,6.2,8.4],"to":[11,7.7,12.6],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"right thigh","from":[8.2,6,4.3],"to":[11,7.9,10.1],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"left thigh","from":[4.75,5.65,5.5],"to":[7.6,7.55,9.9],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"right shin","from":[8.6,3.1,4.7],"to":[10.9,6,6.9],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"left shin","from":[4.8,3.1,6],"to":[7.1,5.65,8],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"right foot","from":[8.45,2,3.15],"to":[11.15,3.1,7],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"left foot","from":[4.55,2,4.55],"to":[7.3,3.1,8.15],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"waist","from":[5.4,7.7,8],"to":[10.6,9,12.1],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"belt","from":[5.25,8,7.9],"to":[10.75,8.4,12.2],"faces":{"north":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"south":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"east":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"west":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"up":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"down":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"}}},{"name":"chest","from":[5.2,9,7],"to":[10.8,10.75,11.65],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"shoulders","from":[4.35,10.1,6.25],"to":[11.65,11.6,10.9],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"neck","from":[6.5,11.6,6.5],"to":[9.5,12.35,9.6],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"head","from":[5.65,11.65,3.9],"to":[10.35,15.65,8.85],"faces":{"north":{"uv":[12.0,4.0,16.0,8.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"hair","from":[5.45,15.3,3.7],"to":[10.55,16,9.1],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"nape","from":[5.55,12.75,8.85],"to":[10.45,15.3,9.05],"faces":{"north":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"south":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"east":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"west":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"up":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"},"down":{"uv":[4.0,0.0,8.0,4.0],"texture":"#atlas"}}},{"name":"left upper arm","from":[3.45,8.3,6.7],"to":[5.2,11.1,9.65],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"left elbow","from":[3.55,7.55,5.1],"to":[5.45,9.1,7.5],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"resting hand","from":[4.25,7.6,4.4],"to":[7.4,8.65,6.15],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"right upper arm","from":[10.5,8.9,5.7],"to":[12.45,11.4,8.6],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"right elbow","from":[9.8,7.9,4.65],"to":[12.15,9.55,6.65],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"raised forearm","from":[9.15,8.45,3.7],"to":[10.95,10.65,5.45],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"bracelet","from":[9,10.25,3.55],"to":[11.05,10.7,5.6],"faces":{"north":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"south":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"east":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"west":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"up":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"},"down":{"uv":[0.0,4.0,4.0,8.0],"texture":"#atlas"}}},{"name":"thumb","from":[8.3,10.7,3.8],"to":[10.25,11.65,5.55],"faces":{"north":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"south":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"east":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"west":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"up":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"},"down":{"uv":[8.0,0.0,12.0,4.0],"texture":"#atlas"}}},{"name":"chin on knuckles","from":[7.2,10.85,2.95],"to":[9.8,12.05,4.3],"faces":{"north":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"south":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"east":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"west":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"up":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"},"down":{"uv":[12.0,0.0,16.0,4.0],"texture":"#atlas"}}},{"name":"ring","from":[8,10.78,2.84],"to":[8.55,12.12,3.6],"faces":{"north":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"south":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"east":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"west":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"up":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"},"down":{"uv":[4.0,4.0,8.0,8.0],"texture":"#atlas"}}}],"display":{"gui":{"rotation":[22,210,0],"translation":[0,0,0],"scale":[0.78,0.78,0.78]},"ground":{"scale":[0.4,0.4,0.4],"translation":[0,2,0]},"fixed":{"scale":[0.7,0.7,0.7]}}},"texture":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEqElEQVR4nO3dz2scZRzH8WfNqpe2aoylSWNS0i7NJgZrTLM9RG8GLBWCPYReBKUQ2r+gBHowB3/9AcFjEbGnXqLUkty0BxdCfpB2N7I9mGSJEsFC7aFaQ2UC207afSbPTJ55vrOZ9+vQkt3M8xQ+33m+s7PP0MzEyIVHStBQV6vk9Kq7+yXR+Vvzr4nOn/X++Lm8IDL56v17aqhrVN1cKovMP/fHn2qy+wNVml0Rmb9YqarxiRFVKd4RmX/ul9/Uc/4wJHlhSCpWqqLze2FIeFwAHfsOKEn9h2SXwkKuXXT+/lNHZAsA6UQBpBwFkHIUQMpFLoB38ieUpKG+vOj8PQOdovPnCsfiLwAvZF3QLu4deCHrgnZx76BnoFMbtIt7B17IuqBt3TvYuhGkYztkfzGZjG07ZH8xmYxdshyyv5hMxrZ9g8hfTLWxAwsgasi6cF2tGrpwXa0aJU24rlYNXeHUez3SNQCtoXPPtIZslOXa1ZmsO3Ndncm6UF2FrAvVZmvIuuz/YcaMo/+HGbMUQ/8PM2Yc/d9aC9ChNXQ2XGuwehEo9bVyjdTXyjVSXyvvZtXgTmDKUQApRwGkHAWQcs8UgLc1THJ7mLc1THJ7WLFSFd0e5m0Nc7k97JlPAba3hvmLyWRs21vD/MVkMnbB8tYwfzGZjG17a5i/mOqNnbUVsi5cF3sNvZB14brYa1isVLXhuthr6IWsK5ydCsr4GiCoNbgKWdcaXIVc1LQGVyHrWsNuVo2s6XLtKmRdqK5C1oXqKmRdqHHtGs7G3f/DjBlH/w8zZiGG/h9mzDj6v7UWoENrqDZ0azC6CKQ1VPdsazAqAJ4aald79akh7gSmXOb44V7Rx8PzzbKPh59saRad/+ir+0Tnzzy6uyBaAFMvvyI5vVo5+6Xo/C2ZB6Lzb10DPFyeEZn8+yuzKvv1V+ry/A2R+demltWnSqnyusyj2ZW//laf9OWUJK4BfGGkkfXnAhpVrnm/agSLGxuB77958GCo8SiABvTF5Pt1X7908cfQY1EAwl58YXsE//z7n9Fxbyxtb1m3+vZHmo8CSJj+wY7A9xd/eNICLp47vfX35NXrxsffXljf9jMXgSnHChBRvu2I2MfHGv+ZHxUFsEPInnpBS4dv2vN3QgEEsB1yraB2O3aUq30dCsBha7BRUB+fGVA2cREYMWT/2Zyk1hAWK0CE5brRQg5CATjs/6ZjTl+/Hfj+8Olea8fRAlLeGlgBLEpqyEEogATSLfFxHEcBJND4Nz8Fvv/ZR+9aO45rgJRjBRD24blB9Wt5+4Ml334+GnjMavn3uq+bHNd7ou3xz0u31ikA3dYwyR1CuoDjOI4V4Cm2g/fvNUzitjMKwFLIunCTGLofBWChNbgOeXqm/h2/4ff4GBjbcp1L+JkcFStAzP0/jsKJcqbrcB/AQsi6h0oaYdVgBUh5a6AADCQh5NL8Wqjf73nrdaPfowWkXOba2Kjo4+HnW5/cmpTw9nezovOPFcz++7umh5uhxt18vinivwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKiQ/gelF+pPvVV2mAAAAABJRU5ErkJggg==","height":16}}</script>
+<script>
+(() => {
+  const root = document.getElementById('galgame-model-review');
+  const $ = id => root.querySelector('#galgame-' + id);
+  const assets = JSON.parse(document.getElementById('galgame-payload').textContent);
+  const canvas = $('canvas');
+  let data, bones, tw, th;
+  let textureToken = 0;
+  let modelScale = 1, center = 15;
+  function model(name) {
+    modelScale = name === 'big_zhang' ? 2 : 1;
+    data = assets[name === 'big_zhang' ? 'zhang' : name];
+    center = data.height * modelScale / 2;
+    tw = th = 128;
+    bones = data.geometry?.bones || [{name:'block',pivot:[0,0,0],cubes:data.model.elements.map(element => ({
+      origin:[element.from[0]-8,element.from[1],element.from[2]-8],
+      size:element.to.map((coordinate,i)=>coordinate-element.from[i]),
+      uv:Object.fromEntries(Object.entries(element.faces).map(([face,{uv:[u,v,x,y]}]) =>
+        [face,{uv:[u*8,v*8],uv_size:[(x-u)*8,(y-v)*8]}]))
+    }))}];
+    root.dataset.textureReady='false';
+    const token = ++textureToken;
+    const image = new Image();
+    image.onload=()=>{
+      if (token !== textureToken) return;
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      root.dataset.textureReady='true';
+    };
+    image.onerror=()=>error('贴图载入失败。');
+    image.src=data.texture;
+  }
+  const gl = canvas.getContext('webgl', {antialias:true, alpha:true, preserveDrawingBuffer:true});
+  const error = message => { $('error').hidden=false; $('error').textContent=message; };
+  if (!gl) { error('浏览器未提供 WebGL，请在 Blockbench 中打开源模型审阅。'); return; }
+  const vertexSource = `attribute vec3 aPosition; attribute vec3 aNormal; attribute vec2 aUV;
+    uniform mat4 uMVP; varying vec2 vUV; varying float vLight;
+    void main(){gl_Position=uMVP*vec4(aPosition,1.0);vUV=aUV;
+      vLight=0.72+0.28*max(0.0,dot(normalize(aNormal),normalize(vec3(-0.4,0.85,-0.65))));}`;
+  const fragmentSource = `precision mediump float; uniform sampler2D uTexture; uniform float uMode;
+    uniform vec4 uColor; varying vec2 vUV; varying float vLight;
+    void main(){if(uMode>1.5){float a=pow(max(0.0,1.0-length(vUV)),2.0)*uColor.a;gl_FragColor=vec4(uColor.rgb,a);}
+      else if(uMode>0.5){gl_FragColor=uColor;}else{vec4 c=texture2D(uTexture,vUV);if(c.a<0.1)discard;gl_FragColor=vec4(c.rgb*vLight,c.a);}}`;
+  function shader(type, source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+  const program=gl.createProgram();
+  try {gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}
+  catch(e){error(e.message);return;}
+  gl.useProgram(program);
+  const loc={};['aPosition','aNormal','aUV'].forEach(n=>loc[n]=gl.getAttribLocation(program,n));
+  ['uMVP','uMode','uColor','uTexture'].forEach(n=>loc[n]=gl.getUniformLocation(program,n));
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  for(const [name,size,offset] of [['aPosition',3,0],['aNormal',3,12],['aUV',2,24]]){gl.enableVertexAttribArray(loc[name]);gl.vertexAttribPointer(loc[name],size,gl.FLOAT,false,32,offset);}
+  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([230,228,194,255]));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.uniform1i(loc.uTexture,0);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const identity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  const multiply=(a,b)=>{const c=Array(16).fill(0);for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)c[col*4+row]+=a[k*4+row]*b[col*4+k];return c;};
+  const translate=v=>{const m=identity();m[12]=v[0];m[13]=v[1];m[14]=v[2];return m;};
+  const scale=v=>[v[0],0,0,0,0,v[1],0,0,0,0,v[2],0,0,0,0,1];
+  function rotation(v){const [x,y,z]=v.map(n=>n*Math.PI/180),cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z);
+    return multiply([cz,sz,0,0,-sz,cz,0,0,0,0,1,0,0,0,0,1],multiply([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1],[1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1]));}
+  const point=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+  const sub=(a,b)=>a.map((n,i)=>n-b[i]);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const normal=a=>{let l=Math.hypot(...a)||1;return a.map(n=>n/l);};
+  const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
+  function view(eye,target){const z=normal(sub(eye,target)),x=normal(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+  function perspective(aspect){const f=1/Math.tan(42*Math.PI/360),near=.1,far=200;return [f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0];}
+  function pivotTransform(p,r,s=[1,1,1],t=[0,0,0]){return multiply(translate(p.map((n,i)=>n+t[i])),multiply(rotation(r),multiply(scale(s),translate(p.map(n=>-n)))));}
+  let state={motion:'static',yaw:-.58,pitch:.23,distance:53,time:0};
+  model('wu_statue');
+  let playing=false,last=0,drag=null;
+  function sample(channel,time,base){if(!channel)return base;const entries=Object.entries(channel).map(([t,v])=>[+t,v]).sort((a,b)=>a[0]-b[0]);
+    if(time<=entries[0][0])return entries[0][1];for(let i=1;i<entries.length;i++){const [t,b]=entries[i],[p,a]=entries[i-1];if(time<=t){const f=(time-p)/(t-p);return a.map((n,j)=>n+(b[j]-n)*f);}}return entries[entries.length-1][1];}
+  const selectedAnimation=()=>data.animations?.['animation.zhang.'+state.motion];
+  function matrices(){const result={};const animation=selectedAnimation();
+    const world=scale([modelScale,modelScale,modelScale]);
+    for(const bone of bones){const a=animation?.bones[bone.name]||{};const r=sample(a.rotation,state.time,[0,0,0]).map((n,i)=>n+(bone.rotation?.[i]||0));
+      result[bone.name]=multiply(result[bone.parent]||world,pivotTransform(bone.pivot,r,sample(a.scale,state.time,[1,1,1]),sample(a.position,state.time,[0,0,0])));
+    }
+    return result;}
+  function draw(vertices,mode,color,primitive=gl.TRIANGLES){gl.uniform1f(loc.uMode,mode);gl.uniform4fv(loc.uColor,color);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);gl.drawArrays(primitive,0,vertices.length/8);}
+  function rgba(css,alpha){const swatch=document.createElement('span');swatch.style.color=css;root.appendChild(swatch);const value=getComputedStyle(swatch).color;swatch.remove();
+    const c=document.createElement('canvas');c.width=c.height=1;const ctx=c.getContext('2d');ctx.fillStyle=value;ctx.fillRect(0,0,1,1);const p=ctx.getImageData(0,0,1,1).data;return [p[0]/255,p[1]/255,p[2]/255,alpha];}
+  let groundColor,lineColor;
+  function refreshColors(){groundColor=rgba('var(--foreground)',.055);lineColor=rgba('var(--border)',.5);}
+  refreshColors();new MutationObserver(refreshColors).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshColors);
+  function render(){const ratio=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const eye=[Math.sin(state.yaw)*Math.cos(state.pitch)*state.distance,center+Math.sin(state.pitch)*state.distance,-Math.cos(state.yaw)*Math.cos(state.pitch)*state.distance];
+    gl.uniformMatrix4fv(loc.uMVP,false,new Float32Array(multiply(perspective(w/h),view(eye,[0,center,0]))));
+    const ground=[];for(const p of [[-20,0,-15],[20,0,-15],[20,0,15],[-20,0,-15],[20,0,15],[-20,0,15]])ground.push(...p,0,1,0,0,0);draw(ground,1,groundColor);
+    const grid=[];for(let i=-16;i<=16;i+=4){for(const p of [[i,.015,-12],[i,.015,12],[-16,.015,i],[16,.015,i]])grid.push(...p,0,1,0,0,0);}draw(grid,1,lineColor,gl.LINES);
+    const mats=matrices();
+    const vertices=[];
+    for(const bone of bones){for(const cube of bone.cubes||[]){const [x0,y0,z0]=cube.origin,[x1,y1,z1]=cube.origin.map((n,i)=>n+cube.size[i]);
+      const faces={north:[[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],south:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],east:[[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],west:[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],up:[[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],down:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]};
+      const m=cube.rotation?multiply(mats[bone.name],pivotTransform(cube.pivot,cube.rotation)):mats[bone.name];
+      for(const [face,points] of Object.entries(faces)){const world=points.map(p=>point(m,p)),n=normal(cross(sub(world[1],world[0]),sub(world[2],world[0]))),uv=cube.uv[face];
+        const u=(uv.uv[0]+.25)/tw,v=(uv.uv[1]+.25)/th,U=(uv.uv[0]+uv.uv_size[0]-.25)/tw,V=(uv.uv[1]+uv.uv_size[1]-.25)/th,coords=[[u,V],[U,V],[U,v],[u,v]];
+        for(const i of [0,1,2,0,2,3])vertices.push(...world[i],...n,...coords[i]);}}}
+    draw(vertices,0,[1,1,1,1]);
+    root.dataset.rendered='true';root.dataset.motion=state.motion;root.dataset.angle=state.yaw.toFixed(3);root.dataset.zoom=state.distance.toFixed(3);root.dataset.time=state.time.toFixed(3);
+  }
+  function updateControls() {
+    const length=selectedAnimation()?.animation_length||0;
+    $('motion').value=state.motion;
+    $('motion-controls').hidden=!data.animations;
+    $('time').max=length;
+    $('time').disabled=!length;
+    $('time').value=state.time;
+    $('time-label').textContent=state.time.toFixed(2)+' / '+length.toFixed(2)+' 秒';
+    $('play').textContent=playing?'暂停':'播放';
+    $('play').setAttribute('aria-pressed',String(playing));
+  }
+  const fit=()=>data.height*2.25;
+  $('model').addEventListener('change',event=>{
+    model(event.target.value);state.distance=fit();state.motion='static';state.time=0;playing=false;updateControls();
+  });
+  $('motion').addEventListener('change',e=>{state.motion=e.target.value;state.time=0;playing=false;updateControls();});
+  $('play').addEventListener('click',()=>{
+    if(state.motion==='static')state.motion='idle';
+    if(state.time>=selectedAnimation().animation_length)state.time=0;
+    playing=!playing;updateControls();
+  });
+  $('time').addEventListener('input',e=>{state.time=+e.target.value;playing=false;updateControls();});
+  root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+    state.yaw={three:-.58,front:0,side:Math.PI/2,back:Math.PI}[button.dataset.view];
+    state.pitch=button.dataset.view==='three'?.23:.08;
+  }));
+  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch};canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(drag){state.yaw=drag.yaw+(e.clientX-drag.x)*.008;state.pitch=Math.max(-.5,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*.006));}});
+  canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();state.distance=Math.max(fit()*.55,Math.min(fit()*2.3,state.distance*Math.exp(e.deltaY*.001)));
+  },{passive:false});
+  updateControls();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing){const a=selectedAnimation();state.time+=dt;if(state.time>a.animation_length){if(a.loop)state.time%=a.animation_length;else{state.time=a.animation_length;playing=false;}}updateControls();}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+})();
+</script>
+</html>

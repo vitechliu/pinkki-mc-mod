@@ -116,6 +116,29 @@ def verify_neoforge(archive, deps):
     print('OK 1.21.1 complete classes/resources, native recipe/loot/tag/condition schemas, Java 21, external dependencies and offline guide')
 
 
+def verify_wu_ring(archive, resources):
+    mixin = 'pinkkicore.curses.mixins.json'
+    assert mixin in archive.read('META-INF/MANIFEST.MF').decode().replace('\r\n ', '')
+    files = (mixin, 'data/curios/tags/items/pinkki.json', 'data/pinkkicore/recipes/wu_statue.json',
+             'data/pinkkicore/loot_tables/blocks/wu_statue.json', 'data/pinkkicore/tags/damage_type/percentage_health.json',
+             'assets/pinkkicore/blockstates/wu_statue.json', 'assets/pinkkicore/models/block/wu_statue.json',
+             'assets/pinkkicore/models/item/wu_statue.json', 'assets/pinkkicore/textures/block/wu_statue.png',
+             'assets/pinkkicore/models/item/wu_ring.json', 'assets/pinkkicore/models/item/ring_of_five_curses.json',
+             'assets/pinkkicore/textures/item/ring_of_five_curses.png')
+    for path in files:
+        assert archive.read(path) == (resources / path).read_bytes(), path
+    slots = json.loads(archive.read('data/curios/tags/items/pinkki.json'))['values']
+    assert {'pinkkicore:wu_ring', 'pinkkicore:ring_of_five_curses'} <= set(slots)
+    for locale in ('zh_cn', 'en_us'):
+        lang = json.loads(archive.read(f'assets/pinkkicore/lang/{locale}.json'))
+        assert lang['item.pinkkicore.wu_ring'] != lang['item.pinkkicore.ring_of_five_curses']
+        assert lang['block.pinkkicore.wu_statue']
+        for curse in ('malice', 'terror', 'anger', 'hatred', 'despair'):
+            for suffix in ('', '.penalty', '.reward'):
+                assert lang[f'curse.pinkkicore.{curse}{suffix}']
+    assert not any(path.startswith('pinkkicore/test/') for path in archive.namelist())
+
+
 def verify_niumo_create(archive, deps, resources):
     for mod in ('create', 'create_connected'):
         assert not deps.get(mod, {}).get('mandatory'), f'{mod} must be optional'
@@ -182,6 +205,7 @@ def main():
                 assert json.loads(archive.read(f'assets/pinkkicore/models/item/{item}.json'))['textures']['layer0'] == 'pinkkicore:item/' + item
             resources = ROOT / 'versions/1.20.1/src/main/resources'
             verify_niumo_create(archive, deps, resources)
+            verify_wu_ring(archive, resources)
             for entity_id in ('bullman', 'lao_cai'):
                 for path in (f'geo/{entity_id}.geo.json', f'animations/{entity_id}.animation.json', f'textures/entity/{entity_id}.png'):
                     resource = 'assets/pinkkicore/' + path

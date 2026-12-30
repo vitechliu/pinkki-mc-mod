@@ -45,7 +45,7 @@ def main():
     for path in (artifact, probe, gecko, *(path.resolve(strict=True) for path in args.extra_mod)):
         shutil.copy2(path, mods / path.name)
     (run / 'server.properties').write_text(
-        'server-ip=127.0.0.1\nserver-port=25587\nlevel-name=accessory-test-world\n'
+        'server-ip=127.0.0.1\nserver-port=0\nlevel-name=accessory-test-world\n'
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'
         'difficulty=hard\nenable-rcon=false\nenable-query=false\nonline-mode=false\n')
     phase = 'prepare' if args.check_restart else 'single'
@@ -94,7 +94,7 @@ def boot(run, artifact, gecko, extra_mods, phase):
                 ready |= 'Done (' in line
                 passed |= 'ACCESSORY_PROBE PASS' in line
                 stopped |= 'Stopping server' in line
-                errors |= '/ERROR]' in line or 'ACCESSORY_PROBE FAIL' in line
+                errors |= ('/ERROR]' in line or 'ACCESSORY_PROBE FAIL' in line or 'B1_UNMASKED_SENTINEL' in line)
                 if 'ACCESSORY' in line:
                     print(line.strip(), flush=True)
                 if (passed or 'ACCESSORY_PROBE FAIL' in line) and not sent:

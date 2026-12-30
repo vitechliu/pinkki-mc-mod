@@ -81,6 +81,13 @@ final class CatPursuitChecks {
             var id = ForgeRegistries.ENTITY_TYPES.getKey(type);
             if (!id.getNamespace().equals("pinkkicore") || type.getCategory() == MobCategory.MISC) continue;
             var egg = ForgeSpawnEggItem.fromEntityType(type);
+            if (type == ModEntities.LITTLE_WHITE_RAT.get() || type == ModEntities.WHITE_SAINT_EMPEROR.get()
+                || type == io.github.vitech.pinkkicore.forge.sunseed.Sunseed.SPECTER.get()
+                || type == io.github.vitech.pinkkicore.forge.zone.Zone.SNAKE.get()
+                || type == io.github.vitech.pinkkicore.forge.zone.Zone.SPACE.get()) {
+                check(egg == null, "unexpected encounter egg for " + id);
+                continue;
+            }
             check(egg != null && ForgeRegistries.ITEMS.getKey(egg).equals(new ResourceLocation(id.getNamespace(), id.getPath() + "_spawn_egg")), "egg for " + id);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(egg));
             var result = egg.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));

@@ -1,3 +1,12 @@
+<script setup>
+import wuStatue from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/wu_statue.json'
+const statueItems = {
+  'pinkkicore:pink_block': {name: '粉红块', image: '/images/pink_block.png'},
+  'minecraft:emerald_block': {name: '绿宝石块', image: '/images/minecraft/emerald_block.svg'},
+  'pinkkicore:wu_statue': {name: '伍神像', image: '/images/wu_statue.png'},
+}
+</script>
+
 # 工作方块
 
 ## 瓜巴工作台 {#guaba-workbench}
@@ -37,3 +46,15 @@
 
 中途换料可按「退料」取回已投入的材料。成品槽放不下时会保留整批，取走成品后继续。漏斗可从顶部投料、底部取成品。拆掉机器会掉出其中的材料和成品。
 <!-- /guide-version -->
+
+<!-- guide-target: 1.20.1 -->
+## 伍神像 {#wu-statue}
+
+![伍神像](/images/wu_statue.png)
+
+**1.20.1** 右键神像查看[伍咒之戒](./equipment.md#ring-of-five-curses)的个人进度。戴好新版戒指，选中一项诅咒，核对材料和持有量，点击“提交材料并解咒”。神像从你的背包和快捷栏一次取走所需材料。多人可共用一尊神像。
+
+解除恐怖后，点击左下角的夜视按钮切换夜视。用镐挖下神像可以搬走，解咒进度随玩家保留。
+
+<CraftingRecipe :recipe="wuStatue" :items="statueItems" />
+<!-- /guide-target -->

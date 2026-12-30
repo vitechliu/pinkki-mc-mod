@@ -80,6 +80,7 @@ public final class ModItems {
     public static final RegistryObject<Item> NIUMO_HELMET = ITEMS.register("niumo_helmet", () -> new AccessoryItem("niumo_helmet"));
     public static final RegistryObject<Item> NIUMO_WHISKERS = ITEMS.register("niumo_whiskers", () -> new AccessoryItem("niumo_whiskers"));
     public static final RegistryObject<Item> GALGAME_SOUL = ITEMS.register("galgame_soul", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> WU_RING = ITEMS.register("wu_ring", () -> new AccessoryItem("wu_ring"));
     public static final RegistryObject<Item> RING_OF_FIVE_CURSES = ITEMS.register("ring_of_five_curses",
         () -> new AccessoryItem("ring_of_five_curses"));
     public static final RegistryObject<Item> FAVORITE_PERSON = ITEMS.register("favorite_person",
@@ -190,6 +191,7 @@ public final class ModItems {
             event.accept(MALISS_TB_11);
             event.accept(GUABA_ZA_FISH);
             event.accept(RING_OF_FIVE_CURSES);
+            event.accept(WU_RING);
             event.accept(FAVORITE_PERSON);
             event.accept(NIUMATO);
             event.accept(SILENT_BLADE);

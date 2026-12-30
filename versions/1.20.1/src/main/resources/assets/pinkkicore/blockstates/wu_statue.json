@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pinkkicore:block/wu_statue" },
+    "facing=east": { "model": "pinkkicore:block/wu_statue", "y": 90 },
+    "facing=south": { "model": "pinkkicore:block/wu_statue", "y": 180 },
+    "facing=west": { "model": "pinkkicore:block/wu_statue", "y": 270 }
+  }
+}

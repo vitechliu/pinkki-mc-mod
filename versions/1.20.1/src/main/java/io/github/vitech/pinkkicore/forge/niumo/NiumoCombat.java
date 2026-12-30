@@ -52,13 +52,9 @@ public final class NiumoCombat {
         projectile.getPersistentData().putUUID(SHOT, shooter.getUUID());
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onDamage(LivingDamageEvent event) {
-        LivingEntity victim = event.getEntity();
-        if (!(victim.level() instanceof ServerLevel level) || event.getAmount() <= 0) return;
-
-        Entity direct = event.getSource().getDirectEntity();
-        Entity source = event.getSource().getEntity();
+    public static LivingEntity attacker(ServerLevel level, net.minecraft.world.damagesource.DamageSource damage) {
+        Entity direct = damage.getDirectEntity();
+        Entity source = damage.getEntity();
         Projectile projectile = direct instanceof Projectile shot ? shot : null;
         LivingEntity attacker = source instanceof LivingEntity living ? living : null;
         if (projectile != null && attacker == null) {
@@ -69,6 +65,17 @@ public final class NiumoCombat {
                 attacker = living;
             }
         }
+        return attacker;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onDamage(LivingDamageEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (!(victim.level() instanceof ServerLevel level) || event.getAmount() <= 0) return;
+
+        Entity direct = event.getSource().getDirectEntity();
+        Projectile projectile = direct instanceof Projectile shot ? shot : null;
+        LivingEntity attacker = attacker(level, event.getSource());
         if (attacker != null && attacker != victim && victim instanceof NiumoMob.LaoCai laoCai) {
             laoCai.setTarget(attacker);
         }

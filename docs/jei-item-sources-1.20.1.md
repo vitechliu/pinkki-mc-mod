@@ -13,7 +13,7 @@
 1. **牛魔台加工。** 牛魔台方块本身有合成页，加工类型却没有 JEI 分类。现有插件对牛魔台只登记了界面占用区域。一个从配方管理器读取数据的加工分类即可展示全部六条：水瓶 → 喷溅型牛魔药水、瓜巴 → 牛魔、旮旯之魂 → 魔人之魂、生肉标签 → 生牛肉、熟肉标签 → 牛排、8 金苹果 → 1 附魔金苹果。应保留输入数量、标签可选项与药水 NBT，才能在正确药水上反查。[六条配方](../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/niumo_table/) · [JEI 注册](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/client/jei/GuabaJeiPlugin.java)
 2. **生物掉落与环境交互。** 张哥之爱、沉默之核、串子、愁神之泪、爪子都卡在击杀来源；碎玻璃和雨水则卡在碎雨相的两种原料。可分别展示生物、数量与概率，以及采集工具和天气条件。云梦、冥梦虽已出现在投鱼页，真正可稳定复现的睡眠条件更值得单独展示。[实体掉落表](../versions/1.20.1/src/main/resources/data/pinkkicore/loot_tables/entities/) · [雨水与爪子事件](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/item/RainAndClawEvents.java) · [碎玻璃](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/item/GlassShardsLootModifier.java) · [睡眠奖励](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/dream/DreamSleep.java)
 3. **种植与交易。** 成熟作物每株抽一次主产物，瓜巴、地灵、瓜巴圣天树树苗、天双芽的权重分别为 50%、30%、10%、10%；返种另算。地灵是八桩仪式的原料，天双芽可以交给 Specter 换 2 个紫水晶块，交易方向容易看反。若做交易页，应同时展示其余四笔粉红锭采购。树叶已有四条 JEI 记录，但显示的是固定基础概率；两种树苗、瓜巴种子均受时运影响，剪刀或精准采集会改为收取叶块。[作物掉落](../versions/1.20.1/src/main/resources/data/pinkkicore/loot_tables/blocks/guaba_crop.json) · [交易表](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/sunseed/Specter.java) · [树叶掉落表](../versions/1.20.1/src/main/resources/data/pinkkicore/loot_tables/blocks/)
-4. **自然资源与自动发放。** 矿石、原木、叶块可共用简洁的采集说明；去皮和母树点化应写出右键工具或消耗品。伍咒之戒适合用一条有 Curios 条件的来源说明，写明自动发放即可。[矿脉与树木生成](../versions/1.20.1/src/main/resources/data/pinkkicore/worldgen/placed_feature/) · [去皮与点化](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/sunseed/SunEvents.java) · [发戒逻辑](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/compat/curios/FiveCursesRing.java)
+4. **自然资源与特殊物品。** 矿石、原木、叶块可共用简洁的采集说明；去皮和母树点化应写出右键工具或消耗品。两种戒指均无常规来源。[矿脉与树木生成](../versions/1.20.1/src/main/resources/data/pinkkicore/worldgen/placed_feature/) · [去皮与点化](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/sunseed/SunEvents.java) · [戒指绑定](../versions/1.20.1/src/main/java/io/github/vitech/pinkkicore/forge/compat/curios/FiveCursesRing.java)
 
 ## 药水与联动材料的统计口径
 
@@ -35,7 +35,7 @@
 | 瓜巴圣天树原木 | `guaba_sunavalon_log` | — | 主世界自然生成或种植瓜巴圣天树后砍取 |
 | 粉红矿石 | `pink_ore` | — | 主世界地下矿脉，以铁级以上精准采集镐取得矿石方块 |
 | 雨水 | `rainwater` | — | 身处露天降雨处，手持玻璃瓶对空气右键，瞄准处不能有方块或水源 |
-| 伍咒之戒 | `ring_of_five_curses` | — | 安装 Curios 后，首次发放时自动装备到粉饰槽；已有角色也可获一次 |
+| 原始伍咒之戒、伍咒之戒 | `ring_of_five_curses`、`wu_ring` | — | 无常规来源，Curios 提供佩戴槽位 |
 | 沉默之核 | `silence_core` | — | 默感死亡掉 1–3 个 |
 | 愁神之泪 | `sorrow_tear` | — | 浇愁猫死亡固定掉 1 个 |
 | 去皮瓜巴圣天树原木 | `stripped_guaba_sunavalon_log` | — | 用斧右键对应的原木去皮，再采集 |

@@ -11,7 +11,7 @@ ITEM_DETAIL_PAGES = ('tools', 'equipment', 'work-blocks')
 ITEM_IMAGES = {'/images/guaba_charging_station.png': 'pinkkicore:guaba_charging_station', '/images/charged_creeper_spawn_egg.png': 'pinkkicore:charged_creeper_spawn_egg', '/images/thunder_guaba.png': 'pinkkicore:thunder_guaba', '/images/guaba_bow.png': 'pinkkicore:guaba_bow', '/images/guaba_sword.png': 'pinkkicore:guaba_sword', '/images/guaba.png': 'pinkkicore:guaba',
                '/images/guaba_workbench.svg': 'pinkkicore:guaba_workbench'}
 ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
-                    ('guaba_hood', 'pink_blessing', 'ring_of_five_curses', 'pink_ore', 'deepslate_pink_ore', 'raw_pink', 'pink_ingot', 'pink_nugget', 'pink_block', 'raw_pink_block')})
+                    ('guaba_hood', 'pink_blessing', 'wu_statue', 'ring_of_five_curses', 'pink_ore', 'deepslate_pink_ore', 'raw_pink', 'pink_ingot', 'pink_nugget', 'pink_block', 'raw_pink_block')})
 
 
 ITEM_IMAGES.update({
@@ -32,6 +32,9 @@ def read_pages(root, minecraft_version, primary):
         sources += ('guide', 'galgame', 'niumo', 'sunseed', 'jiaochou-cat', 'silence', 'yue-tian-han', 'white-saint', 'structures', 'zone', 'garrison-terminal')
     for page in sources:
         source = (root / 'wiki' / f'{page}.md').read_text()
+        # Unlike shared guide-version sections, these mechanics belong to just one target.
+        source = re.sub(r'<!-- guide-target: ([\d.]+) -->\n(.*?)<!-- /guide-target -->\n?',
+                        lambda match: match[2] if minecraft_version == match[1] else '', source, flags=re.S)
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
                         lambda match: match[2] if minecraft_version == match[1] or (primary and match[1] == "1.20.1") else '', source, flags=re.S)
         source = re.sub(r'<!-- wiki-only -->\n.*?<!-- /wiki-only -->\n?', '', source, flags=re.S)
@@ -93,7 +96,10 @@ def read_pages(root, minecraft_version, primary):
                     continue
                 if path not in ITEM_IMAGES:
                     raise ValueError(f'{page}: add a native item/image mapping for {path}')
-                blocks.append(dict(type='item', id=ITEM_IMAGES[path]))
+                item = ITEM_IMAGES[path]
+                if item == 'pinkkicore:ring_of_five_curses' and minecraft_version == '1.20.1':
+                    item = 'pinkkicore:wu_ring'
+                blocks.append(dict(type='item', id=item))
             elif line.startswith('```') or re.match(r'^\|[\s:|-]+\|$', line):
                 continue
             elif line.startswith('|'):
@@ -231,6 +237,9 @@ def player_chapters(pages, minecraft_version):
         add('niumo-line', '牛魔加工线', part('niumo', 'niumo-line'), required_mods=('create',))
     add('irons-charging', '铁魔法充能', part('recipes', 'irons-charging'), toc=False, required_mods=('irons_spellbooks',))
     add('ritual', '圣天树仪式', part('sunseed', 'ritual'))
+
+    if minecraft_version == '1.20.1':
+        add('wu-statue', '伍神像', part('work-blocks', 'wu-statue'))
 
     chapter('weapons', '武器与饰品')
     add('guaba-sword', '瓜巴剑', part('equipment', 'guaba-sword'), recipe('guaba-sword'))

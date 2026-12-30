@@ -93,6 +93,8 @@ public class ZoneBoss extends NamedPathfinderMob implements GeoEntity {
         }
         if (phase() == 2)
             damage *= Math.min(1f, 0.1f + 0.1f * before);
+        // This pool consumes damage inside LivingDamageEvent before the ordinary health path.
+        damage = io.github.vitech.pinkkicore.forge.curses.Anger.damage(this, source, damage);
         pool = Math.max(0, pool - damage);
         if (human() && attacker != null) {
             flee = 85;

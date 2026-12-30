@@ -73,6 +73,19 @@ public final class AccessoryProbe {
                 grid.setItem(4,new ItemStack(ingot));
                 check(!((net.minecraft.world.item.crafting.CraftingRecipe)recipe).matches(grid,level), "extra ingredient accepted");
             }
+            var statue = io.github.vitech.pinkkicore.forge.curses.WuStatue.ITEM.get();
+            var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) level.getRecipeManager()
+                .byKey(new ResourceLocation("pinkkicore", "wu_statue")).orElseThrow();
+            var recipeGrid = new TransientCraftingContainer(player.inventoryMenu, 3, 3);
+            for (int i = 0; i < 9; i++) recipeGrid.setItem(i, new ItemStack(i == 4 ? net.minecraft.world.item.Items.EMERALD_BLOCK
+                : io.github.vitech.pinkkicore.forge.ore.PinkOreContent.BLOCK_ITEM.get()));
+            check(recipe.matches(recipeGrid, level) && recipe.getResultItem(level.registryAccess()).is(statue), "statue recipe");
+            recipeGrid.setItem(4, ItemStack.EMPTY);
+            check(!recipe.matches(recipeGrid, level), "statue missing center");
+            for (var ring : java.util.List.of(ModItems.WU_RING.get(), ModItems.RING_OF_FIVE_CURSES.get())) {
+                check(ring.getMaxStackSize() == 1 && level.getRecipeManager().getRecipes().stream().noneMatch(
+                    entry -> entry.getResultItem(level.registryAccess()).is(ring)), "ring recipe or size");
+            }
             YueTianHanChecks.run(level);
             AdvancementChecks.run(level);
             CatPursuitChecks.run(level);
@@ -88,6 +101,10 @@ public final class AccessoryProbe {
                 check(!player.getInventory().contains(new ItemStack(ModItems.RING_OF_FIVE_CURSES.get())), "ring given without Curios");
                 check(!player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                     .getBoolean("pinkkicore:five_curses_ring_granted"), "grant consumed without Curios");
+                check(player.getInventory().countItem(ModItems.WU_RING.get()) == 0
+                    && !io.github.vitech.pinkkicore.forge.curses.CurseProgress.wearing(player), "new ring without Curios");
+                var menu = new io.github.vitech.pinkkicore.forge.curses.WuStatueMenu(1, player, player.blockPosition());
+                check(!menu.wearing() && !menu.clickMenuButton(player, 0), "missing Curios statue");
                 check(new ItemStack(ModItems.GUABA_HOOD.get()).getMaxStackSize()==1,"hood size");
                 check(player.addEffect(new MobEffectInstance(GuabaPotions.GUABA.get(),200)),"no-Curios potion behavior");
                 System.out.println("ACCESSORY optional Curios absent + recipes + items PASS");

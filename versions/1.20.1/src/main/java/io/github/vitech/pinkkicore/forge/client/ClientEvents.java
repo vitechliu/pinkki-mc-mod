@@ -26,6 +26,7 @@ public final class ClientEvents {
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            WuStatueScreen.register();
             MenuScreens.register(io.github.vitech.pinkkicore.forge.garrison.GarrisonContent.MENU.get(), TerminalScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.MENU.get(), NiumoTableScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.MENU.get(), CompressorScreen::new);
