@@ -25,6 +25,10 @@
 | 幸运方块（Lucky Block） | `LuckyBlock/` | [alexsocha/luckyblock](https://github.com/alexsocha/luckyblock) | `forge-1.20.1` | [c975ac2b0f00](https://github.com/alexsocha/luckyblock/commit/c975ac2b0f00b19a4d84fce58c846409cf96c998) |
 | Lootr | `Lootr/` | [LootrMinecraft/Lootr](https://github.com/LootrMinecraft/Lootr) | `1.20` | [e791aa92234d](https://github.com/LootrMinecraft/Lootr/commit/e791aa92234dcd2a884376f8a1bf9ea5a0f455d0) |
 | 无尽贪婪：重生（Re:Avaritia） | `Re-Avaritia/` | [Nova-Committee/Re-Avaritia](https://github.com/Nova-Committee/Re-Avaritia) | `forge/1.20.1` | [c8c086caff2b](https://github.com/Nova-Committee/Re-Avaritia/commit/c8c086caff2b9018ac0f8257d2dc80675861468b) |
+| FTB Quests | `FTB-Quests/` | [FTBTeam/FTB-Quests](https://github.com/FTBTeam/FTB-Quests) | `1.20.1/main` | [a74ee04bf80e](https://github.com/FTBTeam/FTB-Quests/commit/a74ee04bf80e7fba2c8475112a07ace4a4abd0a6) |
+| FTB Library | `FTB-Library/` | [FTBTeam/FTB-Library](https://github.com/FTBTeam/FTB-Library) | `1.20.1/main` | [a5e77c17763c](https://github.com/FTBTeam/FTB-Library/commit/a5e77c17763c56b1fda75a11e24849f9fee92fb1) |
+| FTB Teams | `FTB-Teams/` | [FTBTeam/FTB-Teams](https://github.com/FTBTeam/FTB-Teams) | `1.20.1/main` | [f7dcaa9c6645](https://github.com/FTBTeam/FTB-Teams/commit/f7dcaa9c6645ff6d0e0613c48b0836572224c8a6) |
+| Architectury API | `Architectury-API/` | [architectury/architectury-api](https://github.com/architectury/architectury-api) | `1.20` | [22caa2810877](https://github.com/architectury/architectury-api/commit/22caa2810877d03f0653cbcd0e1ea0114fcf6dd0) |
 
 以上源码均已核对 1.20.1 目标或上游兼容声明；Lootr 使用 1.20 编译基线并声明兼容 1.20.1，详见下文。铁魔法使用 `1.20.1-legacy`，其配置版本为 `1.20.1-3.4.0.11`；另一个 `1.20.1-dragon` 分支配置版本为 `1.20.1-3.1.7.1`。应用能源 2 选用 Forge 分支。这里的源码快照不代表对应发行包已经构建或运行验证。
 
@@ -47,6 +51,8 @@ Curios API 对应饰品栏扩展，当前参考版本为 `5.14.1+1.20.1`（Forge
 Lootr 采用官方 `LootrMinecraft/Lootr` 的 `1.20` Forge 维护分支，版本 `0.7.35.94`；同仓库 `1.20.1` 分支配置版本为较旧的 `0.7.30.75`。所选分支 `gradle.properties` 使用 Minecraft `1.20` / Forge `46.0.14` 编译基线，并通过 `curse_versions=1.20, 1.20.1` 声明发行兼容范围；本次未构建或运行验证。主源码位于 `Lootr/src/main/java/noobanidus/mods/lootr/`，可从 `block/entities/` 查找容器实现；许可证为根目录 `LICENSE`（MIT）。
 
 Re:Avaritia 随 `forge/1.20.1` 分支下载的快照配置为 Mod `1.4.4-release`。主源码位于 `Re-Avaritia/src/main/java/committee/nova/mods/avaritia/`，可从 `client/screen/craft/ExtremeCraftScreen.java` 和 `core/singularity/SingularityReloadListener.java` 查找极限合成界面和奇点数据加载。上游 MIT 许可证见根目录 `LICENSE`。
+
+FTB Quests 的 Forge 元数据列出三个必需前置：FTB Library、FTB Teams 和 Architectury API。FTB Teams 依赖 FTB Library 和 Architectury API，FTB Library 也依赖 Architectury API。所选 FTB 分支面向 Minecraft 1.20.1，版本分别为 Quests 2001.4.22、Library 2001.2.13、Teams 2001.3.2。Architectury API 采用 9.2 系列的 `1.20` 分支，编译基线为 1.20，上游配置覆盖 1.20.1。FTB XMod Compat 和 Item Filters 用于可选联动。四个仓库的共享源码在 `common/src/main/java/`，Forge 适配在 `forge/src/main/java/`。FTB 三个分支的 Forge 元数据均标注 All Rights Reserved，Architectury API 的许可证见根目录 `LICENSE.md`。
 
 从 PinkkiCore 根目录搜索；由于 `.local/` 被忽略，`rg` 需要显式加 `--no-ignore`：
 

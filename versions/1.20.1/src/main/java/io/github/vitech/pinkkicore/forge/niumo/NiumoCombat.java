@@ -75,7 +75,7 @@ public final class NiumoCombat {
         boolean melee = attacker != null && direct == attacker &&
             (event.getSource().is(DamageTypes.PLAYER_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK)
                 || event.getSource().is(DamageTypes.MOB_ATTACK_NO_AGGRO));
-        boolean slash = event.getSource().is(NiumatoItem.SLASH);
+        boolean slash = event.getSource().is(NiumatoItem.SLASH) || event.getSource().is(AlloySlash.DAMAGE);
         if (attacker == victim || (!melee && !slash && projectile == null)) return;
 
         boolean offensive;
@@ -88,7 +88,9 @@ public final class NiumoCombat {
             offensive = !slash && (attacker instanceof BingwaEntity || attacker instanceof NiumoMob
                 || wearsWhiskers(attacker) || DreamEquipment.qualifiesAsDemonWeapon(attacker.getMainHandItem()));
         }
-        if (offensive && victim.getHealth() > event.getAmount()) NiumoEffect.apply(victim);
+        if (melee && attacker.getMainHandItem().getItem() instanceof NiumatoItem && ModList.get().isLoaded("create")
+            && victim.getHealth() > event.getAmount()) LingeringNiumo.hit(victim);
+        else if (offensive && victim.getHealth() > event.getAmount()) NiumoEffect.apply(victim);
         if (attacker != null && DreamEquipment.wearsDemonArmor(victim)) NiumoEffect.apply(attacker);
     }
 }

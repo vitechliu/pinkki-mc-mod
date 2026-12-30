@@ -116,6 +116,36 @@ def verify_neoforge(archive, deps):
     print('OK 1.21.1 complete classes/resources, native recipe/loot/tag/condition schemas, Java 21, external dependencies and offline guide')
 
 
+def verify_niumo_create(archive, deps, resources):
+    for mod in ('create', 'create_connected'):
+        assert not deps.get(mod, {}).get('mandatory'), f'{mod} must be optional'
+    assert not any(name.startswith(('com/simibubi/create/', 'com/hlysine/create_connected/'))
+                   for name in archive.namelist()), 'Create and Connected must remain external'
+    manifest = archive.read('META-INF/MANIFEST.MF').decode().replace('\r\n ', '')
+    mixin = 'pinkkicore.create.mixins.json'
+    assert mixin in manifest and archive.read(mixin) == (resources / mixin).read_bytes()
+    loaded = {'type': 'forge:mod_loaded', 'modid': 'create'}
+    for path in ('recipes/niumato.json', 'advancements/recipes/combat/niumato.json'):
+        assert json.loads(archive.read('data/pinkkicore/' + path))['conditions'] == [{'type': 'forge:not', 'value': loaded}]
+    for recipe in (resources / 'data/pinkkicore/recipes/create').glob('*.json'):
+        data = archive.read(recipe.relative_to(resources).as_posix())
+        assert data == recipe.read_bytes() and json.loads(data)['conditions'] == [loaded], recipe
+    loot = json.loads(archive.read('data/pinkki_core/loot_tables/rewards/pinkki_loot_1.json'))
+    assert [e.get('conditions') for pool in loot['pools'] for e in pool['entries']
+            if e.get('name') == 'pinkkicore:niumato'] == [[{'condition': 'pinkkicore:without_create'}]]
+    assets = 'assets/pinkkicore'
+    for item in ('crushed_raw_pink', 'pink_sheet', 'niumo_ingot', 'niumo_nugget', 'niumo_sheet',
+                 'niumo_component', 'incomplete_niumo_mechanism', 'niumo_mechanism', 'niumo_rod',
+                 'niumo_alloy', 'niumo_upgrade_template', 'niumo_alloy_blade', 'niumo_fan_catalyst'):
+        model = f'{assets}/models/item/{item}.json'
+        assert archive.read(model) == (resources / model).read_bytes()
+        if item != 'niumo_fan_catalyst':
+            assert archive.read(f'{assets}/textures/item/{item}.png') == (ROOT / f'wiki/public/images/{item}.png').read_bytes()
+    for path in ('textures/block/niumo_fan_catalyst.png', 'models/block/niumo_fan_catalyst.json',
+                 'blockstates/niumo_fan_catalyst.json', 'textures/mob_effect/lingering_niumo.png'):
+        assert archive.read(f'{assets}/{path}') == (resources / assets / path).read_bytes()
+
+
 def main():
     mc = sys.argv[1]
     loader, major = TARGETS[mc]
@@ -151,6 +181,7 @@ def main():
                 assert archive.read(f'assets/pinkkicore/textures/item/{item}.png').startswith(b'\x89PNG')
                 assert json.loads(archive.read(f'assets/pinkkicore/models/item/{item}.json'))['textures']['layer0'] == 'pinkkicore:item/' + item
             resources = ROOT / 'versions/1.20.1/src/main/resources'
+            verify_niumo_create(archive, deps, resources)
             for entity_id in ('bullman', 'lao_cai'):
                 for path in (f'geo/{entity_id}.geo.json', f'animations/{entity_id}.animation.json', f'textures/entity/{entity_id}.png'):
                     resource = 'assets/pinkkicore/' + path

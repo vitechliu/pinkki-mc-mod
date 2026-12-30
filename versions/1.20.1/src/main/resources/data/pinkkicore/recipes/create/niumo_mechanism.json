@@ -1,0 +1,84 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "pinkkicore:pink_sheet"
+  },
+  "transitionalItem": {
+    "item": "pinkkicore:incomplete_niumo_mechanism"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        },
+        {
+          "item": "pinkkicore:niumo_component"
+        }
+      ],
+      "results": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        },
+        {
+          "item": "create:cogwheel"
+        }
+      ],
+      "results": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        },
+        {
+          "item": "pinkkicore:guaba"
+        }
+      ],
+      "results": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "item": "pinkkicore:incomplete_niumo_mechanism"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "pinkkicore:niumo_mechanism"
+    }
+  ]
+}

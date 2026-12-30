@@ -16,7 +16,7 @@ ITEM_IMAGES.update({f'/images/{name}.png': f'pinkkicore:{name}' for name in
 
 ITEM_IMAGES.update({
     f'/images/{name}.png': f'pinkkicore:{name}'
-    for name in ('guaba_lucky_block', 'guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul', 'zone_soul', 'forgotten_fragment', 'annual_svip7', 'admin_badge', 'owner_badge')
+    for name in ('guaba_lucky_block', 'guaba_bed', 'cloud_dream', 'guaba_cloud_dream', 'nether_dream', 'guaba_nether_dream', 'zhang_fav', 'sorrow_tear', 'guaba_soul', 'chuan_zi', 'silence_core', 'glass_shards', 'rainwater', 'chicken_claw', 'snake_skin', 'new_egg', 'maliss_tb_11', 'shattered_rain', 'za_fish', 'galgame_arcade', 'pinkki_nm', 'niumo_fan_catalyst', 'niumo_table', 'sunavalon_soul', 'galgame_soul', 'demon_soul', 'zone_soul', 'forgotten_fragment', 'annual_svip7', 'admin_badge', 'owner_badge')
 })
 ITEM_IMAGES.update({
     f'/images/{prefix}guaba_dragon_egg.png': f'pinkkicore:{prefix}guaba_dragon_egg'
@@ -35,6 +35,9 @@ def read_pages(root, minecraft_version, primary):
         source = re.sub(r'<!-- guide-version: ([\d.]+) -->\n(.*?)<!-- /guide-version -->\n?',
                         lambda match: match[2] if minecraft_version == match[1] or (primary and match[1] == "1.20.1") else '', source, flags=re.S)
         source = re.sub(r'<!-- wiki-only -->\n.*?<!-- /wiki-only -->\n?', '', source, flags=re.S)
+        if minecraft_version != '1.20.1':
+            source = re.sub(r'<!-- guide-mod: (?:create|create_connected) -->\n.*?<!-- /guide-mod -->\n?', '', source, flags=re.S)
+            source = re.sub(r'<!-- guide-mod: !create -->\n(.*?)<!-- /guide-mod -->\n?', r'\1', source, flags=re.S)
         imports = dict(re.findall(r"import (\w+) from '([^']+\.json)'", source))
         source = re.sub(r'<script setup>.*?</script>', '', source, flags=re.S)
         title = re.search(r'^# (.+)$', source, re.M).group(1)
@@ -64,7 +67,7 @@ def read_pages(root, minecraft_version, primary):
                 blocks.append(dict(type='potion_stats', id=effect))
             elif line.startswith(('<thead', '<tbody', '</table')):
                 continue
-            elif any(f'<{component} ' in line for component in ('CraftingRecipe', 'SunavalonRecipe', 'GuabaConversion', 'GuabaCharging', 'SmeltingRecipe')):
+            elif any(f'<{component} ' in line for component in ('CraftingRecipe', 'CreateProcessing', 'SunavalonRecipe', 'GuabaConversion', 'GuabaCharging', 'SmeltingRecipe')):
                 variable = re.search(r':recipe="(\w+)"', line).group(1)
                 path = (root / 'wiki' / imports[variable]).resolve()
                 relative = path.relative_to(root / 'versions/1.20.1/src/main/resources/data')
@@ -119,7 +122,7 @@ def read_pages(root, minecraft_version, primary):
     return pages
 
 
-def player_chapters(pages):
+def player_chapters(pages, minecraft_version):
     entries = []
     routes = {'guide': 'handbook', 'handbook': 'handbook#reading', 'recipes#guide-book': 'handbook#guide-book'}
 
@@ -224,6 +227,8 @@ def player_chapters(pages):
     add('sword-in-stone', '石中剑', part('galgame', 'sword-in-stone'))
     add('galgame-arcade', '旮旯游戏机', part('galgame', 'galgame-arcade'))
     add('niumo-table', '牛魔台', part('niumo', 'niumo-table'))
+    if minecraft_version == '1.20.1':
+        add('niumo-line', '牛魔加工线', part('niumo', 'niumo-line'), required_mods=('create',))
     add('irons-charging', '铁魔法充能', part('recipes', 'irons-charging'), toc=False, required_mods=('irons_spellbooks',))
     add('ritual', '圣天树仪式', part('sunseed', 'ritual'))
 
@@ -232,6 +237,9 @@ def player_chapters(pages):
     add('guaba-bow', '瓜巴弓', part('equipment', 'guaba-bow'), recipe('guaba-bow'))
     add('silent-blade', '无声之刃', part('silence', 'silent-blade'))
     add('niumato', '牛魔刀', part('niumo', 'niumato'))
+    if minecraft_version == '1.20.1':
+        add('niumo-rod', '牛魔棒', part('niumo', 'niumo-rod'), required_mods=('create',))
+        add('alloy-blade', '牛魔合金刀', part('niumo', 'alloy-blade'), required_mods=('create',))
     add('accessories', '粉饰', part('equipment', 'accessories'))
     add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'))
     add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'))
@@ -309,7 +317,7 @@ def player_chapters(pages):
 def compile_book(root=ROOT, minecraft_version='1.20.1'):
     primary = minecraft_version in ('1.20.1', '1.21.1')
     pages = read_pages(root, minecraft_version, primary)
-    entries = player_chapters(pages) if primary else list(pages.values())
+    entries = player_chapters(pages, minecraft_version) if primary else list(pages.values())
     ids = {e['id'] for e in entries}
     anchors = set()
     for entry in entries:

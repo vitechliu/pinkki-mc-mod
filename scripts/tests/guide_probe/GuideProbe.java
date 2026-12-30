@@ -54,6 +54,13 @@ public final class GuideProbe {
                 var noMods = book.withInstalledMods(mod -> false);
                 check(noMods.entries().stream().noneMatch(e -> e.matches("寂静装备") || e.matches("铁魔法") || e.matches("梦系材料联动")),
                         "optional entries searchable with no host mods");
+                var create = book.withInstalledMods("create"::equals);
+                check(noMods.entries().stream().noneMatch(e -> e.matches("牛魔合金刀") || e.matches("牛魔加工线"))
+                    && noMods.entries().stream().anyMatch(e -> e.matches("5 秒发动牛魔斩")), "vanilla Niumato guide");
+                check(create.entries().stream().noneMatch(e -> e.matches("5 秒发动牛魔斩") || e.matches("空鼓风机触媒"))
+                    && create.entries().stream().anyMatch(e -> e.matches("牛魔合金刀")), "Create Niumato guide");
+                check(book.withInstalledMods(mod -> mod.startsWith("create")).entries().stream()
+                    .anyMatch(e -> e.matches("空鼓风机触媒")), "Connected fan guide");
                 var tetra = book.withInstalledMods("tetra"::equals);
                 check(tetra.entries().stream().anyMatch(e -> e.matches("Tetra") && e.matches("梦系材料联动")), "Tetra material content missing");
                 check(tetra.entries().stream().noneMatch(e -> e.matches("匠魂") || e.matches("寂静装备")), "uninstalled hosts shown");

@@ -2,6 +2,11 @@ package io.github.vitech.pinkkicore.forge.item;
 
 import io.github.vitech.pinkkicore.core.ModInfo;
 import io.github.vitech.pinkkicore.forge.niumo.NiumoEffect;
+import io.github.vitech.pinkkicore.forge.niumo.SlashDamage;
+import io.github.vitech.pinkkicore.forge.effect.GuabaPotions;
+import io.github.vitech.pinkkicore.forge.compat.create.NiumoCreate;
+import io.github.vitech.pinkkicore.forge.niumo.AlloySlash;
+import io.github.vitech.pinkkicore.forge.niumo.LingeringNiumo;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,12 +37,32 @@ import net.minecraft.world.phys.HitResult;
 public final class NiumatoItem extends SwordItem {
     public static final ResourceKey<DamageType> SLASH = ResourceKey.create(Registries.DAMAGE_TYPE,
         new ResourceLocation(ModInfo.ID, "niumato_slash"));
-    private static final int CHARGE_TICKS = 100;
+    private final boolean alloy;
     private static final double RANGE = 8;
 
-    public NiumatoItem() {
-        // The blade contributes 15 attack damage on top of the player's base 1.
-        super(Tiers.NETHERITE, 11, -2.4F, new Properties().durability(1000).fireResistant());
+    public NiumatoItem() { this(false); }
+
+    public NiumatoItem(boolean alloy) {
+        super(Tiers.NETHERITE, alloy ? 19 : 11, -2.4F, new Properties().durability(alloy ? 1500 : 1000).fireResistant());
+        this.alloy = alloy;
+    }
+
+    @Override public boolean hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
+        // A fully absorbed hit skips the positive LivingDamageEvent used for sweep victims.
+        if (NiumoCreate.enabled() && !victim.level().isClientSide && victim.isAlive()) {
+            var effect = victim.getEffect(GuabaPotions.LINGERING_NIUMO.get());
+            if (effect == null || effect.getDuration() < 60) LingeringNiumo.hit(victim);
+        }
+        return super.hurtEnemy(stack, victim, attacker);
+    }
+
+    @Override public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remaining) {
+        if (alloy && level instanceof ServerLevel server && user instanceof Player player)
+            AlloySlash.charge(server, player, remaining);
+    }
+
+    @Override public void onStopUsing(ItemStack stack, LivingEntity user, int remaining) {
+        if (alloy && !user.level().isClientSide && user instanceof Player player) AlloySlash.cancel(player);
     }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -50,12 +75,13 @@ public final class NiumatoItem extends SwordItem {
     }
 
     @Override public int getUseDuration(ItemStack stack) {
-        return CHARGE_TICKS;
+        return alloy ? 44 : NiumoCreate.enabled() ? 80 : 100;
     }
 
     @Override public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (level instanceof ServerLevel server && user instanceof Player player && player.isAlive() && !player.isSpectator()) {
-            slash(server, player, stack);
+            if (alloy) AlloySlash.release(server, player, stack);
+            else slash(server, player, stack);
         }
         return stack;
     }
@@ -76,17 +102,19 @@ public final class NiumatoItem extends SwordItem {
         float health = target.getHealth();
         float absorption = target.getAbsorptionAmount();
         var type = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SLASH);
-        if (!target.hurt(new DamageSource(type, player), damage)) return;
+        var source = NiumoCreate.enabled() ? new SlashDamage(type, player, start) : new DamageSource(type, player);
+        if (!target.hurt(source, damage)) return;
 
         float dealt = Math.max(0, health - target.getHealth()) + Math.max(0, absorption - target.getAbsorptionAmount());
         if (dealt <= 0) return;
-        NiumoEffect.apply(target);
+        if (NiumoCreate.enabled()) LingeringNiumo.hit(target);
+        else NiumoEffect.apply(target);
         var impact = hit.getLocation();
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, impact.x, impact.y, impact.z, 1, 0, 0, 0, 0);
         spendDurability(blade, player, hand, dealt);
     }
 
-    private static void spendDurability(ItemStack blade, Player player, InteractionHand hand, float damage) {
+    public static void spendDurability(ItemStack blade, Player player, InteractionHand hand, float damage) {
         if (player.getAbilities().instabuild || !blade.isDamageableItem()) return;
         int remaining = blade.getMaxDamage() - blade.getDamageValue();
         int cost = (int) Math.ceil(damage);
@@ -94,13 +122,14 @@ public final class NiumatoItem extends SwordItem {
             blade.setDamageValue(blade.getDamageValue() + cost);
             return;
         }
-        player.broadcastBreakEvent(hand);
+        if (player.getItemInHand(hand) == blade) player.broadcastBreakEvent(hand);
         player.awardStat(Stats.ITEM_BROKEN.get(blade.getItem()));
         blade.shrink(1);
     }
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.pinkkicore.niumato").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(alloy ? "tooltip.pinkkicore.niumo_alloy_blade" :
+            NiumoCreate.enabled() ? "tooltip.pinkkicore.niumato.create" : "tooltip.pinkkicore.niumato").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.pinkkicore.niumato.flavor")
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }

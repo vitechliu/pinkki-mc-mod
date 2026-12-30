@@ -252,11 +252,11 @@ public final class GuideScreen extends Screen {
         if (sidebar.isEmpty()) graphics.drawString(font, Component.translatable("guide.pinkkicore.no_results"), left+10, top+60, 0x42382E, false);
         itemAt(mouseX, mouseY).ifPresent(item -> graphics.renderTooltip(font, item.stack, mouseX, mouseY));
     }
-    private ItemStack sample(Ingredient ingredient) {
+    ItemStack sample(Ingredient ingredient) {
         ItemStack[] items = ingredient.getItems();
         return items.length == 0 ? ItemStack.EMPTY : items[(int)((Util.getMillis()/1500) % items.length)].copy();
     }
-    private void slot(GuiGraphics graphics, ItemStack stack, int x, int y) {
+    void slot(GuiGraphics graphics, ItemStack stack, int x, int y) {
         graphics.fill(x, y, x+20, y+20, 0xFF79756E); graphics.fill(x+1, y+1, x+20, y+20, 0xFFFEFAEF);
         graphics.fill(x+1, y+1, x+19, y+19, 0xFFA39E93);
         if (!stack.isEmpty()) {
@@ -278,7 +278,7 @@ public final class GuideScreen extends Screen {
                     && mouseY >= area.getY() && mouseY < area.getY() + area.getHeight();
         }).findFirst();
     }
-    private void label(GuiGraphics g, Component label, int x, int y) {
+    void label(GuiGraphics g, Component label, int x, int y) {
         g.drawString(font, font.plainSubstrByWidth(label.getString(), Math.max(30, bodyX+bodyWidth-x-12)), x, y, 0x594B38, false);
     }
     private void drawBlock(GuiGraphics g, GuideBook.Block block, int x, int y) {
@@ -300,10 +300,21 @@ public final class GuideScreen extends Screen {
         }
         if (minecraft.level == null) return;
         var recipe = minecraft.level.getRecipeManager().byKey(new ResourceLocation(block.id())).orElse(null);
-        if (recipe instanceof CraftingRecipe crafting) {
-            label(g, Component.translatable(crafting instanceof ShapedRecipe ? "guide.pinkkicore.shaped" : "guide.pinkkicore.shapeless"), x, y);
+        if (recipe instanceof net.minecraft.world.item.crafting.SmithingTransformRecipe smithing) {
+            label(g, Component.translatable("block.minecraft.smithing_table"), x, y);
+            slot(g, sample(smithing.template), x, y+20);
+            slot(g, sample(smithing.base), x+22, y+20);
+            slot(g, sample(smithing.addition), x+44, y+20);
+            label(g, Component.literal("→"), x+73, y+26);
+            slot(g, recipe.getResultItem(minecraft.level.registryAccess()), x+92, y+20);
+        } else if (recipe instanceof CraftingRecipe crafting) {
+            boolean mechanical = new ResourceLocation("create", "mechanical_crafting").equals(
+                ForgeRegistries.RECIPE_SERIALIZERS.getKey(crafting.getSerializer()));
+            label(g, Component.translatable(mechanical ? "block.create.mechanical_crafter" :
+                crafting instanceof ShapedRecipe ? "guide.pinkkicore.shaped" : "guide.pinkkicore.shapeless"), x, y);
             int columns = crafting instanceof ShapedRecipe shaped ? shaped.getWidth() : 3;
-            for (int i=0; i<9; i++) {
+            int rows = crafting instanceof ShapedRecipe shaped ? Math.max(3, shaped.getHeight()) : 3;
+            for (int i=0; i<rows*3; i++) {
                 int ix=i%3, iy=i/3, index=iy*columns+ix;
                 boolean present = ix<columns && (!(crafting instanceof ShapedRecipe shaped) || iy<shaped.getHeight()) && index<crafting.getIngredients().size();
                 slot(g, present ? sample(crafting.getIngredients().get(index)) : ItemStack.EMPTY, x+ix*22, y+16+iy*22);
@@ -350,7 +361,10 @@ public final class GuideScreen extends Screen {
             g.drawString(font, "→", x + 37, y + 45, 0x594B38, false);
             slot(g, niumo.getResultItem(minecraft.level.registryAccess()), x + 62, y + 40);
             g.renderItem(new ItemStack(ModItems.NIUMO.get()), x + 33, y + 63);
-        } else label(g, Component.translatable("guide.pinkkicore.unavailable"), x, y);
+        } else if (recipe == null || !ModList.get().isLoaded("create")
+                || !CreateGuide.draw(this, g, recipe, minecraft.level.registryAccess(), x, y)) {
+            label(g, Component.translatable("guide.pinkkicore.unavailable"), x, y);
+        }
     }
     @Override public boolean mouseScrolled(double x, double y, double delta) {
         if (x >= left && x < bodyX && y >= top+54 && y < top+panelHeight) {

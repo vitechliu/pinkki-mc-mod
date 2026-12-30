@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在一次性 Forge 1.20.1 服务端验证手册或粉红矿发行 JAR；不启动客户端、不下载依赖。"""
+"""在一次性 Forge 1.20.1 服务端验证手册、机械动力或粉红矿发行 JAR；不启动客户端、不下载依赖。"""
 import argparse
 import hashlib
 import json
@@ -18,11 +18,11 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--geckolib', type=Path, required=True)
-    parser.add_argument('--probe', choices=('guide', 'pink-ore'), default='guide', help='Select the isolated release-JAR probe')
+    parser.add_argument('--probe', choices=('guide', 'pink-ore', 'create'), default='guide', help='Select the isolated release-JAR probe')
     parser.add_argument('--extra-mod', type=Path, action='append', default=[], help='Optional local mod JAR for isolated coexistence checks')
     args = parser.parse_args()
-    marker = 'GUIDE_PROBE' if args.probe == 'guide' else 'PINK_ORE_PROBE'
-    task = 'guideProbe' if args.probe == 'guide' else 'pinkOreProbe'
+    marker = args.probe.upper().replace('-', '_') + '_PROBE'
+    task = 'pinkOreProbe' if args.probe == 'pink-ore' else args.probe + 'Probe'
     library_root = ROOT / '.local/package-test/1.20.1'
     eula = library_root / 'eula.txt'
     if not eula.is_file() or 'eula=true' not in eula.read_text().splitlines():
@@ -42,7 +42,7 @@ def main():
     for path in (artifact, probe, gecko, *(path.resolve(strict=True) for path in args.extra_mod)):
         shutil.copy2(path, mods / path.name)
     (run / 'server.properties').write_text(
-        'server-ip=127.0.0.1\nserver-port=25586\nlevel-name=guide-test-world\n'
+        'server-ip=127.0.0.1\nserver-port=0\nlevel-name=guide-test-world\n'
         'level-seed=12345\nview-distance=2\nsimulation-distance=2\nmax-players=1\n'
         'difficulty=normal\nenable-rcon=false\nenable-query=false\nonline-mode=false\n')
     java = ROOT / '.local/jdk-17/Contents/Home/bin/java'

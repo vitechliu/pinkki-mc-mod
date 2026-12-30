@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "AMA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "pinkkicore:niumo_alloy"
+    },
+    "M": {
+      "item": "pinkkicore:niumo_mechanism"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:niumo_upgrade_template"
+  }
+}

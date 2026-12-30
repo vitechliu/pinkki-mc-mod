@@ -23,12 +23,12 @@ class GuideContentTest(unittest.TestCase):
         self.assertIn('pinkkicore:shattered_rain', recipe_ids(entries['weapons']))
         self.assertIn('pinkkicore:zhaoba', recipe_ids(entries['tools']))
         work_blocks = entries['work-blocks']['blocks']
-        self.assertEqual([b['toc'] for b in work_blocks if 'toc' in b], ['瓜巴工作台', '瓜巴充电桩', '瓜巴中子态素压缩机', '瓜巴墨囊榨汁机', '石中剑', '旮旯游戏机', '牛魔台', '圣天树仪式'])
+        self.assertEqual([b['toc'] for b in work_blocks if 'toc' in b], ['瓜巴工作台', '瓜巴充电桩', '瓜巴中子态素压缩机', '瓜巴墨囊榨汁机', '石中剑', '旮旯游戏机', '牛魔台', '牛魔加工线', '圣天树仪式'])
         for name in ('guaba_charging_station', 'guaba_ink_juicer', 'galgame_arcade', 'niumo_table'):
             self.assertEqual([b['type'] for b in work_blocks if b.get('id') == f'pinkkicore:{name}'],
                              ['item', 'recipe'])
         self.assertEqual([b['toc'] for b in entries['creatures']['blocks'] if 'toc' in b][:6], ['墨汁噫麵', '张小弟与张哥', '牛人', '又菜又爱玩', '瓜巴龙与变种', '粉红妹'])
-        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '粉饰', '瓜巴头套', '粉红之祝', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '卫戍终端与盟约', '反串手镯', '圣天之胫'])
+        self.assertEqual([b['toc'] for b in entries['weapons']['blocks'] if 'toc' in b], ['瓜巴剑', '瓜巴弓', '无声之刃', '牛魔刀', '牛魔棒', '牛魔合金刀', '粉饰', '瓜巴头套', '粉红之祝', '碎雨相', '伍咒之戒', '最爱之人', '旮旯之心', '牛魔头盔', '牛魔绸鬓', '爱猫之人', '忘我系列粉饰', '卫戍终端与盟约', '反串手镯', '圣天之胫'])
         self.assertEqual(
             {id for id in recipe_ids(entries['work-blocks']) if id.startswith('pinkkicore:niumo_table/')},
             {f'pinkkicore:niumo_table/{name}' for name in ('splash_potion', 'niumo', 'raw_beef', 'steak', 'enchanted_apple', 'demon_soul')})
@@ -37,6 +37,16 @@ class GuideContentTest(unittest.TestCase):
         for block_type in ('brewing', 'potion_stats'):
             self.assertEqual({b['id'] for b in entries['guaba-potions']['blocks'] if b['type'] == block_type}, {'guaba', 'thunder_guaba'})
         self.assertIn('雷击强度和间隔不随等级变化', str(entries['guaba-potions']))
+
+    def test_niumo_recipe_visibility_tracks_create(self):
+        blocks = [b for e in guide.compile_book()['entries'] for b in e['blocks']]
+        recipes = {b['id']: b.get('requiredMods') for b in blocks if b['type'] == 'recipe'}
+        self.assertEqual(recipes['pinkkicore:niumato'], ['!create'])
+        folder = ROOT / 'versions/1.20.1/src/main/resources/data/pinkkicore/recipes/create'
+        self.assertEqual({key: mods for key, mods in recipes.items() if key.startswith('pinkkicore:create/')},
+                         {f'pinkkicore:create/{path.stem}': ['create'] for path in folder.glob('*.json')})
+        self.assertEqual([b.get('requiredMods') for b in blocks if b.get('id') == 'pinkkicore:niumo_fan_catalyst'],
+                         [['create_connected']])
 
     def test_sidebar_entries_match_guide_and_wiki_headings(self):
         wiki = ROOT / 'wiki'

@@ -28,6 +28,8 @@ repositories {
 }
 
 dependencies {
+    // Shared fan and processing interfaces only. Never put Create on the runtime classpath.
+    compileOnly("maven.modrinth:create:8amzvn9x") { transitive = false }
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}:api")
     // Compile against the compatibility floor; modpacks may keep a newer 4.x.
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
@@ -269,7 +271,7 @@ if (project.hasProperty('factionProbe')) {
 }
 
 tasks.named('jar', Jar).configure {
-    manifest.attributes('MixinConfigs': 'pinkkicore.galgame.mixins.json,pinkkicore.zone.mixins.json')
+    manifest.attributes('MixinConfigs': 'pinkkicore.galgame.mixins.json,pinkkicore.zone.mixins.json,pinkkicore.create.mixins.json')
 }
 
 
@@ -287,4 +289,22 @@ if (project.hasProperty('galgameProbe')) {
     }
     reobf { galgameProbeJar { classpath.from(sourceSets.galgameProbe.compileClasspath) } }
     tasks.named('galgameProbeJar').configure { finalizedBy 'reobfGalgameProbeJar' }
+}
+
+if (project.hasProperty('createProbe')) {
+    sourceSets {
+        createProbe {
+            java.srcDir '../../scripts/tests/create_probe'
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        }
+    }
+    tasks.register('createProbeJar', Jar) {
+        archiveFileName = 'create-probe.jar'
+        from sourceSets.createProbe.output
+        from('../../scripts/tests/create_probe/mods.toml') { into 'META-INF' }
+    }
+    reobf {
+        createProbeJar { classpath.from(sourceSets.createProbe.compileClasspath) }
+    }
+    tasks.named('createProbeJar').configure { finalizedBy 'reobfCreateProbeJar' }
 }

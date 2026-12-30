@@ -34,6 +34,8 @@ public final class GuabaPotions {
 
     public static final RegistryObject<MobEffect> THUNDER_GUABA = EFFECTS.register("thunder_guaba", ThunderGuabaEffect::new);
 
+    public static final RegistryObject<MobEffect> LINGERING_NIUMO = EFFECTS.register("lingering_niumo",
+        io.github.vitech.pinkkicore.forge.niumo.LingeringNiumo::new);
     public static final RegistryObject<MobEffect> NIUMO = EFFECTS.register("niumo",
         io.github.vitech.pinkkicore.forge.niumo.NiumoEffect::new);
     public static final RegistryObject<Potion> NIUMO_SPLASH = POTIONS.register("niumo",

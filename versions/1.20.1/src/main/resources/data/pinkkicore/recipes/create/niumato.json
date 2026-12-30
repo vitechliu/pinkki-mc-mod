@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    " I ",
+    " I ",
+    "GMG",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "item": "pinkkicore:niumo_ingot"
+    },
+    "G": {
+      "item": "pinkkicore:guaba"
+    },
+    "M": {
+      "item": "pinkkicore:niumo_mechanism"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:niumato"
+  },
+  "acceptMirrored": false
+}

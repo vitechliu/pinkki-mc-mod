@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NTN",
+    "NIN",
+    "NNN"
+  ],
+  "key": {
+    "T": {
+      "item": "pinkkicore:niumo_upgrade_template"
+    },
+    "I": {
+      "item": "pinkkicore:niumo_ingot"
+    },
+    "N": {
+      "item": "pinkkicore:pinkki_nm"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:niumo_upgrade_template",
+    "count": 2
+  }
+}

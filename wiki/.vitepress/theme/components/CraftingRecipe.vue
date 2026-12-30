@@ -12,16 +12,18 @@ type Recipe = {
   result: { item: string; count?: number }
 }
 const props = defineProps<{ recipe: Recipe; items: Record<string, ItemVisual> }>()
-const shaped = props.recipe.type === 'minecraft:crafting_shaped'
+const mechanical = props.recipe.type === 'create:mechanical_crafting'
+const shaped = mechanical || props.recipe.type === 'minecraft:crafting_shaped'
 if (!shaped && props.recipe.type !== 'minecraft:crafting_shapeless') throw new Error('不支持的合成类型')
 const ingredients = shaped
   ? (props.recipe.pattern ?? []).flatMap(row => Array.from({ length: 3 }, (_, i) => row[i] && row[i] !== ' ' ? props.recipe.key?.[row[i]] : null))
   : props.recipe.ingredients ?? []
-if (ingredients.length > 9) throw new Error('配方超过九格')
+const cells = mechanical ? Math.max(9, ingredients.length) : 9
+if (ingredients.length > cells) throw new Error('配方超过九格')
 for (const id of [...ingredients.flatMap(i => i ? [ingredientKey(i)] : []), props.recipe.result.item]) {
   if (!props.items[id]) throw new Error(`配方缺少物品图标：${id}`)
 }
-const slots = computed(() => Array.from({ length: 9 }, (_, i) => {
+const slots = computed(() => Array.from({ length: cells }, (_, i) => {
   const ingredient = ingredients[i]
   return ingredient ? props.items[ingredientKey(ingredient)] : null
 }))
@@ -32,7 +34,7 @@ const description = computed(() => `${ingredients.flatMap(i => i ? [props.items[
 <template>
   <figure class="crafting-recipe" :aria-label="description">
     <div class="recipe-heading">
-      <span>合成</span>
+      <span>{{ mechanical ? '动力合成器' : '合成' }}</span>
       <span class="recipe-kind">{{ shaped ? '有序合成' : '无序合成' }}</span>
     </div>
     <div class="recipe-panel">

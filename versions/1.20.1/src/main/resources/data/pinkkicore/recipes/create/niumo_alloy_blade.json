@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "pinkkicore:niumo_upgrade_template"
+  },
+  "base": {
+    "item": "pinkkicore:niumato"
+  },
+  "addition": {
+    "item": "pinkkicore:niumo_alloy"
+  },
+  "result": {
+    "item": "pinkkicore:niumo_alloy_blade"
+  }
+}

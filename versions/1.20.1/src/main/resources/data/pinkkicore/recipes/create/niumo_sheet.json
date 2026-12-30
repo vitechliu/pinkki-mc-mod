@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "pinkkicore:niumo_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "pinkkicore:niumo_sheet"
+    }
+  ]
+}

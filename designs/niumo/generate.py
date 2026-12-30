@@ -213,7 +213,7 @@ def mob(name, image, parts, height, *, animations=None, project_dir=HERE, asset_
     return dict(geometry=shape, animations=animations, texture=uri(image), height=height)
 
 
-def workstation():
+def workstation(catalyst=False):
     image = atlas([
         ('#48342e','#6c4a3a','#332825'), ('#855a3a','#b07c4e','#5f402f'),
         ('#5f4034','#855a49','#442b26'), ('#d1a265','#ebce90','#927047'),
@@ -232,7 +232,7 @@ def workstation():
     front(image, 5, nose)
     render_block = support['block']
     render_block.__globals__.update(HERE=HERE, uid=uid)
-    return render_block('niumo_table', [
+    pieces = [
         ('base',[0,0,0],[16,3,16],{'all':0}),
         ('work frame',[1,3,1],[15,12,15],{'all':2}),
         ('wood top',[0,12,0],[16,16,16],{'all':0,'up':1}),
@@ -241,7 +241,33 @@ def workstation():
         ('bull snout',[5.25,4.4,0],[10.75,6.6,.65],{'all':4,'north':5}),
         ('left horn',[3.2,8.2,0],[4.7,10.6,1.1],{'all':6}),
         ('right horn',[11.3,8.2,0],[12.8,10.6,1.1],{'all':6}),
-    ], image, gui_rotation=(27, 214, 0))
+    ]
+    if not catalyst:
+        return render_block('niumo_table', pieces, image, gui_rotation=(27, 214, 0))
+
+    # Twelve open rails let the miniature read through the cage on all six sides.
+    swatch(image, 7, '#895337', '#efaf5a', '#492f2b', mottled=True)
+    swatch(image, 8, '#482b28', '#b86c41', '#231922', mottled=True)
+    swatch(image, 9, '#ff3628', '#ffad71', '#992424')
+    def shrink(point):
+        return [round(8 + (v - 8) * .625, 5) for v in point]
+    frame = [(name, shrink(a), shrink(b), uv) for name, a, b, uv in pieces]
+    for axis in range(3):
+        for i in (0, 14):
+            for j in (0, 14):
+                start, end = [i, j], [i + 2, j + 2]
+                start.insert(axis, 0 if axis == 1 else 2)
+                end.insert(axis, 16 if axis == 1 else 14)
+                name = f'rail {axis}-{i}-{j}'
+                if axis == 1:
+                    frame.append((name+' base', start, [i+2, 7, j+2], {'all': 8}))
+                    frame.append((name+' top', [i, 9, j], end, {'all': 8}))
+                else:
+                    frame.append((name, start, end, {'all': 7}))
+    for x in (0, 14):
+        for z in (0, 14):
+            frame.append((f'ember {x}-{z}', [x, 7, z], [x+2, 9, z+2], {'all': 9}))
+    return render_block('niumo_fan_catalyst', frame, image, gui_rotation=(27, 214, 0))
 
 
 def icons():
@@ -291,7 +317,7 @@ def reviewer(payload):
         assert original in template, original
         template = template.replace(original,replacement)
     options = ''.join(f'<option value="{id}">{name}</option>'
-                      for id,name in [('bullman','牛人'),('lao_cai','又菜又爱玩'),('niumo_table','牛魔台')])
+                      for id,name in [('bullman','牛人'),('lao_cai','又菜又爱玩'),('niumo_table','牛魔台'),('niumo_fan_catalyst','牛魔鼓风机触媒')])
     template = re.sub('(<select id="galgame-model">).*?(</select>)',r'\1'+options+r'\2',template)
     (HERE/'review.html').write_text(template)
 
@@ -299,7 +325,7 @@ def reviewer(payload):
 def main():
     reviewer({'bullman':mob('bullman',bull_art(),bull_parts(),32.4),
               'lao_cai':mob('lao_cai',lao_art(),lao_parts(),23.1),
-              'niumo_table':workstation()})
+              'niumo_table':workstation(), 'niumo_fan_catalyst':workstation(True)})
     icons()
 
 

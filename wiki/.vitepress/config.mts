@@ -57,6 +57,7 @@ export default defineConfig({
         { text: '石中剑', link: '/galgame#sword-in-stone' },
         { text: '旮旯游戏机', link: '/galgame#galgame-arcade' },
         { text: '牛魔台', link: '/niumo#niumo-table' },
+        { text: '牛魔加工线', link: '/niumo#niumo-line' },
         { text: '圣天树仪式', link: '/sunseed#ritual' }
       ] },
       { text: '武器与饰品', link: '/equipment', items: [
@@ -64,6 +65,8 @@ export default defineConfig({
         { text: '瓜巴弓', link: '/equipment#guaba-bow' },
         { text: '无声之刃', link: '/silence#silent-blade' },
         { text: '牛魔刀', link: '/niumo#niumato' },
+        { text: '牛魔棒', link: '/niumo#niumo-rod' },
+        { text: '牛魔合金刀', link: '/niumo#alloy-blade' },
         { text: '粉饰', link: '/equipment#accessories' },
         { text: '瓜巴头套', link: '/equipment#guaba-hood' },
         { text: '粉红之祝', link: '/equipment#pink-blessing' },

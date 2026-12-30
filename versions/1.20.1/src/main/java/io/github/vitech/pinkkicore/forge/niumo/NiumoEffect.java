@@ -34,9 +34,13 @@ public final class NiumoEffect extends InstantenousMobEffect {
         apply(target);
     }
 
+    static boolean immune(LivingEntity target) {
+        return ModList.get().isLoaded("curios") && CuriosIntegration.wearingNiumoHelmet(target);
+    }
+
     public static void apply(LivingEntity target) {
         if (!(target.level() instanceof ServerLevel level) || !target.isAlive()
-            || (ModList.get().isLoaded("curios") && CuriosIntegration.wearingNiumoHelmet(target))) {
+            || immune(target)) {
             return;
         }
         for (var active : List.copyOf(target.getActiveEffects())) {

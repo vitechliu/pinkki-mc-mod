@@ -227,7 +227,10 @@
         {
           "type": "minecraft:item",
           "name": "pinkkicore:niumato",
-          "weight": 5
+          "weight": 5,
+          "conditions": [
+            { "condition": "pinkkicore:without_create" }
+          ]
         },
         {
           "type": "minecraft:item",

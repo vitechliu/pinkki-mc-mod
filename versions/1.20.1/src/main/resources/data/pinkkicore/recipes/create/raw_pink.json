@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "pinkkicore:raw_pink"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "pinkkicore:crushed_raw_pink"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    }
+  ]
+}

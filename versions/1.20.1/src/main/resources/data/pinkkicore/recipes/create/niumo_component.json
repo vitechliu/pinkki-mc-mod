@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "SRS",
+    " S "
+  ],
+  "key": {
+    "P": {
+      "item": "pinkkicore:pink_ingot"
+    },
+    "S": {
+      "item": "pinkkicore:niumo_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:niumo_component"
+  }
+}

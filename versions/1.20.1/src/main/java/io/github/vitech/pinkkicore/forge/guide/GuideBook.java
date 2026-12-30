@@ -24,7 +24,8 @@ public record GuideBook(List<Entry> entries) {
     }
     public GuideBook withInstalledMods(Predicate<String> isLoaded) {
         return new GuideBook(entries.stream().map(entry -> new Entry(entry.id(), entry.title(), entry.blocks().stream()
-                .filter(block -> block.requiredMods().isEmpty() || block.requiredMods().stream().anyMatch(isLoaded))
+                .filter(block -> block.requiredMods().isEmpty() || block.requiredMods().stream()
+                        .anyMatch(mod -> mod.startsWith("!") ? !isLoaded.test(mod.substring(1)) : isLoaded.test(mod)))
                 .toList())).toList());
     }
     private static String string(JsonObject obj, String name) {

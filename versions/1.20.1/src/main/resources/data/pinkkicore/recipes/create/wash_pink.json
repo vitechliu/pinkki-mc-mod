@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "pinkkicore:crushed_raw_pink"
+    }
+  ],
+  "results": [
+    {
+      "item": "pinkkicore:pink_nugget",
+      "count": 9
+    },
+    {
+      "item": "pinkkicore:niumo_nugget",
+      "chance": 0.5
+    }
+  ]
+}

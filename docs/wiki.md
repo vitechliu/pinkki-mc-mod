@@ -32,7 +32,7 @@ npm run wiki:preview
 
 面向玩家的正文只写获取、用途、操作与必要限制，不堆砌内部 ID、实现细节、测试记录、重复消耗说明、配方书解锁机制或泛化免责声明。技术信息、开发进度和测试验收事项放在 `docs/`。饼蛙刷怪蛋等简单道具只写注册 ID 和功能，不扩写颜色、计划或重复的获取说明。
 
-合成页使用 `wiki/.vitepress/theme/components/CraftingRecipe.vue` 展示真实图标、合成格、产物和数量，材料名称可通过图标悬停和图下说明查看。当前组件仅用于普通物品的无序合成；有序合成、标签轮换或加工设备需要按实际配方类型扩展，不能套用无序图。瓜巴工作台使用 `GuabaConversion.vue` 展示实际加工配方 JSON；设备图标由 `scripts/render-workbench-icon.py` 从已入包的真实模型贴图生成等距投影，保持与设计源一致。
+合成页使用 `wiki/.vitepress/theme/components/CraftingRecipe.vue` 展示真实图标、合成格、产物和数量，材料名称可通过图标悬停和图下说明查看。组件支持无序、有序和动力合成，牛魔刀按实际配方展示三列四行。牛魔加工线使用 `CreateProcessing.vue` 读取粉碎、搅拌、冲压、洗涤、序列装配及锻造配方。瓜巴工作台使用 `GuabaConversion.vue` 展示实际加工配方 JSON，设备图标由 `scripts/render-workbench-icon.py` 从已入包的真实模型贴图生成等距投影，保持与设计源一致。
 
 `wiki/recipes.md` 直接导入 1.20.1 游戏配方 JSON；修改材料或产物时同步图标映射即可，不另写一份材料数量。瓜巴图标复用 mod 资源，原版西瓜片取自 Minecraft 1.20.1 客户端资源，泥土、泥巴图标由该版本原版方块贴图作等距投影生成（非游戏截图）。这些 Minecraft 素材属于 Mojang，不纳入项目 MIT 许可。新增配方仍需核对图标、布局、数量及链接。
 

@@ -88,8 +88,7 @@ def check_mob(name):
             assert all(0 <= time <= animation['length'] for _,time in actual)
 
 
-def check_table():
-    name = 'niumo_table'
+def check_table(name):
     project = read(HERE / f'{name}.bbmodel')
     model = read(ASSETS / f'models/block/{name}.json')
     assert model == PAYLOAD[name]['model']
@@ -106,5 +105,6 @@ def check_table():
 if __name__ == '__main__':
     for name in ('bullman', 'lao_cai'):
         check_mob(name)
-    check_table()
-    print('PASS 牛人、又菜又爱玩、牛魔台的工程、发行资源与预览一致')
+    check_table('niumo_table')
+    check_table('niumo_fan_catalyst')
+    print('PASS 牛人、又菜又爱玩、牛魔台、牛魔鼓风机触媒的工程、发行资源与预览一致')

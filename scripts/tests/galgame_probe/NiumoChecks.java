@@ -356,7 +356,9 @@ final class NiumoChecks {
                 equipped.setStackInSlot(0, helmet.copy());
                 buff(wearer);
                 NiumoEffect.apply(wearer);
-                require(wearer.hasEffect(MobEffects.MOVEMENT_SPEED), "helmet did not protect " + slot);
+                io.github.vitech.pinkkicore.forge.niumo.LingeringNiumo.hit(wearer);
+                require(wearer.hasEffect(MobEffects.MOVEMENT_SPEED) && !wearer.hasEffect(GuabaPotions.LINGERING_NIUMO.get()),
+                    "helmet did not protect " + slot);
                 equipped.setStackInSlot(0, ItemStack.EMPTY);
             }
             NiumoEffect.apply(wearer);
