@@ -1,0 +1,46 @@
+{
+  "parent": "pinkkicore:adventure/root",
+  "display": {
+    "icon": {
+      "item": "pinkkicore:rikka_parasol_3"
+    },
+    "title": {
+      "translate": "advancements.pinkkicore.rikka_parasol.title"
+    },
+    "description": {
+      "translate": "advancements.pinkkicore.rikka_parasol.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "rikka_parasol": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "pinkkicore:rikka_parasol"
+      }
+    },
+    "rikka_parasol_2": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "pinkkicore:rikka_parasol_2"
+      }
+    },
+    "rikka_parasol_3": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "pinkkicore:rikka_parasol_3"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rikka_parasol"
+    ],
+    [
+      "rikka_parasol_2"
+    ],
+    [
+      "rikka_parasol_3"
+    ]
+  ]
+}

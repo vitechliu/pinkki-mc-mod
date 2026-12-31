@@ -2,6 +2,7 @@ package io.github.vitech.pinkkicore.forge.curses;
 
 import io.github.vitech.pinkkicore.core.ModInfo;
 import io.github.vitech.pinkkicore.forge.niumo.NiumoCombat;
+import io.github.vitech.pinkkicore.forge.parasol.Parasol;
 import java.lang.ref.WeakReference;
 import java.util.HashSet;
 import java.util.Map;
@@ -77,6 +78,8 @@ public final class Anger {
             }
         }
         if (!(attacker instanceof ServerPlayer player) || source.is(PERCENT)) return amount;
+        // Both the normal health path and Zone's independent pool pass here exactly once.
+        if (!(victim instanceof Player)) amount = Parasol.amplify(player, source, amount);
         var charge = CHARGES.get(player);
         if (charge == null || !CurseProgress.rewarded(player, Curse.ANGER)) return amount;
         // Vanilla creates fresh playerAttack sources per swept target. Piercing and explosions have

@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -27,6 +28,7 @@ public final class ClientEvents {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             WuStatueScreen.register();
+            io.github.vitech.pinkkicore.forge.parasol.ParasolNetwork.onVisual(ParasolRenderer::visual);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.garrison.GarrisonContent.MENU.get(), TerminalScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.niumo.NiumoTable.MENU.get(), NiumoTableScreen::new);
             MenuScreens.register(io.github.vitech.pinkkicore.forge.compressor.CompressorContent.MENU.get(), CompressorScreen::new);
@@ -37,6 +39,9 @@ public final class ClientEvents {
             ItemProperties.register(ModItems.GUABA_BOW.get(), new ResourceLocation("pulling"), (stack, level, entity, seed) ->
                 entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1F : 0F);
         });
+    }
+    @SubscribeEvent public static void registerModels(ModelEvent.RegisterAdditional event) {
+        ParasolRenderer.models(event);
     }
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.LITTLE_WHITE_RAT.get(), ctx -> new WhiteSeriesRenderer<>(ctx, "little_white_rat"));

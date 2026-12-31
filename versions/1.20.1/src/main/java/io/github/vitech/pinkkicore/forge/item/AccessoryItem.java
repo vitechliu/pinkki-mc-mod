@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.fml.ModList;
 
 /** Plain item keeps Curios optional and its API out of the normal loading path. */
-public final class AccessoryItem extends Item {
+public class AccessoryItem extends Item {
     private final String id;
     public AccessoryItem(String id) { super(new Properties().stacksTo(1)); this.id = id; }
     @Override

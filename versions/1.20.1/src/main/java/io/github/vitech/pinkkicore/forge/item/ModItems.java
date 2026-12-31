@@ -6,6 +6,7 @@ import io.github.vitech.pinkkicore.forge.dream.GuabaBedBlock;
 import io.github.vitech.pinkkicore.forge.entity.GuabaDragonVariant;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.workbench.WorkbenchContent;
+import io.github.vitech.pinkkicore.forge.parasol.ParasolItem;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -80,6 +81,9 @@ public final class ModItems {
     public static final RegistryObject<Item> NIUMO_HELMET = ITEMS.register("niumo_helmet", () -> new AccessoryItem("niumo_helmet"));
     public static final RegistryObject<Item> NIUMO_WHISKERS = ITEMS.register("niumo_whiskers", () -> new AccessoryItem("niumo_whiskers"));
     public static final RegistryObject<Item> GALGAME_SOUL = ITEMS.register("galgame_soul", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PARASOL = ITEMS.register("rikka_parasol", () -> new ParasolItem(1));
+    public static final RegistryObject<Item> PARASOL_2 = ITEMS.register("rikka_parasol_2", () -> new ParasolItem(2));
+    public static final RegistryObject<Item> PARASOL_3 = ITEMS.register("rikka_parasol_3", () -> new ParasolItem(3));
     public static final RegistryObject<Item> WU_RING = ITEMS.register("wu_ring", () -> new AccessoryItem("wu_ring"));
     public static final RegistryObject<Item> RING_OF_FIVE_CURSES = ITEMS.register("ring_of_five_curses",
         () -> new AccessoryItem("ring_of_five_curses"));
@@ -192,6 +196,9 @@ public final class ModItems {
             event.accept(GUABA_ZA_FISH);
             event.accept(RING_OF_FIVE_CURSES);
             event.accept(WU_RING);
+            event.accept(PARASOL);
+            event.accept(PARASOL_2);
+            event.accept(PARASOL_3);
             event.accept(FAVORITE_PERSON);
             event.accept(NIUMATO);
             event.accept(SILENT_BLADE);

@@ -60,6 +60,7 @@ public final class CuriosIntegration {
             }
         });
         FiveCursesRing.register();
+        ParasolSlot.register();
         registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.ADMIN.get());
         registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.OWNER.get());
         registerPinkki(io.github.vitech.pinkkicore.forge.zone.Zone.VIP.get());

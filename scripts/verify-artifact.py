@@ -116,6 +116,54 @@ def verify_neoforge(archive, deps):
     print('OK 1.21.1 complete classes/resources, native recipe/loot/tag/condition schemas, Java 21, external dependencies and offline guide')
 
 
+def verify_parasols(archive, resources):
+    mixin = 'pinkkicore.parasol.mixins.json'
+    assert mixin in archive.read('META-INF/MANIFEST.MF').decode().replace('\r\n ', '')
+    items = ['rikka_parasol', 'rikka_parasol_2', 'rikka_parasol_3']
+    assets = 'assets/pinkkicore'
+    data = 'data/pinkkicore'
+    tag = 'data/curios/tags/items/rikka_parasol.json'
+    slot = f'{data}/curios/slots/rikka_parasol.json'
+    player = f'{data}/curios/entities/player.json'
+    paths = [mixin, tag, slot, player, f'{assets}/textures/slot/rikka_parasol.png',
+             f'{data}/advancements/special/rikka_parasol.json']
+    assert json.loads(archive.read(tag))['values'] == ['pinkkicore:' + item for item in items]
+    assert json.loads(archive.read(slot))['size'] == 1
+    assert items[0] in json.loads(archive.read(player))['slots']
+    for i, item in enumerate(items, 1):
+        paths.extend([f'{data}/recipes/{item}.json', f'{data}/advancements/recipes/misc/{item}.json',
+                      f'{assets}/models/item/{item}.json', f'{assets}/textures/item/{item}.png',
+                      f'{assets}/textures/item/{item}_silk.png'])
+        assert archive.read(f'{assets}/textures/item/{item}.png') == (ROOT / f'wiki/public/images/{item}.png').read_bytes()
+        texture = f'pinkkicore:item/{item}_silk'
+        material = f'{assets}/models/parasol/{item}.mtl'
+        assert f'map_Kd {texture}' in archive.read(material).decode().splitlines()
+        paths.append(material)
+        for part in ('stem', 'petal'):
+            path = f'models/parasol/{part}_{i}'
+            model = json.loads(archive.read(f'{assets}/{path}.json'))
+            assert model['loader'] == 'forge:obj' and model['model'] == f'pinkkicore:{path}.obj'
+            assert model['textures']['silk'] == texture
+            obj = archive.read(f'{assets}/{path}.obj').decode().splitlines()
+            assert f'mtllib {item}.mtl' in obj and 'usemtl ice' in obj and any(s.startswith('f ') for s in obj)
+            paths.extend([f'{assets}/{path}.json', f'{assets}/{path}.obj'])
+    for path in paths:
+        assert archive.read(path) == (resources / path).read_bytes(), path
+    for locale in ('zh_cn', 'en_us'):
+        lang = json.loads(archive.read(f'{assets}/lang/{locale}.json'))
+        assert all(lang[f'{kind}.pinkkicore.{item}'] for kind in ('item', 'tooltip') for item in items)
+        assert lang['curios.identifier.rikka_parasol']
+        assert all(lang['advancements.pinkkicore.rikka_parasol.' + field] for field in ('title', 'description'))
+        if locale == 'zh_cn':
+            assert lang['curios.identifier.rikka_parasol'] == '花' * 6
+            assert lang['advancements.pinkkicore.rikka_parasol.title'] == '！？' + '花' * 6 + '？！'
+    prefix = 'io/github/vitech/pinkkicore/forge/'
+    assert prefix + 'parasol/mixin/client/LocalFlightMixin.class' in archive.namelist()
+    for name in archive.namelist():
+        if name.startswith(prefix + 'parasol/') and name.endswith('.class') and '/client/' not in name:
+            assert b'net/minecraft/client/' not in archive.read(name), name
+
+
 def verify_wu_ring(archive, resources):
     mixin = 'pinkkicore.curses.mixins.json'
     assert mixin in archive.read('META-INF/MANIFEST.MF').decode().replace('\r\n ', '')
@@ -206,6 +254,7 @@ def main():
             resources = ROOT / 'versions/1.20.1/src/main/resources'
             verify_niumo_create(archive, deps, resources)
             verify_wu_ring(archive, resources)
+            verify_parasols(archive, resources)
             for entity_id in ('bullman', 'lao_cai'):
                 for path in (f'geo/{entity_id}.geo.json', f'animations/{entity_id}.animation.json', f'textures/entity/{entity_id}.png'):
                     resource = 'assets/pinkkicore/' + path

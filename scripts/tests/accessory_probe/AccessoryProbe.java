@@ -86,6 +86,7 @@ public final class AccessoryProbe {
                 check(ring.getMaxStackSize() == 1 && level.getRecipeManager().getRecipes().stream().noneMatch(
                     entry -> entry.getResultItem(level.registryAccess()).is(ring)), "ring recipe or size");
             }
+            ParasolChecks.run(level);
             YueTianHanChecks.run(level);
             AdvancementChecks.run(level);
             CatPursuitChecks.run(level);

@@ -71,6 +71,7 @@ export default defineConfig({
         { text: '粉饰', link: '/equipment#accessories' },
         { text: '瓜巴头套', link: '/equipment#guaba-hood' },
         { text: '粉红之祝', link: '/equipment#pink-blessing' },
+        { text: '六花的花伞', link: '/equipment#rikka-parasol' },
         { text: '碎雨相', link: '/equipment#shattered-rain' },
         { text: '伍咒之戒', link: '/equipment#ring-of-five-curses' },
         { text: '最爱之人', link: '/galgame#favorite-person' },

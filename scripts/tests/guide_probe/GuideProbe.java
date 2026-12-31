@@ -51,6 +51,9 @@ public final class GuideProbe {
                 check(book.entries().stream().anyMatch(e -> e.matches("六面") && e.id().equals("work-blocks")), "Chinese body search");
                 check(book.entries().stream().anyMatch(e -> e.matches("瓜巴手册") && e.id().equals("handbook")), "Chinese title search");
                 check(book.entries().stream().anyMatch(e -> e.matches("瓜巴充电桩") && e.id().equals("work-blocks")), "subsection title search");
+                check(book.entries().stream().anyMatch(e -> e.matches("六花的花伞") && e.id().equals("weapons")
+                    && e.blocks().stream().filter(b -> b.type().equals("recipe") && b.id().startsWith("pinkkicore:rikka_parasol")).count() == 3),
+                    "flower parasol search or recipes");
                 var noMods = book.withInstalledMods(mod -> false);
                 check(noMods.entries().stream().noneMatch(e -> e.matches("寂静装备") || e.matches("铁魔法") || e.matches("梦系材料联动")),
                         "optional entries searchable with no host mods");

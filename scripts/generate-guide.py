@@ -253,6 +253,8 @@ def player_chapters(pages, minecraft_version):
     add('guaba-hood', '瓜巴头套', part('equipment', 'guaba-hood'), recipe('guaba-hood'))
     add('pink-blessing', '粉红之祝', part('equipment', 'pink-blessing'), recipe('pink-blessing'))
 
+    if minecraft_version == '1.20.1':
+        add('rikka-parasol', '六花的花伞', part('equipment', 'rikka-parasol'))
     add('shattered-rain', '碎雨相', part('equipment', 'shattered-rain'))
     add('ring-of-five-curses', '伍咒之戒', part('equipment', 'ring-of-five-curses'))
     add('favorite-person', '最爱之人', part('galgame', 'favorite-person'))

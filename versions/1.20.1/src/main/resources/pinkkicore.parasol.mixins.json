@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "io.github.vitech.pinkkicore.forge.parasol.mixin",
+  "mixins": ["LivingParasolMixin", "PlayerParasolMixin"],
+  "client": ["client.LocalFlightMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

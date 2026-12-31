@@ -1,4 +1,30 @@
 <script setup>
+import parasol1 from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/rikka_parasol.json'
+import parasol2 from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/rikka_parasol_2.json'
+import parasol3 from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/rikka_parasol_3.json'
+const parasolItems = {
+  'minecraft:dandelion': {name: '蒲公英', image: '/images/minecraft/dandelion.png'},
+  'minecraft:poppy': {name: '虞美人', image: '/images/minecraft/poppy.png'},
+  'minecraft:red_tulip': {name: '红色郁金香', image: '/images/minecraft/red_tulip.png'},
+  'minecraft:orange_tulip': {name: '橙色郁金香', image: '/images/minecraft/orange_tulip.png'},
+  'minecraft:white_tulip': {name: '白色郁金香', image: '/images/minecraft/white_tulip.png'},
+  'minecraft:pink_tulip': {name: '粉红色郁金香', image: '/images/minecraft/pink_tulip.png'},
+  'minecraft:allium': {name: '绒球葱', image: '/images/minecraft/allium.png'},
+  'minecraft:azure_bluet': {name: '蓝花美耳草', image: '/images/minecraft/azure_bluet.png'},
+  'minecraft:oxeye_daisy': {name: '滨菊', image: '/images/minecraft/oxeye_daisy.png'},
+  'minecraft:cornflower': {name: '矢车菊', image: '/images/minecraft/cornflower.png'},
+  'minecraft:lily_of_the_valley': {name: '铃兰', image: '/images/minecraft/lily_of_the_valley.png'},
+  'minecraft:wither_rose': {name: '凋零玫瑰', image: '/images/minecraft/wither_rose.png'},
+  'minecraft:lilac': {name: '丁香', image: '/images/minecraft/lilac.png'},
+  'minecraft:sunflower': {name: '向日葵', image: '/images/minecraft/sunflower.png'},
+  'minecraft:peony': {name: '牡丹', image: '/images/minecraft/peony.png'},
+  'minecraft:torchflower': {name: '火把花', image: '/images/minecraft/torchflower.png'},
+  'minecraft:rose_bush': {name: '玫瑰丛', image: '/images/minecraft/rose_bush.png'},
+  'minecraft:pitcher_plant': {name: '瓶子草', image: '/images/minecraft/pitcher_plant.png'},
+  'pinkkicore:rikka_parasol': {name: '六花的花伞', image: '/images/rikka_parasol.png'},
+  'pinkkicore:rikka_parasol_2': {name: '六花的花伞 Lv.2', image: '/images/rikka_parasol_2.png'},
+  'pinkkicore:rikka_parasol_3': {name: '六花的花伞 Lv.3', image: '/images/rikka_parasol_3.png'},
+}
 import shatteredRain from '../versions/1.20.1/src/main/resources/data/pinkkicore/recipes/shattered_rain.json'
 const rainItems = {
   'pinkkicore:guaba': {name: '瓜巴', image: '/images/guaba.png'},
@@ -94,3 +120,35 @@ const rainItems = {
 
 <CraftingRecipe :recipe="shatteredRain" :items="rainItems" />
 <!-- /guide-version -->
+
+<!-- guide-target: 1.20.1 -->
+## 六花的花伞 {#rikka-parasol}
+
+**1.20.1** 安装 Curios 后，在饰品栏的**花花花花花花**槽戴上一把花伞。三个等级共用这一格，不消耗耐久。从零做出一把三级花伞共需 30 朵花，先做三把一级花伞，其中一把升级为二级。
+
+用一级花伞缓降或用二、三级花伞滑翔时，头顶会展开半透明的冰晶伞。其他玩家能看到它，你也可以切换到第三人称查看。
+
+花伞增强你对动物、中立生物、怪物和 Boss 的直接伤害，包括近战、远程和法术。对玩家的攻击、宠物代打和按生命值百分比结算的伤害不享受加成。
+
+### 六花的花伞
+
+伤害提高 **5%**。在空中按住跳跃键缓降，松开后恢复正常下落。快落地时记得继续按住。
+
+<CraftingRecipe :recipe="parasol1" :items="parasolItems" />
+
+### 六花的花伞 Lv.2
+
+伤害提高 **10%**。从这一级起，缓降改为滑翔。跳起后松开跳跃键，在空中再按一次就能滑翔，也能用烟花火箭加速。可穿胸甲，同时穿鞘翅时优先使用花伞，鞘翅不损耗耐久。
+
+佩戴二级或三级花伞时，即使没有滑翔也免疫摔落和滑翔撞击伤害。空中取下会立刻失去免伤，只有穿着可用的鞘翅才能继续滑翔。
+
+<CraftingRecipe :recipe="parasol2" :items="parasolItems" />
+
+### 六花的花伞 Lv.3
+
+伤害提高 **20%**，保留二级的滑翔和免伤。每次实际受伤后，花伞会在头顶绽开，赋予 **5 秒生命恢复 III、10 秒抗性提升 III 和 1 秒无敌**。整组效果每 20 秒最多触发一次，换伞也要等冷却结束。
+
+触发当次照常扣血，致命一击不能获救。完全格挡、吸收或免除伤害不会消耗冷却。无敌期间仍会受到虚空和强制死亡指令的影响。[牛魔](./niumo.md#niumo)能清除恢复和抗性，无敌仍持续到这一秒结束。
+
+<CraftingRecipe :recipe="parasol3" :items="parasolItems" />
+<!-- /guide-target -->

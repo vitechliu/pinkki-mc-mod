@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABC",
+    " P ",
+    "DEF"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:allium"
+    },
+    "B": {
+      "item": "minecraft:azure_bluet"
+    },
+    "C": {
+      "item": "minecraft:oxeye_daisy"
+    },
+    "D": {
+      "item": "minecraft:cornflower"
+    },
+    "E": {
+      "item": "minecraft:lily_of_the_valley"
+    },
+    "F": {
+      "item": "minecraft:wither_rose"
+    },
+    "P": {
+      "item": "pinkkicore:rikka_parasol"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:rikka_parasol_2",
+    "count": 1
+  }
+}

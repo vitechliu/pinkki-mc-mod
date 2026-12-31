@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABC",
+    "PQP",
+    "DEF"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:lilac"
+    },
+    "B": {
+      "item": "minecraft:sunflower"
+    },
+    "C": {
+      "item": "minecraft:peony"
+    },
+    "D": {
+      "item": "minecraft:torchflower"
+    },
+    "E": {
+      "item": "minecraft:rose_bush"
+    },
+    "F": {
+      "item": "minecraft:pitcher_plant"
+    },
+    "P": {
+      "item": "pinkkicore:rikka_parasol"
+    },
+    "Q": {
+      "item": "pinkkicore:rikka_parasol_2"
+    }
+  },
+  "result": {
+    "item": "pinkkicore:rikka_parasol_3",
+    "count": 1
+  }
+}

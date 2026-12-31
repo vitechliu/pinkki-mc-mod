@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六花的花伞 · 三维预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#e7f4ff;background:#0c1525;font:14px/1.5 system-ui,sans-serif}
+main{max-width:1460px;margin:auto;padding:24px 4vw 18px}
+header,nav,footer,.controls,.title,.caption{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between;gap:14px}
+h1{font-weight:600;font-size:24px;letter-spacing:2px;margin:0 8px 0 0}
+.title svg{width:32px;height:32px;color:#9cecff}
+button,select{background:transparent;color:#b6cde5;border:1px solid #344763;border-radius:8px;font:inherit;cursor:pointer;padding:7px 15px}
+select{background:#101e33}
+button:hover,select:hover{border-color:#97cbea;color:white}
+button[aria-pressed=true]{background:#bfebff;color:#102842;border-color:#bfebff}
+#stage{margin:22px 0 15px;display:flex;gap:12px;justify-content:center}
+figure{flex:1;position:relative;min-width:0;margin:0;border:1px solid #30415c;border-radius:16px;overflow:hidden;
+background:radial-gradient(ellipse at 50% 40%,#324767,#16283e 58%,#111f33);color:#e9f6ff}
+#stage[data-mode=light] figure{background:radial-gradient(ellipse at 40% 45%,#fff,#cdddec);color:#283a55}
+#stage[data-mode=grid] figure{background:repeating-conic-gradient(#304567 0 25%,#223556 0 50%) 0/32px 32px}
+figure[hidden],div[hidden]{display:none}
+canvas{display:block;width:100%;height:clamp(330px,57vh,610px);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+figcaption{position:absolute;top:18px;left:22px;pointer-events:none;font-size:17px;letter-spacing:1px;font-weight:600}
+figcaption small{font-weight:400;font-size:10px;letter-spacing:2px;display:block;opacity:.8}
+.caption{position:absolute;left:20px;bottom:15px;font-size:12px;letter-spacing:1.4px;pointer-events:none}
+.caption img{image-rendering:pixelated;width:54px;height:54px}
+footer p{color:#9fb4ce;margin:0}
+.controls{border-top:1px solid #30415c;margin-top:18px;padding:16px 0 0}
+input{accent-color:#90dcff;width:min(340px,44vw);cursor:pointer}
+output{font-variant-numeric:tabular-nums;color:#b6cde5}
+@media(max-width:850px){main{padding:16px}#stage{gap:6px}button,select{padding:6px 9px}figcaption{left:12px;top:13px;font-size:14px}.caption{left:8px;bottom:10px;font-size:11px;gap:3px}.caption img{width:36px;height:36px}}
+@media(max-width:630px){#stage{flex-direction:column}canvas{height:370px}.caption img{width:52px;height:52px}figcaption{font-size:17px}}
+</style>
+<main id="rikka-model-review">
+<header>
+<div class="title"><svg viewBox="-16 -16 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path id="ice" d="M0 0V-15 M-4-11L0-7L4-11M-3-4L0-2L3-4"/><use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/><use href="#ice" transform="rotate(180)"/><use href="#ice" transform="rotate(240)"/><use href="#ice" transform="rotate(300)"/></svg><h1>六花的花伞</h1></div>
+<nav aria-label="选择花伞"><button data-model="-1" aria-pressed="true">并排对照</button><button data-model="0">一级</button><button data-model="1">二级</button><button data-model="2">三级</button></nav>
+</header>
+<div id="stage" data-mode="dark"></div>
+<footer>
+<nav aria-label="观察角度"><button data-view="three" aria-pressed="true">斜上方</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button><button data-view="top">俯视</button><button data-view="under">伞下</button></nav>
+<select id="background" aria-label="背景"><option value="dark">深色背景</option><option value="light">浅色背景</option><option value="grid">透明度网格</option></select>
+<p>拖动旋转 · 滚轮缩放</p>
+</footer>
+<div class="controls" id="controls">
+<button id="play">播放三级开伞</button><input aria-label="开伞时间" type="range" min="0" max="1.5" step=".01" id="time" value=".65"><output id="timeLabel"></output>
+<button id="reset">复位</button>
+</div>
+</main>
+<script id="assets" type="application/json">___ASSETS___</script>
+<script>
+const $=id=>document.getElementById(id), {models,frames,uv}=JSON.parse($('assets').textContent);
+const names=['一瓣','白姬','黑姬'],levels=['一级','二级','三级'], root=$('rikka-model-review');
+const presets={three:[-.38,.39],front:[0,.035],side:[Math.PI/2,.035],back:[Math.PI,.035],top:[0,Math.PI/2],under:[-.33,-.58]};
+let [yaw,pitch]=presets.three,zoom=1,mode=-1,playing=false,time=.65,inMotion=false,last=0,drag,dirty=true;
+const rad=Math.PI/180, turn=([x,y,z],a)=>[x*Math.cos(a)+z*Math.sin(a),y,z*Math.cos(a)-x*Math.sin(a)];
+const tilt=([x,y,z],a)=>[x,y*Math.cos(a)-z*Math.sin(a),y*Math.sin(a)+z*Math.cos(a)];
+function sample(t){
+  let n=1;
+  while(n<frames.length-1 && frames[n][0]<t)n++;
+  const a=frames[n-1],b=frames[n],f=(t-a[0])/(b[0]-a[0]);
+  return a.map((x,i)=>x+f*(b[i]-x));
+}
+function viewport(m,index){
+  const card=document.createElement('figure');
+  card.innerHTML='<canvas aria-label="'+levels[index]+'花伞三维模型"></canvas><figcaption><small>LV. 0'+(index+1)+'</small>'+names[index]+'</figcaption><div class="caption"><img alt="'+levels[index]+'物品图标" src="'+m.icon+'">六花的花伞'+(index?' Lv.'+(index+1):'')+'</div>';
+  $('stage').append(card);
+  const canvas=card.querySelector('canvas');
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+  if(!gl){card.innerHTML='<p>需要 WebGL，请使用支持 WebGL 的浏览器或打开 Blockbench 工程。</p>';return {card,render(){}}}
+  const program=gl.createProgram();
+  function shader(type,code){
+    const obj=gl.createShader(type);gl.shaderSource(obj,code);gl.compileShader(obj);
+    if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj));
+    gl.attachShader(program,obj);
+  }
+  shader(gl.VERTEX_SHADER,'attribute vec3 pos;attribute vec2 coord; attribute float shade;varying vec2 uv;varying float light; void main(){gl_Position=vec4(pos,1.);uv=coord;light=shade;}');
+  shader(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D silk;varying vec2 uv;varying float light;void main(){vec4 c=texture2D(silk,uv);gl_FragColor=vec4(c.rgb*light,c.a);}');
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  for(const [name,n,offset] of [['pos',3,0],['coord',2,3],['shade',1,5]]){
+    const k=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,gl.FLOAT,false,24,offset*4);
+  }
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const option of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,option,gl.NEAREST);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const tex=new Image();
+  tex.onload=()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);card.dataset.ready='true';dirty=true;};
+  tex.src=m.texture;
+  function render(){
+    if(card.hidden||!card.dataset.ready)return;
+    const ratio=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+    const [,scale,spin,fold,width]=index===2 && inMotion?sample(time*20):[0,1,0,0,1];
+    const size=Math.min(w/38,h/41)*zoom, faces=[];
+    for(let n=0;n<7;n++){
+      for(const part of m.models[n===0?0:1]){
+        const vertices=part.vertices.map(([x,y,z])=>{
+          let v=[x,y-12,z];
+          if(n)v=turn(tilt([x*width,y-12+(n%2===0?.04:0),z],fold*rad),(n-1)*Math.PI/3);
+          const [a,b,c]=turn(v,spin*rad+yaw);
+          return tilt([a*scale,b*scale+(index===2?8.4:9.1),c*scale],pitch);
+        });
+        for(const [ids,tile] of part.faces){
+          const points=ids.map(i=>vertices[i]),[a,b,c]=points;
+          const [u,v,w]=b.map((x,i)=>x-a[i]),[i,j,k]=c.map((x,i)=>x-a[i]);
+          const nx=v*k-w*j,ny=w*i-u*k,nz=u*j-v*i;
+          if(nz<=0)continue;
+          const light=.8+.23*Math.max(0,(-.36*nx+.73*ny+.56*nz)/Math.hypot(nx,ny,nz));
+          faces.push({z:points.reduce((s,p)=>s+p[2],0)/points.length,points,uvs:uv[ids.length][tile],light});
+        }
+      }
+    }
+    // Back-to-front blending, with only the outward faces of the closed crystals.
+    const data=[];
+    for(const {points,uvs,light} of faces.sort((a,b)=>a.z-b.z)){
+      for(const n of points.length===3?[0,1,2]:[0,1,2,0,2,3]){
+        const [x,y,z]=points[n], [u,v]=uvs[n];
+        data.push(2*x*size/w,2*y*size/h,-z/100,u/128,v/128,light);
+      }
+    }
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+    gl.drawArrays(gl.TRIANGLES,0,data.length/6);
+    card.dataset.rendered='true';
+  }
+  canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    yaw=drag.yaw+(e.clientX-drag.x)*.009;pitch=Math.max(-1.57,Math.min(1.57,drag.pitch+(e.clientY-drag.y)*.009));
+    mark('view','');dirty=true;
+  };
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.45,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));dirty=true},{passive:false});
+  return {card,render};
+}
+const views=models.map(viewport);
+function mark(attribute,value){
+  document.querySelectorAll('[data-'+attribute+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attribute]===value));
+}
+function labels(){
+  $('time').value=time;$('timeLabel').value=time.toFixed(2)+' / 1.50 秒';
+  $('play').textContent=playing?'暂停':'播放三级开伞';$('play').setAttribute('aria-pressed',String(playing));
+  dirty=true;
+}
+function reset(){
+  inMotion=playing=false;time=.65;zoom=1;[yaw,pitch]=presets.three;mark('view','three');labels();
+}
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{
+  mode=Number(b.dataset.model);mark('model',b.dataset.model);
+  views.forEach(({card},i)=>card.hidden=mode!==-1&&i!==mode);
+  $('controls').hidden=mode===0||mode===1;reset();
+});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  [yaw,pitch]=presets[b.dataset.view];mark('view',b.dataset.view);dirty=true;
+});
+$('background').onchange=e=>$('stage').dataset.mode=e.target.value;
+$('play').onclick=()=>{
+  if(!playing&&(!inMotion||time>=1.5))time=0;
+  inMotion=true;playing=!playing;last=performance.now();labels();
+};
+$('time').oninput=e=>{inMotion=true;playing=false;time=Number(e.target.value);labels()};
+$('reset').onclick=reset;
+window.onresize=()=>dirty=true;
+function frame(now){
+  if(playing){time=Math.min(1.5,time+Math.min(.05,(now-last)/1000));if(time>=1.5)playing=false;labels()}
+  last=now;
+  if(dirty){
+    views.forEach(v=>v.render());dirty=false;
+    Object.assign(root.dataset,{angle:yaw.toFixed(4),pitch:pitch.toFixed(4),zoom:zoom.toFixed(3),time:time.toFixed(3)});
+  }
+  requestAnimationFrame(frame);
+}
+labels();requestAnimationFrame(frame);
+</script>
+</html>
