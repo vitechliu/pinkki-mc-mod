@@ -40,6 +40,7 @@ export default defineConfig({
         { text: '星可酱与星可酱面包', link: '/tools#xingke-sauce-bread' },
         { text: '码丽丝<代码>TB-11', link: '/tools#maliss-tb-11' },
         { text: '串子', link: '/yue-tian-han#chuan-zi' },
+        { text: '饼蛙的橘子', link: '/tools#bingwa-orange' },
         { text: '杂鱼与熟杂鱼', link: '/tools#za-fish' },
         { text: '瓜巴杂鱼', link: '/tools#guaba-za-fish' },
         { text: '瓜巴之源', link: '/white-saint#guaba-source' },

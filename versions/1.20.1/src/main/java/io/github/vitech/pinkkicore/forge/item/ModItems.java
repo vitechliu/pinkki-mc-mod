@@ -36,6 +36,8 @@ public final class ModItems {
     public static final RegistryObject<Item> CHICKEN_CLAW = ITEMS.register("chicken_claw", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ZHAOBA = ITEMS.register("zhaoba", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SHATTERED_RAIN = ITEMS.register("shattered_rain", () -> new AccessoryItem("shattered_rain"));
+    public static final RegistryObject<Item> BINGWA_ORANGE = ITEMS.register("bingwa_orange", () ->
+        new Item(new Item.Properties().food(net.minecraft.world.food.Foods.APPLE)));
     public static final RegistryObject<Item> ZA_FISH = ITEMS.register("za_fish", () ->
         new Item(new Item.Properties().food(net.minecraft.world.food.Foods.SALMON)));
     public static final RegistryObject<Item> COOKED_ZA_FISH = ITEMS.register("cooked_za_fish", () ->
@@ -161,6 +163,7 @@ public final class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(XINGKE_SAUCE_BREAD);
+            event.accept(BINGWA_ORANGE);
             event.accept(ZA_FISH);
             event.accept(COOKED_ZA_FISH);
         }

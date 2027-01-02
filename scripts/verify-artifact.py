@@ -434,7 +434,8 @@ def main():
                 for entity in ["pinkki", "guaba_yingrong", "bingwa"]]}
             assert "io/github/vitech/pinkkicore/forge/entity/WildlifeSpawns.class" in archive.namelist()
             loot = json.loads(archive.read("data/pinkkicore/loot_tables/entities/bingwa.json"))
-            assert loot == wildlife_loot
+            orange_pool = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "pinkkicore:bingwa_orange"}]}
+            assert loot == {**wildlife_loot, "pools": [*wildlife_loot["pools"], orange_pool]}
             for language, entity_name, egg_name in [("zh_cn", "饼蛙", "饼蛙刷怪蛋"), ("en_us", "Bingwa", "Bingwa Spawn Egg")]:
                 strings = json.loads(archive.read(f"assets/pinkkicore/lang/{language}.json"))
                 assert strings["entity.pinkkicore.bingwa"] == entity_name

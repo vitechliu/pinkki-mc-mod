@@ -6,6 +6,8 @@ import java.util.UUID;
 import com.mojang.authlib.GameProfile;
 import io.github.vitech.pinkkicore.forge.entity.ModEntities;
 import io.github.vitech.pinkkicore.forge.entity.HumanoidNpcEntity;
+import io.github.vitech.pinkkicore.forge.item.ModItems;
+import net.minecraft.world.food.Foods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -92,6 +94,8 @@ public final class WildlifeProbe {
         System.out.println("WILDLIFE biome spawn lists + weights + solo packs + Nether/End exclusion PASS");
     }
     private void checkLoot() {
+        var orange = new ItemStack(ModItems.BINGWA_ORANGE.get());
+        require(orange.getFoodProperties(null) == Foods.APPLE, "orange must use apple food properties");
         for(var type : types()) {
             var mob=type.create(level);
             var params=new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY,mob)
@@ -101,6 +105,10 @@ public final class WildlifeProbe {
             Map<String,Integer> frequencies=new HashMap<>();
             for(int i=1;i<=1000;i++) {
                 var items=table.getRandomItems(params, i*1009L);
+                if (type == ModEntities.BINGWA.get()) {
+                    require(items.size() == 2 && items.removeIf(stack -> stack.is(orange.getItem()) && stack.getCount() == 1),
+                        "missing guaranteed orange " + items);
+                }
                 require(items.size()==1,"death reward not exactly one material " + items);
                 String item=ForgeRegistries.ITEMS.getKey(items.get(0).getItem()).toString();
                 int max=item.equals("pinkkicore:guaba")?3:2;
@@ -124,7 +132,11 @@ public final class WildlifeProbe {
                 if(mob instanceof HumanoidNpcEntity) require(!mob.equipItemIfPossible(new ItemStack(Items.DIAMOND_SWORD)).isEmpty(),"equipment setup failed");
                 require(mob.hurt(level.damageSources().genericKill(),1000),"death rejected");
                 var items=level.getEntitiesOfClass(ItemEntity.class,zone);
-                var rewards=items.stream().filter(it->!it.getItem().is(Items.DIAMOND_SWORD)).toList();
+                int oranges = items.stream().map(ItemEntity::getItem).filter(stack -> stack.is(ModItems.BINGWA_ORANGE.get()))
+                    .mapToInt(ItemStack::getCount).sum();
+                require(oranges == (drops && type == ModEntities.BINGWA.get() ? 1 : 0), "wrong orange count " + oranges);
+                var rewards=items.stream().filter(it->!it.getItem().is(Items.DIAMOND_SWORD)
+                    && !it.getItem().is(ModItems.BINGWA_ORANGE.get())).toList();
                 require(drops ? rewards.size()==1 && rewards.get(0).getItem().getCount()>=1 : rewards.isEmpty(),"death/doMobLoot failed " + type);
                 if(drops && mob instanceof HumanoidNpcEntity) require(items.stream().anyMatch(it->it.getItem().is(Items.DIAMOND_SWORD)),"new material loot removed equipment drop");
                 mob.discard();

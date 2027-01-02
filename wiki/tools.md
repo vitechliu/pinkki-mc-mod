@@ -65,6 +65,15 @@ const fishItems = Object.fromEntries(Object.entries({za_fish: '杂鱼', cooked_z
 [槌子蛇](./bosses.md#hammer-snake)死亡时有 50% 概率掉落 1 张蛇蛇皮。
 <!-- /guide-version -->
 
+<!-- guide-target: 1.20.1 -->
+## 饼蛙的橘子 {#bingwa-orange}
+
+![饼蛙的橘子](/images/bingwa_orange.png)
+
+[饼蛙](./bosses.md#bingwa)死亡时必掉 1 个。吃下后与苹果一样，恢复 4 点饥饿值和 2.4 点饱和度。
+
+<!-- /guide-target -->
+
 <!-- guide-version: 1.20.1 -->
 ## 杂鱼与熟杂鱼 {#za-fish}
 

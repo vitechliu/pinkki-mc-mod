@@ -50,6 +50,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pinkkicore:bingwa_orange"
+        }
+      ]
     }
   ]
 }

@@ -95,6 +95,10 @@
 追猫和牛魔效果适用于 Minecraft 1.20.1 Forge。
 <!-- /wiki-only -->
 
+<!-- guide-target: 1.20.1 -->
+饼蛙死亡时，除了[随机材料](#wildlife)，还会掉落 1 个[饼蛙的橘子](./tools.md#bingwa-orange)。
+<!-- /guide-target -->
+
 <!-- guide-version: 1.20.1 -->
 饼蛙会主动攻击约 16 格内看得见的猫，包括已驯服和坐下的猫。它会逐只追击，追猫时跑得比原版猫全速冲刺还快。舌击命中会附带[牛魔效果](./niumo.md#niumo)。
 <!-- /guide-version -->
