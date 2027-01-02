@@ -24,10 +24,13 @@ public final class CovenantItem extends Item {
                 GarrisonTerminal.missing(player);
                 return InteractionResultHolder.fail(held);
             }
-            covenant.deposit(terminal, held.getCount());
-            held.shrink(held.getCount());
+            if (covenant.layers(terminal) >= covenant.limit) return InteractionResultHolder.fail(held);
+            int investor = Covenant.INVESTOR.layers(terminal);
+            boolean doubled = investor >= 100 && GarrisonTerminal.equipped(player) == terminal
+                && player.getRandom().nextInt(1000) < investor;
+            held.shrink(covenant.deposit(terminal, held.getCount(), doubled));
             player.getInventory().setChanged();
-            return InteractionResultHolder.consume(ItemStack.EMPTY);
+            return InteractionResultHolder.consume(held);
         }
         return InteractionResultHolder.sidedSuccess(held, level.isClientSide);
     }

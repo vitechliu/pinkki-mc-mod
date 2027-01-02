@@ -54,7 +54,10 @@ public final class CuriosIntegration {
                 if (GalgameAccessories.SLOT.equals(context.identifier()) && !context.cosmetic()) {
                     terminalModifier(modifiers, Attributes.MOVEMENT_SPEED, uuid, Covenant.SWIFTNESS, stack, 1000, AttributeModifier.Operation.MULTIPLY_TOTAL);
                     terminalModifier(modifiers, Attributes.ATTACK_SPEED, uuid, Covenant.DEXTERITY, stack, 1000, AttributeModifier.Operation.MULTIPLY_TOTAL);
-                    terminalModifier(modifiers, Attributes.ARMOR, uuid, Covenant.FORTITUDE, stack, 30, AttributeModifier.Operation.ADDITION);
+                    int health = Covenant.health(Covenant.FORTITUDE.activeLayers(stack));
+                    if (health > 0) modifiers.put(Attributes.MAX_HEALTH, new AttributeModifier(uuid,
+                        "Garrison health", health, AttributeModifier.Operation.ADDITION));
+                    terminalModifier(modifiers, Attributes.ARMOR, uuid, Covenant.SUPPORT, stack, 30, AttributeModifier.Operation.ADDITION);
                 }
                 return modifiers;
             }
@@ -114,8 +117,9 @@ public final class CuriosIntegration {
 
     private static void terminalModifier(Multimap<Attribute, AttributeModifier> modifiers, Attribute attribute,
                                          UUID uuid, Covenant covenant, ItemStack stack, int divisor, AttributeModifier.Operation operation) {
-        int layers = covenant.layers(stack);
-        if (layers > 0) modifiers.put(attribute, new AttributeModifier(uuid, "Garrison " + covenant.id, (double) layers / divisor, operation));
+        int layers = covenant.activeLayers(stack);
+        double amount = divisor == 1000 ? Covenant.boost(layers, Covenant.MASTERY.layers(stack)) : (double) layers / divisor;
+        if (layers > 0) modifiers.put(attribute, new AttributeModifier(uuid, "Garrison " + covenant.id, amount, operation));
     }
 
     public static ItemStack equippedTerminal(LivingEntity entity) {

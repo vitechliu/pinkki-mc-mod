@@ -4,6 +4,8 @@ import io.github.vitech.pinkkicore.core.ModInfo;
 import io.github.vitech.pinkkicore.forge.ore.PinkOreContent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
@@ -22,15 +24,36 @@ public final class CovenantEffects {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer player) || event.getAmount() <= 0) return;
-        var terminal = GarrisonTerminal.equipped(player);
-        if (terminal.isEmpty()) return;
         float damage = event.getAmount();
-        if (event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
-            damage *= 1 + Covenant.PRECISION.layers(terminal) / 1000F;
+        if (damage <= 0) return;
+        var source = event.getSource();
+        if (source.getEntity() instanceof ServerPlayer player) {
+            var terminal = GarrisonTerminal.equipped(player);
+            boolean ranged = source.is(DamageTypeTags.IS_PROJECTILE);
+            boolean melee = source.getDirectEntity() == player && source.is(DamageTypes.PLAYER_ATTACK);
+            if (melee || ranged) {
+                var attack = ranged ? Covenant.PRECISION : Covenant.ASSAULT;
+                double bonus = Covenant.boost(attack.activeLayers(terminal), Covenant.MASTERY.layers(terminal));
+                damage *= 1 + bonus + 0.2 * Covenant.DEFENSE.activeLayers(terminal);
+            }
+            if (triggers(player, Covenant.MIRACLE.layers(terminal))) damage *= 2;
         }
-        if (triggers(player, Covenant.MIRACLE.layers(terminal))) damage *= 2;
+        if (event.getEntity() instanceof ServerPlayer victim
+            && Covenant.DEFENSE.activeLayers(GarrisonTerminal.equipped(victim)) > 0) damage *= 0.8F;
         event.setAmount(damage);
+    }
+
+    private static final String DEFIANCE_UNTIL = "PinkkiDefianceUntil";
+
+    public static boolean preventDeath(ServerPlayer player, DamageSource source) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        var data = player.getPersistentData();
+        long now = player.level().getGameTime();
+        if (now < data.getLong(DEFIANCE_UNTIL)
+            || !triggers(player, Covenant.DEFIANCE.activeLayers(GarrisonTerminal.equipped(player)))) return false;
+        player.setHealth(1);
+        data.putLong(DEFIANCE_UNTIL, now + 200);
+        return true;
     }
 
     private static boolean triggers(ServerPlayer player, int layers) {
@@ -51,7 +74,8 @@ public final class CovenantEffects {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
-        int layers = Covenant.CONVERGENCE.layers(GarrisonTerminal.equipped(player));
+        if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+        int layers = Covenant.CONVERGENCE.activeLayers(GarrisonTerminal.equipped(player));
         var data = player.getPersistentData();
         if (layers == 0 || !player.isAlive()) {
             data.remove(HEAL_TICKS);

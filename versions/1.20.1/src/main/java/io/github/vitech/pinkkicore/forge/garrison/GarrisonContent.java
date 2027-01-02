@@ -24,7 +24,7 @@ public final class GarrisonContent {
         () -> new MenuType<>((id, inventory) -> new TerminalMenu(id, net.minecraft.world.item.ItemStack.EMPTY), FeatureFlags.DEFAULT_FLAGS));
     private static final EnumMap<Covenant, RegistryObject<Item>> COVENANTS = new EnumMap<>(Covenant.class);
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-        new ResourceLocation(ModInfo.ID, "garrison_terminal"), () -> "1", "1"::equals, "1"::equals);
+        new ResourceLocation(ModInfo.ID, "garrison_terminal"), () -> "2", "2"::equals, "2"::equals);
 
     private GarrisonContent() {}
 

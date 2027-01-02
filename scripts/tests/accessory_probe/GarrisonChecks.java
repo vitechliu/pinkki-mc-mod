@@ -45,8 +45,23 @@ final class GarrisonChecks {
             var sample = main.copy();
             for (var covenant : Covenant.values()) covenant.deposit(sample, count);
             var menu = new TerminalMenu(0, sample);
-            for (var covenant : Covenant.values()) check(menu.layers(covenant) == count, "display " + count + " " + covenant);
+            for (var covenant : Covenant.values()) check(menu.layers(covenant) == Math.min(count, covenant.limit), "display " + count + " " + covenant);
         }
+        var old = main.copy();
+        var tag = old.getOrCreateTagElement("PinkkiCovenants");
+        for (var c : new Covenant[]{Covenant.SWIFTNESS, Covenant.ARCANE, Covenant.FORTITUDE, Covenant.PRECISION})
+            tag.putInt(c.id, 200 + c.ordinal());
+        tag.putInt(Covenant.PRECISION.id, 1);
+        check(Covenant.used(old) == 3 && Covenant.PRECISION.activeLayers(old) == 0, "legacy top three");
+        Covenant.HARMONY.deposit(old, 1);
+        Covenant.FORESIGHT.deposit(old, 150);
+        check(Covenant.capacity(old) == 5 && Covenant.used(old) == 3, "expansion leaves empty slots");
+        Covenant.PRECISION.deposit(old, 900);
+        check(Covenant.PRECISION.activeLayers(old) == 0, "no re-ranking");
+        check(Covenant.MASTERY.deposit(old, 5, true) == 1 && Covenant.MASTERY.layers(old) == 2, "double mastery");
+        check(Covenant.HARMONY.deposit(old, 5, true) == 0, "full special");
+        check(Covenant.SUPPORT.deposit(old, 994, false) == 994 && Covenant.SUPPORT.deposit(old, 20, true) == 3
+            && Covenant.SUPPORT.layers(old) == 999, "odd overflow");
         var spare = main.copy();
         player.getInventory().setItem(10, spare);
         player.setItemInHand(InteractionHand.OFF_HAND, main);
@@ -56,7 +71,15 @@ final class GarrisonChecks {
         }
         GarrisonTerminal.openPreferred(player);
         check(player.containerMenu instanceof TerminalMenu view && view.layers(Covenant.ARCANE) == 1, "shortcut inventory target");
+        var edit = (TerminalMenu)player.containerMenu;
+        check(edit.used() == 3 && edit.capacity() == 4, "menu counts");
+        check(edit.clickMenuButton(player, 2 * Covenant.SWIFTNESS.ordinal() + 1), "activate");
+        check(!edit.clickMenuButton(player, 2 * Covenant.SUPPORT.ordinal() + 1), "full rejection");
+        check(!edit.clickMenuButton(player, 2 * Covenant.HARMONY.ordinal()), "locked passive");
+        check(edit.clickMenuButton(player, 2 * Covenant.ARCANE.ordinal()), "deactivate");
+        check(!edit.clickMenuButton(player, -1) && !edit.clickMenuButton(player, 99), "bad buttons");
         player.closeContainer();
+        check(!edit.clickMenuButton(player, 2 * Covenant.ARCANE.ordinal() + 1), "stale menu");
         player.gameMode.useItem(player, level, main, InteractionHand.OFF_HAND);
         check(player.containerMenu instanceof TerminalMenu menu && menu.layers(Covenant.ARCANE) == 0, "right click hand target");
         player.closeContainer();
@@ -72,10 +95,10 @@ final class GarrisonChecks {
         }
         player.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.CREATIVE);
         use(player, Covenant.SWIFTNESS, 3);
-        check(player.getMainHandItem().isEmpty() && Covenant.SWIFTNESS.layers(main) == 999
-            && Covenant.SWIFTNESS.layers(spare) == 1, "full terminal still consumes");
+        check(player.getMainHandItem().getCount() == 3 && Covenant.SWIFTNESS.layers(main) == 999
+            && Covenant.SWIFTNESS.layers(spare) == 1, "full terminal preserves items");
         level.getServer().getPlayerList().remove(player);
-        System.out.println("ACCESSORY terminal: recipe, priorities, eight counters, menu, overflow and player save PASS");
+        System.out.println("ACCESSORY terminal: recipe, priorities, fifteen counters, menu, overflow and player save PASS");
     }
 
     static void restore(ServerLevel level) {
@@ -84,7 +107,10 @@ final class GarrisonChecks {
         var main = GarrisonTerminal.preferred(player);
         var spare = player.getInventory().getItem(10);
         check(Covenant.SWIFTNESS.layers(main) == 999 && Covenant.SWIFTNESS.layers(spare) == 1, "cold restart counters");
-        check(Covenant.ARCANE.layers(spare) == 1 && Covenant.ARCANE.layers(main) == 0, "per-terminal ownership");
+        check(Covenant.ARCANE.activeLayers(spare) == 0 && Covenant.SWIFTNESS.activeLayers(spare) == 1, "saved selection");
+        int expectedArcane = ModList.get().isLoaded("curios") ? 999 : 0;
+        check(Covenant.ARCANE.layers(spare) == 1 && Covenant.ARCANE.layers(main) == expectedArcane,
+            "per-terminal ownership: spare=" + Covenant.ARCANE.layers(spare) + ", main=" + Covenant.ARCANE.layers(main));
         check(GarrisonTerminal.equipped(player).isEmpty() != ModList.get().isLoaded("curios"), "saved equipped slot");
         System.out.println("ACCESSORY terminal: two distinct terminals survived server restart PASS");
     }
@@ -100,6 +126,11 @@ final class GarrisonChecks {
     }
 
     private static final class Equipped {
+        static void swap(ServerPlayer player, ItemStack stack) {
+            CuriosApi.getCuriosInventory(player).resolve().orElseThrow().getStacksHandler("pinkki")
+                .orElseThrow().getStacks().setStackInSlot(0, stack);
+        }
+
         static void run(ServerPlayer player, ItemStack terminal, ItemStack spare) {
             var slots = CuriosApi.getCuriosInventory(player).resolve().orElseThrow().getStacksHandler("pinkki").orElseThrow().getStacks();
             double speed = player.getAttributeValue(Attributes.MOVEMENT_SPEED);
@@ -115,13 +146,23 @@ final class GarrisonChecks {
             check(player.containerMenu instanceof TerminalMenu view && view.layers(Covenant.SWIFTNESS) == 980, "shortcut equipped target");
             player.closeContainer();
             use(player, Covenant.SWIFTNESS, 30);
+            check(player.getMainHandItem().getCount() == 11, "partial use");
             use(player, Covenant.DEXTERITY, 30);
             Covenant.FORTITUDE.deposit(terminal, 300);
             AccessoryProbe.CuriosChecks.tick(player);
             near(player.getAttributeValue(Attributes.MOVEMENT_SPEED), speed * 1.999, "live speed");
             near(player.getAttributeValue(Attributes.ATTACK_SPEED), attack * 1.03, "live attack");
+            near(player.getMaxHealth(), 26, "health bonus");
+            near(player.getHealth(), 20, "no free healing");
+            player.setHealth(25);
+            Covenant.FORTITUDE.setActive(terminal, false);
+            Covenant.SUPPORT.deposit(terminal, 300);
+            AccessoryProbe.CuriosChecks.tick(player);
+            tickHealing(player);
+            near(player.getHealth(), 20, "clamped health");
             near(player.getAttributeValue(Attributes.ARMOR), 30, "armor cap");
 
+            Covenant.HARMONY.deposit(terminal, 1);
             Covenant.CONVERGENCE.deposit(terminal, 30);
             player.setHealth(10);
             for (int i = 0; i < 199; i++) tickHealing(player);
@@ -132,6 +173,7 @@ final class GarrisonChecks {
             for (int i = 0; i < 200; i++) tickHealing(player);
             near(player.getHealth(), 20, "heal max");
             combat(player, terminal);
+            phaseTwo(player, terminal);
             slots.setStackInSlot(0, ItemStack.EMPTY);
             AccessoryProbe.CuriosChecks.tick(player);
             near(player.getAttributeValue(Attributes.MOVEMENT_SPEED), speed, "removed speed");
@@ -142,7 +184,7 @@ final class GarrisonChecks {
             near(player.getHealth(), 10, "removed heal");
             slots.setStackInSlot(0, terminal);
             AccessoryProbe.CuriosChecks.tick(player);
-            near(player.getAttributeValue(Attributes.MOVEMENT_SPEED), speed * 1.999, "re-equipped speed");
+            near(player.getAttributeValue(Attributes.MOVEMENT_SPEED), speed * 2.1988, "re-equipped speed");
         }
     }
 
@@ -165,8 +207,8 @@ final class GarrisonChecks {
             MinecraftForge.EVENT_BUS.post(event);
             near(event.getAmount(), 10, "zero layers");
         }
-        Covenant.PRECISION.deposit(terminal, 300);
         Covenant.FORESIGHT.deposit(terminal, 300);
+        Covenant.PRECISION.deposit(terminal, 300);
         Covenant.MIRACLE.deposit(terminal, 300);
         for (boolean hit : new boolean[]{true, false}) {
             for (var source : new DamageSource[]{melee, arrow, thrown, bite}) {
@@ -184,6 +226,64 @@ final class GarrisonChecks {
             }
         }
         System.out.println("ACCESSORY terminal: speed, attack, armor cap, healing, precision, miracle and foresight PASS");
+    }
+
+    private static void phaseTwo(ServerPlayer player, ItemStack terminal) {
+        Covenant.CONVERGENCE.setActive(terminal, false);
+        Covenant.SUPPORT.setActive(terminal, false);
+        Covenant.MASTERY.deposit(terminal, 2);
+        Covenant.ASSAULT.deposit(terminal, 500);
+        Covenant.DEFENSE.deposit(terminal, 1);
+        var cow = EntityType.COW.create(player.level());
+        for (boolean miracle : new boolean[]{true, false}) {
+            player.getRandom().setSeed(seedFor(miracle));
+            var hit = new LivingHurtEvent(cow, player.damageSources().playerAttack(player), 100);
+            CovenantEffects.onHurt(hit);
+            near(hit.getAmount(), miracle ? 360 : 180, "mastery + defense");
+        }
+        var fall = new LivingHurtEvent(player, player.damageSources().fall(), 10);
+        CovenantEffects.onHurt(fall);
+        near(fall.getAmount(), 8, "environmental defense");
+        Covenant.INVESTOR.deposit(terminal, 99);
+        use(player, Covenant.INVESTOR, 1);
+        check(Covenant.INVESTOR.layers(terminal) == 100, "threshold");
+        var villager = EntityType.VILLAGER.create(player.level());
+        villager.setVillagerData(villager.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.FARMER));
+        var offer = new net.minecraft.world.item.trading.MerchantOffer(new ItemStack(Items.EMERALD, 40),
+            new ItemStack(Items.BOOK, 5), new ItemStack(Items.APPLE), 10, 1, 0.05F);
+        villager.getOffers().clear();
+        villager.getOffers().add(offer);
+        villager.interact(player, InteractionHand.MAIN_HAND);
+        check(offer.getCostA().getCount() == 1 && offer.getCostB().getCount() == 5, "investor price");
+        player.closeContainer();
+        check(offer.getCostA().getCount() == 40, "price reset");
+        Covenant.INVESTOR.deposit(terminal, 899);
+        Covenant.ARCANE.deposit(terminal, 989);
+        player.getRandom().setSeed(seedFor(true));
+        use(player, Covenant.ARCANE, 20);
+        check(player.getMainHandItem().getCount() == 15 && Covenant.ARCANE.layers(terminal) == 999, "double deposit");
+        Covenant.DEFENSE.setActive(terminal, false);
+        Covenant.DEFIANCE.deposit(terminal, 999);
+        check(!CovenantEffects.preventDeath(player, player.damageSources().fellOutOfWorld()), "void excluded");
+        // ServerPlayer ignores ordinary damage during the first 60 ticks.
+        for (int i = 0; i < 65; i++) player.tick();
+        check(Covenant.DEFIANCE.activeLayers(terminal) == 999, "defiance equipped");
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+        player.getRandom().setSeed(seedFor(true));
+        check(player.hurt(player.damageSources().generic(), 500), "fatal hit accepted");
+        check(player.getHealth() == 1 && player.getOffhandItem().is(Items.TOTEM_OF_UNDYING), "defiance first");
+        Covenant.DEFIANCE.setActive(terminal, false);
+        Covenant.DEFIANCE.setActive(terminal, true);
+        var other = GarrisonContent.TERMINAL.get().getDefaultInstance();
+        Covenant.DEFIANCE.deposit(other, 999);
+        Equipped.swap(player, other);
+        check(GarrisonTerminal.equipped(player) == other, "swap terminal during cooldown");
+        player.invulnerableTime = 0;
+        check(player.hurt(player.damageSources().generic(), 500), "fatal hit accepted");
+        check(player.isAlive() && player.getOffhandItem().isEmpty(), "cooldown falls back to totem");
+        Equipped.swap(player, terminal);
+        player.removeAllEffects();
+        System.out.println("ACCESSORY phase two: damage, trades, overflow, defiance before totem PASS");
     }
 
     private static long seedFor(boolean success) {
